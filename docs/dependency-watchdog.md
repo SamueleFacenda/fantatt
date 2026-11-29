@@ -44,6 +44,8 @@ unnoticed.
 | utoipa | 6.0.0 | 2026-11-11 | 2026-09-22 (6.0.0) | 1 (juhaku) | 65.5M total, 23.8M recent downloads; last release 2026-09-22 | 2027-02-09 |
 | validator | 0.21.0 | 2026-11-11 | 2026-07-27 (0.21.0) | 1 (Keats) | 78.6M total, 17.6M recent downloads; last release 2026-07-27 | 2027-02-09 |
 | webauthn-rs | 0.6.2 | 2026-11-11 | 2026-10-31 (0.6.2) | 4 (Firstyear, agrinman, micolous, yaleman) | 9.6M total, 3.6M recent downloads | 2027-02-09 |
+| shacl | 0.3.42 | 2026-11-29 | 2026-11-24 (0.3.42) | 1 (labra, Jose Emilio Labra Gayo), no team | 74.2k total downloads; the unified successor of the rudof `shacl_ast`/`shacl_ir`/`shacl_rdf`/`shacl_validation` family, adopted because the `rudof` wrapper itself is stale (0.1.12, 2024-08-13) and no longer compiles against its family (docs/adr/0012) | 2027-02-27 |
+| rudof_rdf | 0.3.42 | 2026-11-29 | 2026-11-24 (0.3.42) | 1 (labra, Jose Emilio Labra Gayo), no team | 100.9k total downloads; the RDF term, reader, and data-graph layer `shacl` validates over, from the same rudof-project release train | 2027-02-27 |
 
 ## Field meaning
 
