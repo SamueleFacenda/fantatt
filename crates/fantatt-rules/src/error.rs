@@ -34,6 +34,33 @@ pub enum BundleError {
         file: String,
     },
 
+    #[error("the bundle {bundle} declares the artifact kind {artifact} but carries no {path}")]
+    MissingArtifact {
+        bundle: String,
+        artifact: String,
+        path: String,
+    },
+
+    #[error("the shapes of the bundle {bundle} could not be compiled: {reason}")]
+    Shapes { bundle: String, reason: String },
+
+    #[error("the shape case {case} of the bundle {bundle} needs the file {path}")]
+    MissingCase {
+        bundle: String,
+        case: String,
+        path: String,
+    },
+
+    #[error(
+        "the shape case {case} of the bundle {bundle} disagrees with its expected violations:\nexpected:\n{expected}\nfound:\n{found}"
+    )]
+    CaseMismatch {
+        bundle: String,
+        case: String,
+        expected: String,
+        found: String,
+    },
+
     #[error("the bundle {bundle} carries {path}, which its layout does not declare")]
     Unlisted { bundle: String, path: String },
 }
