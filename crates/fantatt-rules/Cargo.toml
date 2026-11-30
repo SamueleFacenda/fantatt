@@ -8,8 +8,10 @@ repository.workspace = true
 [dependencies]
 serde.workspace = true
 sha2.workspace = true
+shacl.workspace = true
 thiserror.workspace = true
 toml.workspace = true
+rudof_rdf.workspace = true
 
 [dev-dependencies]
 # why: the golden graphs a bundle commits are read as RDF, so the suite proves
