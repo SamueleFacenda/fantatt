@@ -199,8 +199,15 @@ Two layers:
    of > 500 points in one import is quarantined for review. A matchday with more
    ties than the format allows is quarantined.
 
+The asserted document carries the semantic layer: the assert pipeline validates
+the whole document against the committed `tt-ontology` shapes before it writes
+anything, and a violating document is parked instead of entering the graph
+(docs/03-knowledge-graph.md §6, docs/04-reasoning-rules.md §3.1).
+
 Quarantine is a first-class state with an admin queue and a resolution action.
-Nothing is silently dropped.
+Nothing is silently dropped: a parked document keeps its content address, the
+violations the shapes reported, and the source it came from, so an admin
+resolves it knowing exactly which constraint broke.
 
 ### 3.6 Reconcile
 

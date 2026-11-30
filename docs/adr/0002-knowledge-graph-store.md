@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-11-10
 - **Verified:** oxigraph 0.5.13 (2026-10-22, MIT/Apache-2.0), rudof 0.1.12 (2024-08-13), eyeron 0.9.2, reasonable 0.5.0-a1
+- **Superseded in part:** the shape-validation component by docs/adr/0012 (`shacl` + `rudof_rdf` 0.3.42), which replaced the pinned `rudof` release.
 
 ## Context
 
