@@ -1608,6 +1608,7 @@ dependencies = [
  "fantatt-core",
  "fantatt-fixtures",
  "fantatt-ingest",
+ "fantatt-rules",
  "oxigraph",
  "proptest",
  "serde",

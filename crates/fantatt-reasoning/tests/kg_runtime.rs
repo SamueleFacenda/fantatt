@@ -8,6 +8,7 @@ use fantatt_reasoning::error::GraphError;
 use fantatt_reasoning::graph::{Answers, Graph};
 use fantatt_reasoning::rebuild::rebuild;
 use fantatt_reasoning::snapshot::{MemorySnapshotStore, canonical_snapshot, hydrate, save};
+use fantatt_rules::ShapeViolation;
 
 use common::{LedgerLog, commit_for, facts, mint, normalize, parse_fixture};
 
@@ -123,6 +124,45 @@ fn foreign_contest(appearance: &PlayerAppearance) -> fantatt_core::appearance::A
     }
 }
 
+/// one set that records forty-four points for the player: no recorded set of a
+/// matchday passes forty, so the shapes refuse the document while the domain
+/// layer still accepts the appearance.
+fn absurd_sets(appearance: &PlayerAppearance) -> fantatt_core::appearance::AppearanceContest {
+    let mut contest = foreign_contest(appearance);
+    let mut scoreline = contest.sets.scoreline().to_vec();
+    if let Some(first) = scoreline.first_mut() {
+        *first = fantatt_core::appearance::SetScore::new(44, first.opponent());
+    }
+    contest.sets = fantatt_core::appearance::Sets::new(scoreline);
+    contest
+}
+
+fn reshaped(
+    appearance: &PlayerAppearance,
+    contest: fantatt_core::appearance::AppearanceContest,
+) -> PlayerAppearance {
+    use fantatt_core::appearance::{AppearanceContext, AppearanceFacts, AppearanceKey};
+
+    let key = AppearanceKey::new(
+        appearance.appearance_id().clone(),
+        AppearanceContext::new(
+            appearance.player_id().clone(),
+            appearance.matchday_id().clone(),
+            appearance.tie_id().clone(),
+        ),
+    );
+    PlayerAppearance::new(AppearanceFacts::new(key, contest)).expect("valid appearance")
+}
+
+/// The same document with one set recording points no matchday produces.
+fn absurd_document(document: &MatchdayFacts) -> MatchdayFacts {
+    let mut broken = document.clone();
+    for appearance in &mut broken.appearances {
+        *appearance = reshaped(appearance, absurd_sets(appearance));
+    }
+    broken
+}
+
 #[test]
 fn asserting_recorded_matchdays_materialises_the_documented_facts() {
     let documents = recorded();
@@ -230,6 +270,51 @@ fn a_failed_batch_leaves_the_committed_graph_untouched() {
     for other in &documents[1..] {
         assert_matchday(&graph, other).expect("asserted");
     }
+    assert!(canonical_snapshot(&graph).expect("after").len() > before.len());
+}
+
+#[test]
+fn a_document_the_shapes_refuse_is_quarantined_and_nothing_is_written() {
+    let documents = recorded();
+    let graph = new_graph();
+    let broken = absurd_document(&documents[0]);
+    let error = assert_matchday(&graph, &broken).expect_err("shape violation");
+    let GraphError::Quarantined {
+        document,
+        count,
+        violations,
+    } = error
+    else {
+        panic!("a document the shapes refuse is quarantined, not accepted");
+    };
+    assert_parked(&document, count, &violations);
+    assert_eq!(graph.quad_count().expect("count"), 0);
+    assert!(graph.named_graphs().expect("graphs").is_empty());
+}
+
+/// The parked record carries the content address of the offending document, the
+/// violation count, and the constraint the shapes broke.
+fn assert_parked(document: &str, count: usize, violations: &[ShapeViolation]) {
+    assert!(!document.is_empty(), "the parked document is addressed");
+    assert_eq!(count, violations.len());
+    let names_the_points_range = violations.iter().any(|violation| {
+        violation
+            .component
+            .ends_with("MaxInclusiveConstraintComponent")
+    });
+    assert!(names_the_points_range, "{violations:?}");
+}
+
+#[test]
+fn a_quarantined_document_leaves_the_committed_graph_untouched() {
+    let documents = recorded();
+    let graph = new_graph();
+    assert_matchday(&graph, &documents[0]).expect("asserted");
+    let before = canonical_snapshot(&graph).expect("snapshot");
+    let broken = absurd_document(&documents[1]);
+    assert!(assert_matchday(&graph, &broken).is_err());
+    assert_eq!(canonical_snapshot(&graph).expect("snapshot"), before);
+    assert_matchday(&graph, &documents[1]).expect("the refused document still asserts intact");
     assert!(canonical_snapshot(&graph).expect("after").len() > before.len());
 }
 
