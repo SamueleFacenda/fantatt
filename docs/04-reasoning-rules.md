@@ -24,7 +24,7 @@ independently checked.
 | RDF store | `oxigraph` | 0.5.13 (2026-10-22) | SPARQL 1.1 query/update, atomic writes |
 | Shape validation | `shacl` + `rudof_rdf` | 0.3.42 (2026-11-24) | SHACL validation of asserted facts on the native in-memory engine (docs/adr/0012) |
 | Closure | `reasonable` | 0.5.0-a1 / 0.4.4 | RDFS + OWL 2 RL materialisation |
-| Rules + proofs | `eyeron` | 0.9.2 (2026-11-09) | N3 rules with **checkable proof certificates** |
+| Rules + proofs | `eyeron` | 0.9.3 (2026-11-28) | N3 rules with **checkable proof certificates** |
 | Rule language (authored) | N3 / SPARQL CONSTRUCT | — | Declarative, reviewable |
 
 **Decision:** three rule engines, one store. Oxigraph holds the graph and answers
