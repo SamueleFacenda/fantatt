@@ -1,0 +1,2 @@
+# One line per violation, compared after the runner sorts them:
+# <component> focus=<iri> path=<iri|-> value=<value|->

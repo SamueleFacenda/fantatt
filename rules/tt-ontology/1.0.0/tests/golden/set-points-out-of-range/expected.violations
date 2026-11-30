@@ -1,0 +1,8 @@
+# One line per violation, compared after the runner sorts them:
+# <component> focus=<iri> path=<iri|-> value=<value|->
+# the player points pass forty and the opponent points follow them, and the set
+# the appearance names no longer conforms to tt:SetShape, so the document is
+# refused on three counts.
+http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent focus=https://fantatt.org/data/set/01ARZ3U5D9W4S6R9N2M7L1K0J path=https://fantatt.org/ontology/tt#setOpponentPoints value="42"^^xsd:integer
+http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent focus=https://fantatt.org/data/set/01ARZ3U5D9W4S6R9N2M7L1K0J path=https://fantatt.org/ontology/tt#setPlayerPoints value="44"^^xsd:integer
+http://www.w3.org/ns/shacl#NodeConstraintComponent focus=https://fantatt.org/data/appearance/01ARZ3R2A6T1P3N6K9J4H8G7F path=https://fantatt.org/ontology/tt#hasSet value=https://fantatt.org/data/set/01ARZ3U5D9W4S6R9N2M7L1K0J

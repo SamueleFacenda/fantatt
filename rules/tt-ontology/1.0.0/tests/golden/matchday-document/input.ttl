@@ -1,0 +1,87 @@
+# One asserted matchday document in full: the matchday with its competition and
+# status, the tie it schedules, a played appearance with its sets, an unplayed
+# appearance the portal records without a result, and the commit that carries
+# the provenance. Every shape in shapes/shapes.ttl is satisfied.
+@prefix tt:    <https://fantatt.org/ontology/tt#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fantatt.org/data/matchday/01ARZ3ND8XQK0C4V6B8N2QWE9> a tt:Matchday ;
+  tt:number "1"^^xsd:integer ;
+  tt:inCompetition <https://fantatt.org/data/competition/c2-trentino-a> ;
+  tt:status tt:Complete ;
+  tt:scheduledDate "2026-09-26"^^xsd:date ;
+  tt:hasTie <https://fantatt.org/data/tie/01ARZ3P0Y4W7J2M5K8H3G6F9D> ;
+  tt:bitemporalAssertedAt "2026-09-26T20:41:03Z"^^xsd:dateTime ;
+  prov:wasGeneratedBy <https://fantatt.org/data/commit/01ARZ3Q1Z5V2N4L7J9K0H8G6F> .
+
+<https://fantatt.org/data/tie/01ARZ3P0Y4W7J2M5K8H3G6F9D> a tt:Tie ;
+  tt:inMatchday <https://fantatt.org/data/matchday/01ARZ3ND8XQK0C4V6B8N2QWE9> ;
+  tt:decided "true"^^xsd:boolean .
+
+<https://fantatt.org/data/appearance/01ARZ3R2A6T1P3N6K9J4H8G7F> a tt:PlayerAppearance ;
+  tt:player <https://fantatt.org/data/player/01ARZ3S3B7U2Q4P7L0K5J9H8G> ;
+  tt:matchday <https://fantatt.org/data/matchday/01ARZ3ND8XQK0C4V6B8N2QWE9> ;
+  tt:tie <https://fantatt.org/data/tie/01ARZ3P0Y4W7J2M5K8H3G6F9D> ;
+  tt:appearanceKind tt:Singles ;
+  tt:played "true"^^xsd:boolean ;
+  tt:setsWon "3"^^xsd:integer ;
+  tt:setsLost "0"^^xsd:integer ;
+  tt:outcome tt:Win ;
+  tt:isAway "false"^^xsd:boolean ;
+  tt:isDecider "false"^^xsd:boolean ;
+  tt:isComeback "false"^^xsd:boolean ;
+  tt:isTeamWin "true"^^xsd:boolean ;
+  tt:isDoublet "false"^^xsd:boolean ;
+  tt:opponent <https://fantatt.org/data/player/01ARZ3T4C8V3R5Q8M1L6K0J9H> ;
+  tt:opponentRatingAdjusted "2100"^^xsd:integer ;
+  tt:hasSet <https://fantatt.org/data/set/01ARZ3U5D9W4S6R9N2M7L1K0J> ,
+             <https://fantatt.org/data/set/01ARZ3V6E0X5T7S0P3N8M2L1K> ,
+             <https://fantatt.org/data/set/01ARZ3W7F1Y6U8T1Q4P9N3M2L> ;
+  tt:bitemporalAssertedAt "2026-09-26T20:41:03Z"^^xsd:dateTime ;
+  tt:bitemporalValidFrom "2026-09-26"^^xsd:date ;
+  prov:wasGeneratedBy <https://fantatt.org/data/commit/01ARZ3Q1Z5V2N4L7J9K0H8G6F> .
+
+<https://fantatt.org/data/set/01ARZ3U5D9W4S6R9N2M7L1K0J> a tt:Set ;
+  tt:setOrdinal "1"^^xsd:integer ;
+  tt:setPlayerPoints "11"^^xsd:integer ;
+  tt:setOpponentPoints "6"^^xsd:integer .
+
+<https://fantatt.org/data/set/01ARZ3V6E0X5T7S0P3N8M2L1K> a tt:Set ;
+  tt:setOrdinal "2"^^xsd:integer ;
+  tt:setPlayerPoints "11"^^xsd:integer ;
+  tt:setOpponentPoints "5"^^xsd:integer .
+
+<https://fantatt.org/data/set/01ARZ3W7F1Y6U8T1Q4P9N3M2L> a tt:Set ;
+  tt:setOrdinal "3"^^xsd:integer ;
+  tt:setPlayerPoints "11"^^xsd:integer ;
+  tt:setOpponentPoints "9"^^xsd:integer .
+
+# why: the portal records a tie the matchday will play later with no result, and
+# the document carries it as an appearance that has not played yet.
+<https://fantatt.org/data/appearance/01ARZ3X8G2Z7V9U2R5P0N4M3L> a tt:PlayerAppearance ;
+  tt:player <https://fantatt.org/data/player/01ARZ3Y9H3A8W0V3S6Q1P5N4M> ;
+  tt:matchday <https://fantatt.org/data/matchday/01ARZ3ND8XQK0C4V6B8N2QWE9> ;
+  tt:tie <https://fantatt.org/data/tie/01ARZ3P0Y4W7J2M5K8H3G6F9D> ;
+  tt:appearanceKind tt:Singles ;
+  tt:played "false"^^xsd:boolean ;
+  tt:setsWon "0"^^xsd:integer ;
+  tt:setsLost "0"^^xsd:integer ;
+  tt:isAway "true"^^xsd:boolean ;
+  tt:isDecider "false"^^xsd:boolean ;
+  tt:isComeback "false"^^xsd:boolean ;
+  tt:isTeamWin "false"^^xsd:boolean ;
+  tt:isDoublet "false"^^xsd:boolean ;
+  tt:opponent <https://fantatt.org/data/player/01ARZ3S3B7U2Q4P7L0K5J9H8G> ;
+  tt:bitemporalAssertedAt "2026-09-26T20:41:03Z"^^xsd:dateTime ;
+  prov:wasGeneratedBy <https://fantatt.org/data/commit/01ARZ3Q1Z5V2N4L7J9K0H8G6F> .
+
+<https://fantatt.org/data/commit/01ARZ3Q1Z5V2N4L7J9K0H8G6F> a tt:AssertionCommit ;
+  tt:commitId "01ARZ3Q1Z5V2N4L7J9K0H8G6F" ;
+  tt:graphName "<https://fantatt.org/data/matchday/01ARZ3ND8XQK0C4V6B8N2QWE9/asserted/01ARZ3Q1Z5V2N4L7J9K0H8G6F>" ;
+  tt:importVersion "0.1.0" ;
+  tt:sourceUrl "https://www.fitet.it/giornata.php?INCONTRO=370793" ;
+  tt:contentHash "b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c" ;
+  prov:wasAttributedTo <https://fantatt.org/data/agent/fitet-ingest> ;
+  prov:startedAt "2026-09-26T20:41:03Z"^^xsd:dateTime ;
+  prov:endedAt "2026-09-26T20:41:03Z"^^xsd:dateTime .
