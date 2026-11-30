@@ -1,0 +1,80 @@
+# The SHACL shapes the assert pipeline validates every document against
+# (docs/03-knowledge-graph.md §3 and §6). A document that violates a shape is
+# quarantined with the report these constraints produce, never silently
+# repaired, so a malformed ingest page leaves the graph exactly as it was.
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix tt:   <https://fantatt.org/ontology/tt#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# The shapes are open in what a node may carry: partner, opponent,
+# opponentRatingAdjusted, outcome, scheduledDate, and bitemporalValidFrom are
+# recorded only when the source states them, so sh:closed would refuse the
+# documents the portal legitimately records. Closedness is enforced where it
+# matters — a missing mandatory fact — through sh:minCount.
+
+tt:MatchdayShape a sh:NodeShape ;
+  sh:targetClass tt:Matchday ;
+  sh:property [ sh:path tt:number ; sh:minCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ,
+               [ sh:path tt:inCompetition ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
+               [ sh:path tt:status ; sh:minCount 1 ;
+                 sh:in ( tt:Scheduled tt:Partial tt:Complete tt:Cancelled ) ] ,
+               [ sh:path tt:scheduledDate ; sh:maxCount 1 ; sh:datatype xsd:date ] ,
+               # why: a scheduled matchday records the ties it will play before
+               # any of them is decided, so a matchday without a tie is a
+               # legitimate state rather than a violation.
+               [ sh:path tt:hasTie ; sh:nodeKind sh:IRI ] .
+
+tt:TieShape a sh:NodeShape ;
+  sh:targetClass tt:Tie ;
+  sh:property [ sh:path tt:inMatchday ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
+               [ sh:path tt:decided ; sh:minCount 1 ; sh:datatype xsd:boolean ] ,
+               [ sh:path tt:format ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] .
+
+tt:PlayerAppearanceShape a sh:NodeShape ;
+  sh:targetClass tt:PlayerAppearance ;
+  sh:property [ sh:path tt:player ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
+               [ sh:path tt:matchday ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
+               [ sh:path tt:tie ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
+               [ sh:path tt:appearanceKind ; sh:minCount 1 ; sh:in ( tt:Singles tt:Doubles ) ] ,
+               [ sh:path tt:played ; sh:minCount 1 ; sh:datatype xsd:boolean ] ,
+               [ sh:path tt:setsWon ; sh:minCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ,
+               [ sh:path tt:setsLost ; sh:minCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ,
+               [ sh:path tt:outcome ; sh:maxCount 1 ; sh:in ( tt:Win tt:Loss ) ] ,
+               [ sh:path tt:isAway ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ,
+               [ sh:path tt:isDecider ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ,
+               [ sh:path tt:isComeback ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ,
+               [ sh:path tt:isTeamWin ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ,
+               [ sh:path tt:isDoublet ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ,
+               [ sh:path tt:partner ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+               [ sh:path tt:opponent ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+               [ sh:path tt:opponentRatingAdjusted ; sh:maxCount 1 ; sh:datatype xsd:integer ] ,
+               # why: an unplayed appearance records no set, so hasSet carries no
+               # cardinality; a played one is guarded by the scoring entry point
+               # of the core bundle rather than by a shape.
+               [ sh:path tt:hasSet ; sh:node tt:SetShape ] ,
+               [ sh:path tt:bitemporalAssertedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ,
+               [ sh:path tt:bitemporalValidFrom ; sh:maxCount 1 ; sh:datatype xsd:date ] ,
+               [ sh:path prov:wasGeneratedBy ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+# why: a recorded set runs to eleven with a two-point margin, so deuce can pass
+# twenty but never forty: a value beyond that bound is a corrupted cell, not a
+# marathon set (the recorded corpus peaks at sixteen).
+tt:SetShape a sh:NodeShape ;
+  sh:targetClass tt:Set ;
+  sh:property [ sh:path tt:setOrdinal ; sh:minCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ,
+               [ sh:path tt:setPlayerPoints ; sh:minCount 1 ; sh:datatype xsd:integer ;
+                 sh:minInclusive 0 ; sh:maxInclusive 40 ] ,
+               [ sh:path tt:setOpponentPoints ; sh:minCount 1 ; sh:datatype xsd:integer ;
+                 sh:minInclusive 0 ; sh:maxInclusive 40 ] .
+
+tt:AssertionCommitShape a sh:NodeShape ;
+  sh:targetClass tt:AssertionCommit ;
+  sh:property [ sh:path tt:commitId ; sh:minCount 1 ; sh:datatype xsd:string ] ,
+               [ sh:path tt:graphName ; sh:minCount 1 ; sh:datatype xsd:string ] ,
+               [ sh:path tt:importVersion ; sh:minCount 1 ; sh:datatype xsd:string ] ,
+               [ sh:path tt:sourceUrl ; sh:minCount 1 ; sh:datatype xsd:string ] ,
+               [ sh:path tt:contentHash ; sh:minCount 1 ; sh:datatype xsd:string ] ,
+               [ sh:path prov:wasAttributedTo ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
+               [ sh:path prov:startedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ,
+               [ sh:path prov:endedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .

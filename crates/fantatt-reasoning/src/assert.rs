@@ -8,6 +8,7 @@ use time::Date;
 use crate::commit::{Commit, CommitId};
 use crate::error::GraphError;
 use crate::graph::Graph;
+use crate::shapes::committed;
 use crate::vocabulary::{self, data, ontology, prov, rdf_term};
 
 /// One tie of the asserted matchday, with the decision the source recorded.
@@ -42,24 +43,46 @@ pub struct Asserted {
 ///
 /// The whole document is materialized in memory first and written in one
 /// storage transaction, so a document that fails validation (an appearance of
-/// another matchday, an appearance naming a tie the matchday does not
-/// schedule) leaves the graph exactly as it was.
+/// another matchday, an appearance naming a tie the matchday does not schedule,
+/// a triple a SHACL shape refuses) leaves the graph exactly as it was. A
+/// document the shapes refuse is quarantined: the violation travels in the
+/// error instead of the document reaching the store.
 pub fn assert_matchday(graph: &Graph, facts: &MatchdayFacts) -> Result<Asserted, GraphError> {
     validate(facts)?;
     let document = document_triples(facts)?;
     let commit_id = CommitId::hash_of(&canonical_bytes(&document)?);
     let graph_name = assertion_graph(&facts.matchday_id, &commit_id);
-    let mut quads = to_quads(&document, &graph_name);
-    quads.extend(to_quads(
-        &commit_triples(facts, &commit_id, &graph_name)?,
-        &graph_name,
-    ));
+    let mut asserted = document;
+    asserted.extend(commit_triples(facts, &commit_id, &graph_name)?);
+    check_shapes(&asserted, &commit_id)?;
+    let quads = to_quads(&asserted, &graph_name);
     let triples = quads.len();
     if graph.has_graph(&graph_name)? {
         graph.remove_graph(&graph_name)?;
     }
     graph.insert_quads(&quads)?;
     Ok(Asserted { commit_id, triples })
+}
+
+/// The document must satisfy every shape the committed ontology carries before
+/// it is written: a violation parks the document with its report rather than
+/// entering the graph.
+fn check_shapes(document: &[Triple], commit_id: &CommitId) -> Result<(), GraphError> {
+    let shapes = committed()?;
+    let violations = shapes
+        .validate(
+            &sorted_ntriples(document)?,
+            &fantatt_rules::RDFFormat::NTriples,
+        )
+        .map_err(|source| GraphError::Rules { source })?;
+    if violations.is_empty() {
+        return Ok(());
+    }
+    Err(GraphError::Quarantined {
+        document: commit_id.as_str().to_string(),
+        count: violations.len(),
+        violations,
+    })
 }
 
 fn validate(facts: &MatchdayFacts) -> Result<(), GraphError> {
@@ -370,6 +393,13 @@ fn document_nodes(facts: &MatchdayFacts) -> Result<Vec<NamedNode>, GraphError> {
 }
 
 fn canonical_bytes(triples: &[Triple]) -> Result<Vec<u8>, GraphError> {
+    Ok(sorted_ntriples(triples)?.into_bytes())
+}
+
+/// The canonical N-Triples serialisation of one document: one line per triple,
+/// sorted, so the same document always addresses the same bytes — both the
+/// commit id and the shape validation read this serialisation.
+fn sorted_ntriples(triples: &[Triple]) -> Result<String, GraphError> {
     let mut lines: Vec<String> = Vec::with_capacity(triples.len());
     for triple in triples {
         let mut serializer = RdfSerializer::from_format(RdfFormat::NTriples).for_writer(Vec::new());
@@ -378,7 +408,7 @@ fn canonical_bytes(triples: &[Triple]) -> Result<Vec<u8>, GraphError> {
         lines.push(String::from_utf8(bytes).map_err(|_| GraphError::NotSolutions)?);
     }
     lines.sort();
-    Ok(lines.concat().into_bytes())
+    Ok(lines.concat())
 }
 
 fn to_quads(triples: &[Triple], graph_name: &NamedNode) -> Vec<Quad> {

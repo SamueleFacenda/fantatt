@@ -22,25 +22,26 @@ independently checked.
 | Concern | Tool | Version | Role |
 | --- | --- | --- | --- |
 | RDF store | `oxigraph` | 0.5.13 (2026-10-22) | SPARQL 1.1 query/update, atomic writes |
-| Shape validation | `rudof` | 0.1.12 (2024-08-13) | SHACL/ShEx validation of asserted facts (workspace dependency arrives with G1.9) |
+| Shape validation | `shacl` + `rudof_rdf` | 0.3.42 (2026-11-24) | SHACL validation of asserted facts on the native in-memory engine (docs/adr/0012) |
 | Closure | `reasonable` | 0.5.0-a1 / 0.4.4 | RDFS + OWL 2 RL materialisation |
 | Rules + proofs | `eyeron` | 0.9.2 (2026-11-09) | N3 rules with **checkable proof certificates** |
 | Rule language (authored) | N3 / SPARQL CONSTRUCT | — | Declarative, reviewable |
 
 **Decision:** three rule engines, one store. Oxigraph holds the graph and answers
 SPARQL; N3 rules in eyeron express game logic and emit proofs; SHACL shapes in
-rudof guard data integrity on ingest. Rejected: `crepe` (rules fixed at compile
-time — cannot be authored at runtime), `oxirs-rule` (pre-1.0, 3 breaking releases
-in 7 months), TypeDB 3.x (replaced inference with explicit functions),
-TerminusDB (no SPARQL, Prolog core, no Rust embedding), Jena/Fuseki (JVM),
-CozoDB and differential-datalog (both dormant).
+the `shacl` crate guard data integrity on ingest. Rejected: `crepe` (rules fixed
+at compile time — cannot be authored at runtime), `oxirs-rule` (pre-1.0, 3
+breaking releases in 7 months), TypeDB 3.x (replaced inference with explicit
+functions), TerminusDB (no SPARQL, Prolog core, no Rust embedding), Jena/Fuseki
+(JVM), CozoDB and differential-datalog (both dormant).
 
 ## 3. Rule bundle format
 
 ```
 rules/<rulesetName>/<semver>/
-  manifest.toml        # name, version, provenance, entry points
-  ontology/*.ttl       # vocabulary + SHACL shapes
+  manifest.toml        # name, version, provenance, entry points, artifacts
+  ontology/*.ttl       # vocabulary
+  shapes/*.ttl         # SHACL shapes the vocabulary satisfies
   rules/*.n3           # game logic
   queries/*.rq         # SPARQL derivations and reports
   tests/               # golden graph in, expected facts/proofs out
@@ -51,9 +52,17 @@ rules/<rulesetName>/<semver>/
 name = "fantatt-core"
 version = "1.4.0"
 entrypoints = ["roster.validate", "scoring.matchday", "auction.bid", "settle.standings"]
-requires = ["tt-ontology@1.2.0"]
+artifacts = ["shapes"]
+requires = ["tt-ontology@1.0.0"]
 evidence = { source = "git", commit = "…", spec = "docs/05-scoring-spec.md §3" }
 ```
+
+A bundle either calls entry points or carries an artifact kind, and the manifest
+says which: `tt-ontology` declares `artifacts = ["shapes"]` and no entry point,
+because it holds the shared vocabulary and the SHACL shapes the assert pipeline
+validates every document against (docs/03-knowledge-graph.md §3 and §6). A
+manifest that declares neither, or an artifact kind the layout does not know, is
+refused, as is a declared artifact the bundle does not carry.
 
 `rulesetVersion` is the SHA-256 of the concatenation of the manifest and every
 rule file. Changing one constant creates a new ruleset and forces a recompute of
@@ -69,6 +78,19 @@ The digest covers the manifest bytes followed by every file the bundle carries,
 in sorted relative-path order, each contribution prefixed with its name length
 and its byte length so no two different file sets can hash alike. `just rules`
 loads every committed bundle and prints the version each one addresses.
+
+### 3.1 Shape conformance
+
+A shapes bundle proves its constraints through conformance golden cases beside
+its files: `tests/golden/<case>/input.ttl` is a document and
+`expected.violations` is one line per violation the shapes must report for it,
+each line naming the constraint component, the focus node, the property path,
+and the offending value (`-` where the slot is absent). `just shapes` compiles
+the shapes and validates every case: a case that answers exactly what it
+records passes, an edited shape or an edited expectation fails the gate, and a
+case with an empty expectation is a document the shapes must accept in full.
+The `tt-ontology` bundle ships the valid document case, one case per constraint
+family the shapes enforce, and the shapes the assert pipeline runs.
 
 ## 4. Core rule set
 

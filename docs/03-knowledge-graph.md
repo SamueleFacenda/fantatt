@@ -32,6 +32,13 @@ answers questions about them. Transactional records that need CRUD semantics
 
 ## 3. Vocabulary (turtle extract)
 
+The canonical vocabulary and the SHACL shapes that guard it live in the
+`tt-ontology` bundle (`rules/tt-ontology/1.0.0/`, content-addressed as a rule
+bundle): `ontology/tt.ttl` declares the classes and properties below and
+`shapes/shapes.ttl` enforces the constraints an asserted document must satisfy
+(docs/04-reasoning-rules.md §3.1). The extract below is the shape of the model,
+not a second copy of it.
+
 ```turtle
 tt:Player a owl:Class ;
   rdfs:label "Player" ;
@@ -180,8 +187,13 @@ named-graph commit:
   transaction.
 - Because the write is all-or-nothing, a document that fails validation (an
   appearance of another matchday, an appearance naming a tie the matchday does
-  not schedule) leaves the graph exactly as it was — the previous graphs stay
-  authoritative, per §8.
+  not schedule, a triple a SHACL shape refuses) leaves the graph exactly as it
+  was — the previous graphs stay authoritative, per §8.
+- Before the write, the document is validated against the committed shapes: a
+  violating document is quarantined, its violations travel in the error
+  (`GraphError::Quarantined`) for the ingest worker to park in
+  `fantatt.quarantine` with the report an admin reads, and nothing is silently
+  repaired (§8 of docs/04-reasoning-rules.md, docs/19-database-schema.md).
 - Re-asserting identical content hashes to the same commit and replaces its
   graph, so an unchanged portal plans no new history.
 - Every materialised fact node carries `prov:wasGeneratedBy` to its

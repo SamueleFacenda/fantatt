@@ -1,0 +1,24 @@
+# The matchday records a status the ontology does not declare: a status outside
+# the four the vocabulary names is a value the scoring rules cannot branch on,
+# so the document is quarantined instead of landing a state nobody interprets.
+@prefix tt:    <https://fantatt.org/ontology/tt#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fantatt.org/data/matchday/01ARZ3ND8XQK0C4V6B8N2QWE9> a tt:Matchday ;
+  tt:number "1"^^xsd:integer ;
+  tt:inCompetition <https://fantatt.org/data/competition/c2-trentino-a> ;
+  tt:status <https://fantatt.org/data/status/Draw> ;
+  tt:scheduledDate "2026-09-26"^^xsd:date ;
+  tt:bitemporalAssertedAt "2026-09-26T20:41:03Z"^^xsd:dateTime ;
+  prov:wasGeneratedBy <https://fantatt.org/data/commit/01ARZ3Q1Z5V2N4L7J9K0H8G6F> .
+
+<https://fantatt.org/data/commit/01ARZ3Q1Z5V2N4L7J9K0H8G6F> a tt:AssertionCommit ;
+  tt:commitId "01ARZ3Q1Z5V2N4L7J9K0H8G6F" ;
+  tt:graphName "<https://fantatt.org/data/matchday/01ARZ3ND8XQK0C4V6B8N2QWE9/asserted/01ARZ3Q1Z5V2N4L7J9K0H8G6F>" ;
+  tt:importVersion "0.1.0" ;
+  tt:sourceUrl "https://www.fitet.it/giornata.php?INCONTRO=370793" ;
+  tt:contentHash "b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c" ;
+  prov:wasAttributedTo <https://fantatt.org/data/agent/fitet-ingest> ;
+  prov:startedAt "2026-09-26T20:41:03Z"^^xsd:dateTime ;
+  prov:endedAt "2026-09-26T20:41:03Z"^^xsd:dateTime .

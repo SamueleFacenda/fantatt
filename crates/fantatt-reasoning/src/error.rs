@@ -72,4 +72,14 @@ pub enum GraphError {
 
     #[error("the snapshot {key} is not in the store")]
     Missing { key: String },
+
+    #[error("the rule artifacts this graph reads could not be loaded: {source}")]
+    Rules { source: fantatt_rules::BundleError },
+
+    #[error("the document {document} violates {count} shape constraint(s)")]
+    Quarantined {
+        document: String,
+        count: usize,
+        violations: Vec<fantatt_rules::ShapeViolation>,
+    },
 }

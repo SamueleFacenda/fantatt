@@ -9,6 +9,7 @@ const RULES_DIR: &str = "rules";
 const MANIFEST_FILE: &str = "manifest.toml";
 const README_FILE: &str = "README.md";
 const ONTOLOGY_DIR: &str = "ontology";
+const SHAPES_DIR: &str = "shapes";
 const QUERIES_DIR: &str = "queries";
 const TESTS_DIR: &str = "tests";
 const INPUT_GRAPH: &str = "input.ttl";
@@ -17,18 +18,19 @@ const EXPECTED_PROOF: &str = "expected.proof";
 const ENV_OVERRIDE: &str = "FANTATT_RULES_DIR";
 const MAX_ANCESTORS: usize = 8;
 
-/// What a bundle root may hold beside its manifest and its four sections.
+/// What a bundle root may hold beside its manifest and its sections.
 const ROOT_ENTRIES: &[&str] = &[
     MANIFEST_FILE,
     README_FILE,
     ONTOLOGY_DIR,
+    SHAPES_DIR,
     RULES_DIR,
     QUERIES_DIR,
     TESTS_DIR,
 ];
 
 /// The sections the layout declares, in the order the walk reads them.
-const SECTIONS: &[&str] = &[ONTOLOGY_DIR, RULES_DIR, QUERIES_DIR, TESTS_DIR];
+const SECTIONS: &[&str] = &[ONTOLOGY_DIR, SHAPES_DIR, RULES_DIR, QUERIES_DIR, TESTS_DIR];
 
 /// One file a bundle carries: its path relative to the bundle root and its
 /// bytes.
@@ -53,9 +55,9 @@ impl Bundle {
     /// Load the bundle rooted at one directory.
     ///
     /// The load fails when the manifest disagrees with its directory, an entry
-    /// point has no rule file or no golden case, or a file the layout does not
-    /// declare rides along, so an unintended edit cannot reach a ruleset version
-    /// silently.
+    /// point has no rule file or no golden case, a declared artifact kind has no
+    /// file, or a file the layout does not declare rides along, so an unintended
+    /// edit cannot reach a ruleset version silently.
     pub fn load(root: impl Into<PathBuf>) -> Result<Self, BundleError> {
         let root = root.into();
         Ok(Loader::new(&root)?.finish())
@@ -106,7 +108,28 @@ impl Loader {
         };
         loader.check_rule_files()?;
         loader.check_golden_cases()?;
+        loader.check_artifacts()?;
         Ok(loader)
+    }
+
+    /// A bundle that declares an artifact kind must carry it: a shapes claim
+    /// without a shapes file would address content that validates nothing.
+    fn check_artifacts(&self) -> Result<(), BundleError> {
+        for artifact in &self.manifest.artifacts {
+            let section = format!("{artifact}/");
+            if !self
+                .files
+                .iter()
+                .any(|file| file.relative.starts_with(&section))
+            {
+                return Err(BundleError::MissingArtifact {
+                    bundle: self.name(),
+                    artifact: artifact.clone(),
+                    path: format!("{section}*.ttl"),
+                });
+            }
+        }
+        Ok(())
     }
 
     fn check_rule_files(&self) -> Result<(), BundleError> {

@@ -1,0 +1,18 @@
+# The shared table-tennis ontology and the SHACL shapes that guard it: the
+# vocabulary every bundle reads and writes, and the constraints an asserted
+# document must satisfy before it enters the graph (docs/03-knowledge-graph.md
+# §1 to §3 and §6).
+name = "tt-ontology"
+version = "1.0.0"
+entrypoints = []
+
+# A bundle calls no entry point: it carries the shapes the assert pipeline
+# validates every document against, so a violating document is quarantined
+# instead of entering the graph (docs/04-reasoning-rules.md §3).
+artifacts = ["shapes"]
+requires = []
+
+[evidence]
+source = "docs/03-knowledge-graph.md"
+commit = "internal"
+spec = "G1.9"

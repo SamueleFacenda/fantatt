@@ -205,7 +205,7 @@ facade is selected in config; code never branches on provider names.
 | --- | --- |
 | `EmailSender` | `smtp` (lettre), `http-api` (Resend / Postmark / Mailgun / SES v2), `log` (development) |
 | `ObjectStore` | `s3`, `filesystem` |
-| `ReasoningEngine` | embedded Oxigraph + eyeron (rudof joins with G1.9) |
+| `ReasoningEngine` | embedded Oxigraph + eyeron, with SHACL shape validation on the assert path (`shacl` + `rudof_rdf`, docs/adr/0012) |
 | `Leadership` | single-node (in-process) / Postgres advisory lock |
 | `Queue` | Postgres LISTEN/NOTIFY, optional NATS |
 | `MetricsBackend` | OTLP |

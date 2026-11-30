@@ -13,6 +13,7 @@ pub mod commit;
 pub mod error;
 pub mod graph;
 pub mod rebuild;
+pub mod shapes;
 pub mod snapshot;
 pub mod vocabulary;
 

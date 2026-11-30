@@ -1,0 +1,124 @@
+# The shared table-tennis ontology: one namespace, one revision, one release
+# (docs/03-knowledge-graph.md §1 and §2). Every bundle that reads or writes game
+# facts declares a requirement on this revision, and the SHACL shapes beside it
+# (shapes/shapes.ttl) are the constraints the assert pipeline enforces on every
+# asserted document before it enters the graph.
+@prefix tt:  <https://fantatt.org/ontology/tt#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+## Matchday facts: the referto the ingest parser records (docs/06-data-pipeline.md §3.4).
+
+tt:Matchday a owl:Class ; rdfs:label "matchday"@en, "giornata"@it .
+tt:Tie a owl:Class ; rdfs:label "tie"@en, "incontro"@it .
+tt:PlayerAppearance a owl:Class ; rdfs:label "player appearance"@en .
+tt:Set a owl:Class ; rdfs:label "set"@en .
+tt:AppearanceKind a owl:Class ; rdfs:label "appearance kind"@en .
+tt:Outcome a owl:Class ; rdfs:label "outcome"@en .
+tt:MatchdayStatus a owl:Class ; rdfs:label "matchday status"@en .
+tt:TeamFormat a owl:Class ; rdfs:label "team format"@en .
+
+tt:Singles a tt:AppearanceKind . tt:Doubles a tt:AppearanceKind .
+tt:Win a tt:Outcome . tt:Loss a tt:Outcome .
+tt:Scheduled a tt:MatchdayStatus . tt:Partial a tt:MatchdayStatus .
+tt:Complete a tt:MatchdayStatus . tt:Cancelled a tt:MatchdayStatus .
+tt:Swaythling a tt:TeamFormat . tt:Edinburgh a tt:TeamFormat .
+
+## Roster and league facts: the fantasy side of the game world.
+
+tt:Player a owl:Class ; rdfs:label "player"@en, "giocatore"@it .
+tt:Competition a owl:Class ; rdfs:label "competition"@en, "campionato"@it .
+tt:DivisionTier a owl:Class ; rdfs:label "division tier"@en .
+tt:Gender a owl:Class ; rdfs:label "gender"@en .
+tt:League a owl:Class ; rdfs:label "league"@en, "lega"@it .
+tt:Squad a owl:Class ; rdfs:label "squad"@en, "squadra"@it .
+tt:SquadSlot a owl:Class ; rdfs:label "squad slot"@en .
+tt:SlotKind a owl:Class ; rdfs:label "slot kind"@en .
+tt:Manager a owl:Class ; rdfs:label "manager"@en .
+tt:OwnershipMode a owl:Class ; rdfs:label "ownership mode"@en .
+tt:Lot a owl:Class ; rdfs:label "auction lot"@en .
+tt:LotStatus a owl:Class ; rdfs:label "lot status"@en .
+tt:Bid a owl:Class ; rdfs:label "auction bid"@en .
+
+tt:Starter a tt:SlotKind . tt:Bench a tt:SlotKind .
+tt:Male a tt:Gender . tt:Female a tt:Gender .
+tt:Exclusive a tt:OwnershipMode . tt:Shared a tt:OwnershipMode .
+tt:Open a tt:LotStatus . tt:Closed a tt:LotStatus .
+
+tt:B2 a tt:DivisionTier ; tt:tierOrder "1"^^xsd:integer .
+tt:C1 a tt:DivisionTier ; tt:tierOrder "2"^^xsd:integer .
+tt:C2 a tt:DivisionTier ; tt:tierOrder "3"^^xsd:integer .
+tt:D1 a tt:DivisionTier ; tt:tierOrder "4"^^xsd:integer .
+tt:D2 a tt:DivisionTier ; tt:tierOrder "5"^^xsd:integer .
+
+## Provenance: every asserted fact names the commit that produced it.
+
+tt:AssertionCommit a owl:Class ; rdfs:label "assertion commit"@en .
+
+## The properties the pipeline materialises.
+
+tt:number a owl:DatatypeProperty ; rdfs:domain tt:Matchday ; rdfs:range xsd:integer .
+tt:scheduledDate a owl:DatatypeProperty ; rdfs:domain tt:Matchday ; rdfs:range xsd:date .
+tt:status a owl:ObjectProperty ; rdfs:domain tt:Matchday ; rdfs:range tt:MatchdayStatus .
+tt:inCompetition a owl:ObjectProperty ; rdfs:domain tt:Matchday ; rdfs:range tt:Competition .
+tt:hasTie a owl:ObjectProperty ; rdfs:domain tt:Matchday ; rdfs:range tt:Tie .
+tt:inMatchday a owl:ObjectProperty ; rdfs:domain tt:Tie ; rdfs:range tt:Matchday .
+tt:decided a owl:DatatypeProperty ; rdfs:domain tt:Tie ; rdfs:range xsd:boolean .
+tt:format a owl:ObjectProperty ; rdfs:domain tt:Tie ; rdfs:range tt:TeamFormat .
+tt:player a owl:ObjectProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range tt:Player .
+tt:matchday a owl:ObjectProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range tt:Matchday .
+tt:tie a owl:ObjectProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range tt:Tie .
+tt:appearanceKind a owl:ObjectProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range tt:AppearanceKind .
+tt:played a owl:DatatypeProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range xsd:boolean .
+tt:setsWon a owl:DatatypeProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range xsd:integer .
+tt:setsLost a owl:DatatypeProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range xsd:integer .
+tt:isAway a owl:DatatypeProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range xsd:boolean .
+tt:isDecider a owl:DatatypeProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range xsd:boolean .
+tt:isComeback a owl:DatatypeProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range xsd:boolean .
+tt:isTeamWin a owl:DatatypeProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range xsd:boolean .
+tt:isDoublet a owl:DatatypeProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range xsd:boolean .
+tt:partner a owl:ObjectProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range tt:Player .
+tt:opponent a owl:ObjectProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range tt:Player .
+tt:opponentRatingAdjusted a owl:DatatypeProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range xsd:integer .
+tt:outcome a owl:ObjectProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range tt:Outcome .
+tt:hasSet a owl:ObjectProperty ; rdfs:domain tt:PlayerAppearance ; rdfs:range tt:Set .
+tt:setOrdinal a owl:DatatypeProperty ; rdfs:domain tt:Set ; rdfs:range xsd:integer .
+tt:setPlayerPoints a owl:DatatypeProperty ; rdfs:domain tt:Set ; rdfs:range xsd:integer .
+tt:setOpponentPoints a owl:DatatypeProperty ; rdfs:domain tt:Set ; rdfs:range xsd:integer .
+tt:bitemporalAssertedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+tt:bitemporalValidFrom a owl:DatatypeProperty ; rdfs:range xsd:date .
+tt:commitId a owl:DatatypeProperty ; rdfs:domain tt:AssertionCommit ; rdfs:range xsd:string .
+tt:graphName a owl:DatatypeProperty ; rdfs:domain tt:AssertionCommit ; rdfs:range xsd:string .
+tt:importVersion a owl:DatatypeProperty ; rdfs:domain tt:AssertionCommit ; rdfs:range xsd:string .
+tt:sourceUrl a owl:DatatypeProperty ; rdfs:domain tt:AssertionCommit ; rdfs:range xsd:string .
+tt:contentHash a owl:DatatypeProperty ; rdfs:domain tt:AssertionCommit ; rdfs:range xsd:string .
+
+## The properties the roster, league, and auction goals read.
+
+tt:playerId a owl:DatatypeProperty ; rdfs:domain tt:Player ; rdfs:range xsd:string .
+tt:fullName a owl:DatatypeProperty ; rdfs:domain tt:Player ; rdfs:range xsd:string .
+tt:gender a owl:ObjectProperty ; rdfs:domain tt:Player ; rdfs:range tt:Gender .
+tt:rating a owl:DatatypeProperty ; rdfs:domain tt:Player ; rdfs:range xsd:integer .
+tt:ratingAsOf a owl:DatatypeProperty ; rdfs:range xsd:date .
+tt:playsIn a owl:ObjectProperty ; rdfs:domain tt:Player ; rdfs:range tt:Competition .
+tt:divisionTier a owl:ObjectProperty ; rdfs:domain tt:Competition ; rdfs:range tt:DivisionTier .
+tt:region a owl:DatatypeProperty ; rdfs:range xsd:string .
+tt:seasonYear a owl:DatatypeProperty ; rdfs:domain tt:Competition ; rdfs:range xsd:integer .
+tt:tierOrder a owl:DatatypeProperty ; rdfs:domain tt:DivisionTier ; rdfs:range xsd:integer .
+tt:ownershipMode a owl:ObjectProperty ; rdfs:domain tt:League ; rdfs:range tt:OwnershipMode .
+tt:startingBudget a owl:DatatypeProperty ; rdfs:domain tt:League ; rdfs:range xsd:decimal .
+tt:hasSquad a owl:ObjectProperty ; rdfs:domain tt:League ; rdfs:range tt:Squad .
+tt:inLeague a owl:ObjectProperty ; rdfs:domain tt:Manager , tt:Lot ; rdfs:range tt:League .
+tt:hasSlot a owl:ObjectProperty ; rdfs:domain tt:Squad ; rdfs:range tt:SquadSlot .
+tt:slotTier a owl:ObjectProperty ; rdfs:domain tt:SquadSlot ; rdfs:range tt:DivisionTier .
+tt:slotKind a owl:ObjectProperty ; rdfs:domain tt:SquadSlot ; rdfs:range tt:SlotKind .
+tt:slotPlayer a owl:ObjectProperty ; rdfs:domain tt:SquadSlot ; rdfs:range tt:Player .
+tt:month a owl:DatatypeProperty ; rdfs:range xsd:gYearMonth .
+tt:manager a owl:ObjectProperty ; rdfs:domain tt:Bid ; rdfs:range tt:Manager .
+tt:lot a owl:ObjectProperty ; rdfs:domain tt:Bid ; rdfs:range tt:Lot .
+tt:amount a owl:DatatypeProperty ; rdfs:domain tt:Bid ; rdfs:range xsd:decimal .
+tt:placedAt a owl:DatatypeProperty ; rdfs:domain tt:Bid ; rdfs:range xsd:dateTime .
+tt:budget a owl:DatatypeProperty ; rdfs:domain tt:Manager ; rdfs:range xsd:decimal .
+tt:committed a owl:DatatypeProperty ; rdfs:domain tt:Manager ; rdfs:range xsd:decimal .

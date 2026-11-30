@@ -1,0 +1,39 @@
+# The set records forty-four points for the player: no set of a recorded
+# matchday passes forty, so the document violates the points range and is
+# quarantined with the report instead of the set entering the graph.
+@prefix tt:    <https://fantatt.org/ontology/tt#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fantatt.org/data/appearance/01ARZ3R2A6T1P3N6K9J4H8G7F> a tt:PlayerAppearance ;
+  tt:player <https://fantatt.org/data/player/01ARZ3S3B7U2Q4P7L0K5J9H8G> ;
+  tt:matchday <https://fantatt.org/data/matchday/01ARZ3ND8XQK0C4V6B8N2QWE9> ;
+  tt:tie <https://fantatt.org/data/tie/01ARZ3P0Y4W7J2M5K8H3G6F9D> ;
+  tt:appearanceKind tt:Singles ;
+  tt:played "true"^^xsd:boolean ;
+  tt:setsWon "1"^^xsd:integer ;
+  tt:setsLost "0"^^xsd:integer ;
+  tt:outcome tt:Win ;
+  tt:isAway "false"^^xsd:boolean ;
+  tt:isDecider "false"^^xsd:boolean ;
+  tt:isComeback "false"^^xsd:boolean ;
+  tt:isTeamWin "true"^^xsd:boolean ;
+  tt:isDoublet "false"^^xsd:boolean ;
+  tt:hasSet <https://fantatt.org/data/set/01ARZ3U5D9W4S6R9N2M7L1K0J> ;
+  tt:bitemporalAssertedAt "2026-09-26T20:41:03Z"^^xsd:dateTime ;
+  prov:wasGeneratedBy <https://fantatt.org/data/commit/01ARZ3Q1Z5V2N4L7J9K0H8G6F> .
+
+<https://fantatt.org/data/set/01ARZ3U5D9W4S6R9N2M7L1K0J> a tt:Set ;
+  tt:setOrdinal "1"^^xsd:integer ;
+  tt:setPlayerPoints "44"^^xsd:integer ;
+  tt:setOpponentPoints "42"^^xsd:integer .
+
+<https://fantatt.org/data/commit/01ARZ3Q1Z5V2N4L7J9K0H8G6F> a tt:AssertionCommit ;
+  tt:commitId "01ARZ3Q1Z5V2N4L7J9K0H8G6F" ;
+  tt:graphName "<https://fantatt.org/data/appearance/01ARZ3R2A6T1P3N6K9J4H8G7F/asserted/01ARZ3Q1Z5V2N4L7J9K0H8G6F>" ;
+  tt:importVersion "0.1.0" ;
+  tt:sourceUrl "https://www.fitet.it/giornata.php?INCONTRO=370793" ;
+  tt:contentHash "b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c" ;
+  prov:wasAttributedTo <https://fantatt.org/data/agent/fitet-ingest> ;
+  prov:startedAt "2026-09-26T20:41:03Z"^^xsd:dateTime ;
+  prov:endedAt "2026-09-26T20:41:03Z"^^xsd:dateTime .

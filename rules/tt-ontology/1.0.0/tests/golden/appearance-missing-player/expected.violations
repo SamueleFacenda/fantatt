@@ -1,0 +1,3 @@
+# One line per violation, compared after the runner sorts them:
+# <component> focus=<iri> path=<iri|-> value=<value|->
+http://www.w3.org/ns/shacl#MinCountConstraintComponent focus=https://fantatt.org/data/appearance/01ARZ3R2A6T1P3N6K9J4H8G7F path=https://fantatt.org/ontology/tt#player value=-
