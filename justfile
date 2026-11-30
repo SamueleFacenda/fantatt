@@ -37,6 +37,13 @@ fixtures-verify:
 rules:
     cargo run -q --bin fantatt-rules -- verify
 
+# Verify the SHACL conformance golden cases every shapes bundle carries: the
+# case input graph validated against the compiled shapes must produce exactly
+# the violations the case records, so an edited shape fails the gate instead of
+# quietly changing what a violating document is.
+shapes:
+    cargo run -q --bin fantatt-rules -- shapes
+
 # Smoke the discovery sweep against the live portal: walk portale.fitet.org
 # through the polite fetch client, record the pages in the dev database, and
 # queue the work list. Needs network access; a second sweep follows to prove
@@ -62,7 +69,7 @@ fixtures-capture:
 
 # Full local gate suite: format, clippy, tests, fixture tree, comment lint,
 # secret scan, offline query data freshness, docs links, dependency watchdog.
-check: fmt-check lint test fixtures-verify rules comment-lint secrets db-offline-check docs-check watchdog watchdog-selftest
+check: fmt-check lint test fixtures-verify rules shapes comment-lint secrets db-offline-check docs-check watchdog watchdog-selftest
 
 # Lint with clippy, failing on any warning.
 lint:

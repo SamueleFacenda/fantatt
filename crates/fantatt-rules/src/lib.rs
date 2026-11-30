@@ -11,8 +11,15 @@ pub mod bundle;
 pub mod error;
 pub mod manifest;
 pub mod ruleset;
+pub mod shapes;
 
 pub use bundle::{Bundle, BundleFile, BundleSet, Verification};
 pub use error::BundleError;
 pub use manifest::{Evidence, Manifest};
 pub use ruleset::RulesetVersion;
+pub use shapes::{CaseOutcome, ShapeViolation, Shapes};
+
+/// The serialisation formats a document can arrive in when the shapes validate
+/// it: the canonical N-Triples the assert pipeline feeds the commit id, and the
+/// readable Turtle the conformance golden cases carry.
+pub use rudof_rdf::rdf_core::RDFFormat;
