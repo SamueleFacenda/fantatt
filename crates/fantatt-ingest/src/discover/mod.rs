@@ -8,9 +8,12 @@
 //! expansion levels below a championship and below a tournament index are
 //! gated by that comparison: a new or changed championship expands down to
 //! its matchday leaves, and the leaves — giornata pages, match details,
-//! bracket homes, classification headers — become the fetch jobs the worker
-//! drains. Discovery itself fetches only the pages it walks; the scheduler
-//! records every walked page in the ledger.
+//! bracket sections, classification headers — become the fetch jobs the
+//! worker drains. The tournament branch walks one level deeper than the
+//! championship one: the results page frames the bracket home, which links
+//! the tabellone home, which lists the section pages the parser reads.
+//! Discovery itself fetches only the pages it walks; the scheduler records
+//! every walked page in the ledger.
 
 mod ledger;
 mod source;
@@ -186,6 +189,18 @@ const EDGES: &[Edge] = &[
         Surface::TournamentResults,
         LinkKind::Frame,
         Surface::BracketHome,
+        false,
+    ),
+    (
+        Surface::BracketHome,
+        LinkKind::Href,
+        Surface::TabelloneHome,
+        false,
+    ),
+    (
+        Surface::TabelloneHome,
+        LinkKind::Href,
+        Surface::BracketSection,
         true,
     ),
 ];
@@ -470,6 +485,13 @@ mod tests {
         <frame src="elenco_gare.php?IDT=7&COM=1">
         <frame src="grigia_logo.php?ANNO=41&IDT=7">
     </frameset></html>"#;
+    const BRACKET_HOME: &[u8] = br#"<html><body><table><tr><td>
+        <p class="sint"><a href="tabelloni/7_1_home.html">Visualizza tabelloni finali</a></p>
+    </td></tr></table></body></html>"#;
+    const TABELLONE_HOME: &[u8] = br#"<html><body>
+        <a href="7_1_home-SXO51-0000.html">Singolo - gironi</a><br>
+        <a href="7_1_home-SXO51-0001.html">Singolo - eliminatoria diretta</a>&nbsp;&nbsp;&nbsp(incontri disputati 31/46, completezza: 67.4%)<br>
+    </body></html>"#;
     const INDEX: &[u8] = br#"<html><frameset>
         <frame src="elenco_campionati.php?ID_CAMP=2">
     </frameset></html>"#;
@@ -532,6 +554,15 @@ mod tests {
     /// list the regional tournament index frames, and the results chain the
     /// list links.
     fn tournament_tree() -> BTreeMap<String, &'static [u8]> {
+        tournament_index_tree()
+            .into_iter()
+            .chain(tournament_bracket_tree())
+            .collect()
+    }
+
+    /// The tournament index the regional tournament menu links, and the
+    /// frames the index itself names.
+    fn tournament_index_tree() -> BTreeMap<String, &'static [u8]> {
         let root = "https://portale.fitet.org/tornei";
         let pages = [
             (
@@ -546,10 +577,21 @@ mod tests {
                 format!("{root}/elenco_tornei.php?COMIT=1&ID=0&TOR=110"),
                 TOURNAMENT_LIST,
             ),
+        ];
+        pages.into_iter().collect()
+    }
+
+    /// The results chain below the tournament list: the results page, the
+    /// bracket home it frames, and the tabellone home the bracket home links.
+    fn tournament_bracket_tree() -> BTreeMap<String, &'static [u8]> {
+        let root = "https://portale.fitet.org/tornei";
+        let pages = [
             (
                 format!("{root}/visualizza_risultati.php?ANNO=41&COM=1&IDT=7"),
                 TOURNAMENT_RESULTS,
             ),
+            (format!("{root}/elenco_gare.php?COM=1&IDT=7"), BRACKET_HOME),
+            (format!("{root}/tabelloni/7_1_home.html"), TABELLONE_HOME),
         ];
         pages.into_iter().collect()
     }
@@ -599,7 +641,8 @@ mod tests {
             jobs,
             [
                 "https://portale.fitet.org/s/testaclassifica_auto.php?ID=1&ID_CLASS=248&PASS=20",
-                "https://portale.fitet.org/tornei/elenco_gare.php?COM=1&IDT=7",
+                "https://portale.fitet.org/tornei/tabelloni/7_1_home-SXO51-0000.html",
+                "https://portale.fitet.org/tornei/tabelloni/7_1_home-SXO51-0001.html",
                 "https://portale.fitet.org/c/giornata.php?CAM=1&FORMULA=17&INCONTRO=370793",
                 "https://portale.fitet.org/c/dettaglio_partita.php?ID=1594362",
             ]
@@ -617,6 +660,8 @@ mod tests {
         Surface::TournamentHeader,
         Surface::TournamentList,
         Surface::TournamentResults,
+        Surface::BracketHome,
+        Surface::TabelloneHome,
         Surface::ChampionshipIndex,
         Surface::ChampionshipList,
         Surface::ChampionshipPage,
