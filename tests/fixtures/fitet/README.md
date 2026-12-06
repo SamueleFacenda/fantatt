@@ -63,8 +63,48 @@ tests/fixtures/fitet/
     ├── visualizza_risultati_1_41.html     # visualizza_risultati.php: the tournament results frameset
     ├── elenco_gare_1_6.html               # elenco_gare.php: the bracket home of the Trento tournament
     ├── visualizza_risultati_2_41.html     # visualizza_risultati.php: a second tournament's frameset
-    └── elenco_gare_2_9.html               # elenco_gare.php: a second tournament's bracket home
+    ├── elenco_gare_2_9.html               # elenco_gare.php: a second tournament's bracket home
+    ├── bracket_home_934_30.html           # elenco_gare.php: a Top 1 tournament's bracket home
+    ├── bracket_home_935_30.html           # elenco_gare.php: a giovanile tournament's bracket home
+    ├── tabellone_home_1_6.html            # tabelloni/1_6_home.html: the Trento tabellone, four gare
+    ├── tabellone_home_2_9.html            # tabelloni/2_9_home.html: the Cortemaggiore tabellone, five gare
+    ├── tabellone_home_934_30.html         # tabelloni/934_30_home.html: the Sassari Top 1 tabellone
+    ├── tabellone_home_935_30.html         # tabelloni/935_30_home.html: the Terni giovanile tabellone
+    ├── tabellone_1_6_SXO51-0000.html      # fase gironi, Open2 (Trento)
+    ├── tabellone_1_6_SXO51-0001.html      # fase eliminatoria, Open2 (Trento): partial, 67.4%
+    ├── tabellone_1_6_SXO52-0002.html      # fase gironi, Open3
+    ├── tabellone_1_6_SXO52-0003.html      # fase eliminatoria, Open3
+    ├── tabellone_1_6_SXO53-0004.html      # fase gironi, Open5
+    ├── tabellone_1_6_SXO53-0005.html      # fase eliminatoria, Open5
+    ├── tabellone_1_6_SXO54-0006.html      # fase gironi, Open6
+    ├── tabellone_1_6_SXO54-0007.html      # fase eliminatoria, Open6
+    ├── tabellone_2_9_SXO51-0000.html      # fase gironi, Open1 (Cortemaggiore)
+    ├── tabellone_2_9_SXO51-0001.html      # fase eliminatoria, Open1
+    ├── tabellone_2_9_SXO52-0002.html      # fase gironi, Open4
+    ├── tabellone_2_9_SXO52-0003.html      # fase eliminatoria, Open4
+    ├── tabellone_2_9_SXO53-0004.html      # fase gironi, Open6
+    ├── tabellone_2_9_SXO53-0005.html      # fase eliminatoria, Open6
+    ├── tabellone_2_9_SXO54-0006.html      # fase gironi, Open7
+    ├── tabellone_2_9_SXO54-0007.html      # fase eliminatoria, Open7
+    ├── tabellone_2_9_SXO55-0008.html      # fase gironi, Open8
+    ├── tabellone_2_9_SXO55-0009.html      # fase eliminatoria, Open8
+    ├── tabellone_934_30_SMO51-0000.html   # fase gironi, singolo maschile Top 1 (Sassari)
+    ├── tabellone_934_30_SMO51-0001.html   # fase eliminatoria, singolo maschile Top 1
+    ├── tabellone_934_30_SFO51-0002.html   # fase gironi, singolo femminile Top 1
+    ├── tabellone_935_30_SMO51-0000.html   # fase gironi, singolo maschile Under11 (Terni)
+    ├── tabellone_935_30_SMO51-0001.html   # fase eliminatoria, singolo maschile Under11
+    ├── tabellone_935_30_SMO56-0011.html   # Top AB, parte alta: the placement bracket G1.11 parses
+    └── tabellone_935_30_SMO56-0011-final.html  # the Top AB final classification of the same gara
 ```
+
+The tournament axis below the bracket home was recorded with G1.11: a bracket
+home links the tabellone home (`tabelloni/{idt}_{com}_home.html`), which lists
+one page per gara and phase — the `fase gironi` and `fase eliminatoria` pages of
+the ordinary gare, the Top AB placement bracket (branch blocks, `Pos 1..Pos 32`
+labels, the third place among them), and the final classification page a Top AB
+gara links beside its bracket. The eliminatoria page of the Trento Open2 gara is
+partial (`incontri disputati 31/46, completezza: 67.4%`), so the golden set
+carries an incomplete bracket the parser must skip with a reason.
 
 The chain is deliberately complete: `menu.php` frames point at the region and
 championship surfaces, the region frameset carries the regional championship

@@ -18,6 +18,8 @@ pub enum SurfaceKind {
     TournamentList,
     TournamentResults,
     BracketHome,
+    TabelloneHome,
+    BracketSection,
     ChampionshipIndex,
     ChampionshipList,
     ChampionshipPage,
