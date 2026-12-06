@@ -10,6 +10,7 @@
 
 pub mod assert;
 pub mod commit;
+pub mod engine;
 pub mod error;
 pub mod graph;
 pub mod rebuild;
