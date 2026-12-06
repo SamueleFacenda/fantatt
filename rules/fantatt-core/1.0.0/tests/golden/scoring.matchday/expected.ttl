@@ -1,6 +1,7 @@
 # why: 5900 * 0.75 = 4425 and (4425 - 4070) / 400 = 0.8875, so the first
 # appearance keeps the floor multiplier; the second appearance faces a male
-# opponent, keeps 5200 unadjusted, and its ratio of 2.825 lifts the multiplier.
+# opponent, keeps 5200 unadjusted, and its ratio of 2.825 lifts the multiplier
+# (docs/05-scoring-spec.md §2.1 and §2.2).
 @prefix tt: <https://fantatt.org/ontology/tt#> .
 @prefix r:  <https://fantatt.org/rules/scoring/1.0.0#> .
 

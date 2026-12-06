@@ -1,5 +1,6 @@
-# why: the highest offer leads the lot and the manager keeps the budget the
-# committed offers leave (100 - 20).
+# why: the current best offer wins the lot — the offer the outbid check
+# refuses reports its violation instead — and the manager's remaining budget is
+# its budget minus its commitment (docs/04-reasoning-rules.md §5).
 @prefix r: <https://fantatt.org/rules/auction/1.0.0#> .
 
 <https://fantatt.org/data/lot/9> r:winningBid <https://fantatt.org/data/bid/91> .

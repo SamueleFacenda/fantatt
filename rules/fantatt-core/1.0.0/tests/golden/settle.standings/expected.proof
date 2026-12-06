@@ -1,9 +1,11 @@
-# why: the certificate the engine emits at G1.10 replaces this contract; until
-# then the verdict and the rules that must appear in it are the expectation.
+# why: one squad with three scored slots: the matchday aggregation sums them to
+# 24, the month aggregation carries that score, and the season aggregation
+# carries the month's total, so the smallest chain settles three standings
+# (docs/05-scoring-spec.md §11). No check fails, so the case decides checked
+# (docs/04-reasoning-rules.md §9).
 verdict: checked
 rules-fired:
-  - settle.standings.matchdayScore (read: squad <https://fantatt.org/data/squad/7f2a> slots scoring 10, 8, 6)
-  - settle.standings.monthStandings (read: squad <https://fantatt.org/data/squad/7f2a> month 2026-11, matchday score 24)
-  - settle.standings.seasonStandings (read: squad <https://fantatt.org/data/squad/7f2a> monthly total 24)
-derived:
-  - squad <https://fantatt.org/data/squad/7f2a> matchdayScore 24, monthStandings 24, seasonStandings 24
+  - settle.standings.matchdayScore
+  - settle.standings.monthStandings
+  - settle.standings.seasonStandings
+violations: []

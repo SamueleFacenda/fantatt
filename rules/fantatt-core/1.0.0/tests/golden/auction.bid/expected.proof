@@ -1,12 +1,12 @@
-# why: the certificate the engine emits at G1.10 replaces this contract; until
-# then the verdict and the rules that must appear in it are the expectation.
+# why: one open lot in an exclusive league with two offers from one manager,
+# one at the current best and one below it. The best offer wins the lot and the
+# manager's remaining budget reads as its budget minus its commitment; the
+# lower offer is outbid, so the case decides invalid
+# (docs/04-reasoning-rules.md §5). No squad owns the lot's player in this
+# league, so the exclusivity rule has no binding to judge and does not fire.
 verdict: invalid
 rules-fired:
-  - auction.bid.bidValidity (read: lot <https://fantatt.org/data/lot/9> open, bids <https://fantatt.org/data/bid/91> at 50 and <https://fantatt.org/data/bid/92> at 30, best 50)
-  - auction.bid.budgetCeiling (read: manager <https://fantatt.org/data/manager/3> budget 100, committed 20)
-  - auction.bid.exclusiveOwnershipBid (read: league <https://fantatt.org/data/league/7> exclusive, player <https://fantatt.org/data/player/p1> owned by 0 squads)
+  - auction.bid.bidValidity
+  - auction.bid.budgetCeiling
 violations:
-  - E_Outbid: bid <https://fantatt.org/data/bid/92> offers 30 below the current best 50 on lot <https://fantatt.org/data/lot/9>
-checks-held:
-  - auction.bid.budgetCeiling: 20 + 50 <= 100 and 20 + 30 <= 100
-  - auction.bid.exclusiveOwnershipBid: 0 squads own <https://fantatt.org/data/player/p1>
+  - E_Outbid: bid <https://fantatt.org/data/bid/92> offers 30, INV-11 requires the current best 50

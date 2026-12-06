@@ -1,7 +1,9 @@
-# why: the facts the roster entry point derives from input.ttl.
-@prefix r:  <https://fantatt.org/rules/roster/1.0.0#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# why: the two slots whose player declares the division the slot fields read as
+# eligible; the rules that count the squad's slots report their violations
+# instead, so the only derived facts are the two eligible slots
+# (docs/03-knowledge-graph.md §1 rule 4, closed-world validation).
+@prefix r: <https://fantatt.org/rules/roster/1.0.0#> .
+@prefix tt: <https://fantatt.org/ontology/tt#> .
 
-<https://fantatt.org/data/squad/7f2a> r:squadSlotCount "14"^^xsd:integer .
-<https://fantatt.org/data/slot/b2-1> r:eligible "true"^^xsd:boolean .
-<https://fantatt.org/data/slot/b2-2> r:eligible "true"^^xsd:boolean .
+<https://fantatt.org/data/slot/b2-1> r:eligible true .
+<https://fantatt.org/data/slot/b2-2> r:eligible true .
