@@ -1,0 +1,1657 @@
+{
+  "tournament": "1_6",
+  "section": "SXO52-0002",
+  "phase": {
+    "phase": "gironi",
+    "gironi": [
+      {
+        "number": 1,
+        "matches": [
+          {
+            "player_a": "Ricca Emanuele",
+            "player_b": "Cavenati Riccardo",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                11,
+                9
+              ],
+              [
+                7,
+                11
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                5,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Cavenati Riccardo",
+            "player_b": "Valsecchi Federico",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                11,
+                2
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                14,
+                16
+              ],
+              [
+                11,
+                7
+              ]
+            ]
+          },
+          {
+            "player_a": "Valsecchi Federico",
+            "player_b": "Ricca Emanuele",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                13,
+                11
+              ],
+              [
+                3,
+                11
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                11,
+                7
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Cavenati Riccardo",
+            "points": 4,
+            "played": 2,
+            "wins": 2,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Valsecchi Federico",
+            "points": 3,
+            "played": 2,
+            "wins": 1,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Ricca Emanuele",
+            "points": 2,
+            "played": 2,
+            "wins": 0,
+            "losses": 2
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "matches": [
+          {
+            "player_a": "Daverio Chiara",
+            "player_b": "Bosetti Lorenzo",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                4,
+                11
+              ],
+              [
+                2,
+                11
+              ],
+              [
+                4,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Bosetti Lorenzo",
+            "player_b": "Frioli Sebastiano",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                9,
+                11
+              ],
+              [
+                12,
+                10
+              ],
+              [
+                12,
+                10
+              ],
+              [
+                12,
+                10
+              ]
+            ]
+          },
+          {
+            "player_a": "Frioli Sebastiano",
+            "player_b": "Daverio Chiara",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                7,
+                11
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                9
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Bosetti Lorenzo",
+            "points": 4,
+            "played": 2,
+            "wins": 2,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Frioli Sebastiano",
+            "points": 3,
+            "played": 2,
+            "wins": 1,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Daverio Chiara",
+            "points": 2,
+            "played": 2,
+            "wins": 0,
+            "losses": 2
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "matches": [
+          {
+            "player_a": "Groff Roberto",
+            "player_b": "Marino Simone Mattia",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                8,
+                11
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                9,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Marino Simone Mattia",
+            "player_b": "Semenza Cristina",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                0
+              ],
+              [
+                11,
+                0
+              ],
+              [
+                11,
+                0
+              ]
+            ]
+          },
+          {
+            "player_a": "Semenza Cristina",
+            "player_b": "Groff Roberto",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                0,
+                11
+              ],
+              [
+                0,
+                11
+              ],
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Marino Simone Mattia",
+            "points": 4,
+            "played": 2,
+            "wins": 2,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Groff Roberto",
+            "points": 3,
+            "played": 2,
+            "wins": 1,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Semenza Cristina",
+            "points": 0,
+            "played": 2,
+            "wins": 0,
+            "losses": 2
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "matches": [
+          {
+            "player_a": "Montermini Andrea",
+            "player_b": "Pivetta Daniele",
+            "sets_won": [
+              3,
+              2
+            ],
+            "sets": [
+              [
+                4,
+                11
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                11,
+                7
+              ]
+            ]
+          },
+          {
+            "player_a": "Rossetto Filippo",
+            "player_b": "Turrini Alessia",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                12,
+                10
+              ]
+            ]
+          },
+          {
+            "player_a": "Montermini Andrea",
+            "player_b": "Rossetto Filippo",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                8,
+                11
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                15,
+                17
+              ]
+            ]
+          },
+          {
+            "player_a": "Pivetta Daniele",
+            "player_b": "Turrini Alessia",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                4,
+                11
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                12,
+                10
+              ]
+            ]
+          },
+          {
+            "player_a": "Turrini Alessia",
+            "player_b": "Montermini Andrea",
+            "sets_won": [
+              2,
+              3
+            ],
+            "sets": [
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                10,
+                12
+              ]
+            ]
+          },
+          {
+            "player_a": "Pivetta Daniele",
+            "player_b": "Rossetto Filippo",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                6,
+                11
+              ],
+              [
+                11,
+                7
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                8,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Rossetto Filippo",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Montermini Andrea",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Pivetta Daniele",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Turrini Alessia",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "matches": [
+          {
+            "player_a": "Mueck Alex",
+            "player_b": "Brigo Mauro",
+            "sets_won": [
+              3,
+              2
+            ],
+            "sets": [
+              [
+                7,
+                11
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                9
+              ]
+            ]
+          },
+          {
+            "player_a": "Comper Alessio",
+            "player_b": "Gualano Giacomo",
+            "sets_won": [
+              3,
+              2
+            ],
+            "sets": [
+              [
+                9,
+                11
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                7,
+                11
+              ],
+              [
+                11,
+                4
+              ]
+            ]
+          },
+          {
+            "player_a": "Mueck Alex",
+            "player_b": "Comper Alessio",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                8
+              ]
+            ]
+          },
+          {
+            "player_a": "Brigo Mauro",
+            "player_b": "Gualano Giacomo",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                11,
+                6
+              ],
+              [
+                14,
+                12
+              ],
+              [
+                7,
+                11
+              ],
+              [
+                11,
+                5
+              ]
+            ]
+          },
+          {
+            "player_a": "Gualano Giacomo",
+            "player_b": "Mueck Alex",
+            "sets_won": [
+              2,
+              3
+            ],
+            "sets": [
+              [
+                12,
+                10
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                13,
+                11
+              ],
+              [
+                2,
+                11
+              ],
+              [
+                3,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Brigo Mauro",
+            "player_b": "Comper Alessio",
+            "sets_won": [
+              2,
+              3
+            ],
+            "sets": [
+              [
+                9,
+                11
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                4,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Mueck Alex",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Comper Alessio",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Brigo Mauro",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Gualano Giacomo",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "matches": [
+          {
+            "player_a": "Dalmaschio Pietro",
+            "player_b": "Lorenzoni Manuel",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                11,
+                3
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                6
+              ]
+            ]
+          },
+          {
+            "player_a": "Panettieri Marco",
+            "player_b": "Luini Caroline",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                11,
+                9
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                8
+              ]
+            ]
+          },
+          {
+            "player_a": "Dalmaschio Pietro",
+            "player_b": "Panettieri Marco",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                7
+              ],
+              [
+                15,
+                13
+              ]
+            ]
+          },
+          {
+            "player_a": "Lorenzoni Manuel",
+            "player_b": "Luini Caroline",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                4,
+                11
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                9,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Luini Caroline",
+            "player_b": "Dalmaschio Pietro",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                9,
+                11
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                7,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Lorenzoni Manuel",
+            "player_b": "Panettieri Marco",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                6,
+                11
+              ],
+              [
+                2,
+                11
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                5,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Dalmaschio Pietro",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Panettieri Marco",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Luini Caroline",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Lorenzoni Manuel",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "matches": [
+          {
+            "player_a": "Trager Timo",
+            "player_b": "Deledda Manuel",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                12,
+                10
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                11,
+                2
+              ]
+            ]
+          },
+          {
+            "player_a": "De Angelis Edoardo",
+            "player_b": "Dalvai Mara",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                7
+              ],
+              [
+                11,
+                6
+              ]
+            ]
+          },
+          {
+            "player_a": "Trager Timo",
+            "player_b": "De Angelis Edoardo",
+            "sets_won": [
+              3,
+              2
+            ],
+            "sets": [
+              [
+                11,
+                9
+              ],
+              [
+                7,
+                11
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                5
+              ]
+            ]
+          },
+          {
+            "player_a": "Deledda Manuel",
+            "player_b": "Dalvai Mara",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                8
+              ]
+            ]
+          },
+          {
+            "player_a": "Dalvai Mara",
+            "player_b": "Trager Timo",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                5,
+                11
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                7,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Deledda Manuel",
+            "player_b": "De Angelis Edoardo",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                11,
+                8
+              ],
+              [
+                7,
+                11
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                9,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Trager Timo",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "De Angelis Edoardo",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Deledda Manuel",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Dalvai Mara",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "matches": [
+          {
+            "player_a": "Delama Domenico",
+            "player_b": "Franchi Monia",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                7,
+                11
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                7,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Trono Alberto",
+            "player_b": "Sarcletti Daniele",
+            "sets_won": [
+              3,
+              2
+            ],
+            "sets": [
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                0,
+                11
+              ],
+              [
+                11,
+                9
+              ]
+            ]
+          },
+          {
+            "player_a": "Delama Domenico",
+            "player_b": "Trono Alberto",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                12,
+                10
+              ],
+              [
+                11,
+                7
+              ],
+              [
+                7,
+                11
+              ],
+              [
+                12,
+                10
+              ]
+            ]
+          },
+          {
+            "player_a": "Franchi Monia",
+            "player_b": "Sarcletti Daniele",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                6
+              ],
+              [
+                12,
+                10
+              ],
+              [
+                11,
+                4
+              ]
+            ]
+          },
+          {
+            "player_a": "Sarcletti Daniele",
+            "player_b": "Delama Domenico",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                5,
+                11
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                13,
+                15
+              ]
+            ]
+          },
+          {
+            "player_a": "Franchi Monia",
+            "player_b": "Trono Alberto",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                9,
+                11
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                10
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Franchi Monia",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Delama Domenico",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Trono Alberto",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Sarcletti Daniele",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "matches": [
+          {
+            "player_a": "Bertolini Denis",
+            "player_b": "Hoyos Mosquera Franklin Andres",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                8,
+                11
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                8,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Oprandi Melissa",
+            "player_b": "Franzoi Sara",
+            "sets_won": [
+              2,
+              3
+            ],
+            "sets": [
+              [
+                9,
+                11
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                4
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                8,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Bertolini Denis",
+            "player_b": "Oprandi Melissa",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                11,
+                8
+              ],
+              [
+                7,
+                11
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                11,
+                7
+              ]
+            ]
+          },
+          {
+            "player_a": "Hoyos Mosquera Franklin Andres",
+            "player_b": "Franzoi Sara",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                11,
+                13
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                6,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Franzoi Sara",
+            "player_b": "Bertolini Denis",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                7,
+                11
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                7,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Hoyos Mosquera Franklin Andres",
+            "player_b": "Oprandi Melissa",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                9,
+                11
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                7,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Bertolini Denis",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 2,
+            "player": "Franzoi Sara",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Oprandi Melissa",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Hoyos Mosquera Franklin Andres",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "matches": [
+          {
+            "player_a": "Bucci Jan Leonhard",
+            "player_b": "Trentini Giulio",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                3
+              ]
+            ]
+          },
+          {
+            "player_a": "Dagnoli Francesco",
+            "player_b": "Lazzeri Debora",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                8,
+                11
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                2,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Bucci Jan Leonhard",
+            "player_b": "Dagnoli Francesco",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                7
+              ]
+            ]
+          },
+          {
+            "player_a": "Trentini Giulio",
+            "player_b": "Lazzeri Debora",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                12,
+                10
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                11,
+                8
+              ]
+            ]
+          },
+          {
+            "player_a": "Lazzeri Debora",
+            "player_b": "Bucci Jan Leonhard",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                8,
+                11
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                5,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Trentini Giulio",
+            "player_b": "Dagnoli Francesco",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                4,
+                11
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                9,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Bucci Jan Leonhard",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Trentini Giulio",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 3,
+            "player": "Lazzeri Debora",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Dagnoli Francesco",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          }
+        ]
+      }
+    ]
+  }
+}

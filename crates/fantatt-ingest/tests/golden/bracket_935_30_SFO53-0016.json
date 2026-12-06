@@ -1,0 +1,2067 @@
+{
+  "tournament": "935_30",
+  "section": "SFO53-0016",
+  "phase": {
+    "phase": "gironi",
+    "gironi": [
+      {
+        "number": 1,
+        "matches": [
+          {
+            "player_a": "Meloni Alice Maria",
+            "player_b": "Borsani Alice",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                4,
+                11
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                4,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Borsani Alice",
+            "player_b": "Zappa Cristina",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                2
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                11,
+                1
+              ]
+            ]
+          },
+          {
+            "player_a": "Zappa Cristina",
+            "player_b": "Meloni Alice Maria",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                11,
+                9
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                4
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Borsani Alice",
+            "points": 4,
+            "played": 2,
+            "wins": 2,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Zappa Cristina",
+            "points": 3,
+            "played": 2,
+            "wins": 1,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Meloni Alice Maria",
+            "points": 2,
+            "played": 2,
+            "wins": 0,
+            "losses": 2
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "matches": [
+          {
+            "player_a": "Bertolini Claudia",
+            "player_b": "Ciaschi Elide",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                4
+              ]
+            ]
+          },
+          {
+            "player_a": "Peri Elisabetta",
+            "player_b": "Bracco Nicole",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                11,
+                4
+              ]
+            ]
+          },
+          {
+            "player_a": "Bertolini Claudia",
+            "player_b": "Peri Elisabetta",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                3
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                11,
+                7
+              ]
+            ]
+          },
+          {
+            "player_a": "Ciaschi Elide",
+            "player_b": "Bracco Nicole",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                3
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                11,
+                5
+              ]
+            ]
+          },
+          {
+            "player_a": "Bracco Nicole",
+            "player_b": "Bertolini Claudia",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                2,
+                11
+              ],
+              [
+                1,
+                11
+              ],
+              [
+                2,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Ciaschi Elide",
+            "player_b": "Peri Elisabetta",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                8,
+                11
+              ],
+              [
+                3,
+                11
+              ],
+              [
+                4,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Bertolini Claudia",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Peri Elisabetta",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Ciaschi Elide",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Bracco Nicole",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "matches": [
+          {
+            "player_a": "Buzzoni Matilde",
+            "player_b": "Stefani Martina",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                2
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                11,
+                2
+              ]
+            ]
+          },
+          {
+            "player_a": "Garello Marta",
+            "player_b": "Riccardi Anita",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                2
+              ],
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                4
+              ]
+            ]
+          },
+          {
+            "player_a": "Buzzoni Matilde",
+            "player_b": "Garello Marta",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                11,
+                8
+              ]
+            ]
+          },
+          {
+            "player_a": "Stefani Martina",
+            "player_b": "Riccardi Anita",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                7
+              ]
+            ]
+          },
+          {
+            "player_a": "Riccardi Anita",
+            "player_b": "Buzzoni Matilde",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                5,
+                11
+              ],
+              [
+                1,
+                11
+              ],
+              [
+                2,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Stefani Martina",
+            "player_b": "Garello Marta",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                6,
+                11
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                5,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Buzzoni Matilde",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Garello Marta",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Stefani Martina",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Riccardi Anita",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "matches": [
+          {
+            "player_a": "Picu Gioia Maria",
+            "player_b": "Hochkofler Franziska",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                11,
+                6
+              ]
+            ]
+          },
+          {
+            "player_a": "Milan Emma",
+            "player_b": "Celli Desiree",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                7
+              ],
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                3
+              ]
+            ]
+          },
+          {
+            "player_a": "Picu Gioia Maria",
+            "player_b": "Milan Emma",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                13,
+                11
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                6
+              ]
+            ]
+          },
+          {
+            "player_a": "Hochkofler Franziska",
+            "player_b": "Celli Desiree",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                11,
+                3
+              ]
+            ]
+          },
+          {
+            "player_a": "Celli Desiree",
+            "player_b": "Picu Gioia Maria",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                4,
+                11
+              ],
+              [
+                3,
+                11
+              ],
+              [
+                3,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Hochkofler Franziska",
+            "player_b": "Milan Emma",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                11,
+                9
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                3,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Picu Gioia Maria",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Milan Emma",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Hochkofler Franziska",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Celli Desiree",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "matches": [
+          {
+            "player_a": "Interlandi Federica",
+            "player_b": "Marku Melissa",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                6
+              ]
+            ]
+          },
+          {
+            "player_a": "Capuano Nicole",
+            "player_b": "Furlotti Giorgia",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                4
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                11,
+                3
+              ]
+            ]
+          },
+          {
+            "player_a": "Interlandi Federica",
+            "player_b": "Capuano Nicole",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                3
+              ]
+            ]
+          },
+          {
+            "player_a": "Marku Melissa",
+            "player_b": "Furlotti Giorgia",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                11,
+                7
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                12,
+                10
+              ],
+              [
+                11,
+                8
+              ]
+            ]
+          },
+          {
+            "player_a": "Furlotti Giorgia",
+            "player_b": "Interlandi Federica",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                5,
+                11
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                7,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Marku Melissa",
+            "player_b": "Capuano Nicole",
+            "sets_won": [
+              2,
+              3
+            ],
+            "sets": [
+              [
+                11,
+                8
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                2,
+                11
+              ],
+              [
+                4,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Interlandi Federica",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Capuano Nicole",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Marku Melissa",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Furlotti Giorgia",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "matches": [
+          {
+            "player_a": "Episcopo Sofia",
+            "player_b": "Fellegara Emma",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                9
+              ],
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                6
+              ]
+            ]
+          },
+          {
+            "player_a": "Amato Federica",
+            "player_b": "Pivetta Carlotta",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                7
+              ]
+            ]
+          },
+          {
+            "player_a": "Episcopo Sofia",
+            "player_b": "Amato Federica",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                7
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                6
+              ]
+            ]
+          },
+          {
+            "player_a": "Fellegara Emma",
+            "player_b": "Pivetta Carlotta",
+            "sets_won": [
+              2,
+              3
+            ],
+            "sets": [
+              [
+                11,
+                6
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                10,
+                12
+              ]
+            ]
+          },
+          {
+            "player_a": "Pivetta Carlotta",
+            "player_b": "Episcopo Sofia",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                1,
+                11
+              ],
+              [
+                1,
+                11
+              ],
+              [
+                6,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Fellegara Emma",
+            "player_b": "Amato Federica",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                5,
+                11
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                9,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Episcopo Sofia",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Amato Federica",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Pivetta Carlotta",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Fellegara Emma",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "matches": [
+          {
+            "player_a": "Jar Isabella Maria",
+            "player_b": "Mancini Asia",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                11,
+                6
+              ]
+            ]
+          },
+          {
+            "player_a": "Rosso Maddalena",
+            "player_b": "Ludovici Isabella Maria",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                6
+              ]
+            ]
+          },
+          {
+            "player_a": "Jar Isabella Maria",
+            "player_b": "Rosso Maddalena",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                9
+              ]
+            ]
+          },
+          {
+            "player_a": "Mancini Asia",
+            "player_b": "Ludovici Isabella Maria",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                7
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                7
+              ]
+            ]
+          },
+          {
+            "player_a": "Ludovici Isabella Maria",
+            "player_b": "Jar Isabella Maria",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                6,
+                11
+              ],
+              [
+                3,
+                11
+              ],
+              [
+                4,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Mancini Asia",
+            "player_b": "Rosso Maddalena",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                5,
+                11
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                7,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Jar Isabella Maria",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Rosso Maddalena",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Mancini Asia",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Ludovici Isabella Maria",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "matches": [
+          {
+            "player_a": "Depentori Laura",
+            "player_b": "Bernardinello Susanna",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                7
+              ],
+              [
+                12,
+                10
+              ],
+              [
+                11,
+                3
+              ]
+            ]
+          },
+          {
+            "player_a": "Cumbo Clara",
+            "player_b": "Peruzzi Irene",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                11,
+                3
+              ]
+            ]
+          },
+          {
+            "player_a": "Depentori Laura",
+            "player_b": "Cumbo Clara",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                7
+              ]
+            ]
+          },
+          {
+            "player_a": "Bernardinello Susanna",
+            "player_b": "Peruzzi Irene",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                11,
+                3
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                11,
+                6
+              ]
+            ]
+          },
+          {
+            "player_a": "Peruzzi Irene",
+            "player_b": "Depentori Laura",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                1,
+                11
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                1,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Bernardinello Susanna",
+            "player_b": "Cumbo Clara",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                7,
+                11
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                8,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Depentori Laura",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Cumbo Clara",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Bernardinello Susanna",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Peruzzi Irene",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "matches": [
+          {
+            "player_a": "Rossati Serena",
+            "player_b": "Francini Nicole",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                7
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                11,
+                3
+              ]
+            ]
+          },
+          {
+            "player_a": "Trozzo Giulia",
+            "player_b": "Santoiemma Gloria Sofia",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                0
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                11,
+                3
+              ]
+            ]
+          },
+          {
+            "player_a": "Rossati Serena",
+            "player_b": "Trozzo Giulia",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                10,
+                12
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                8
+              ]
+            ]
+          },
+          {
+            "player_a": "Francini Nicole",
+            "player_b": "Santoiemma Gloria Sofia",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                3
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                8
+              ]
+            ]
+          },
+          {
+            "player_a": "Santoiemma Gloria Sofia",
+            "player_b": "Rossati Serena",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                5,
+                11
+              ],
+              [
+                2,
+                11
+              ],
+              [
+                4,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Francini Nicole",
+            "player_b": "Trozzo Giulia",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                10,
+                12
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                7,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Rossati Serena",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Trozzo Giulia",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Francini Nicole",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Santoiemma Gloria Sofia",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "matches": [
+          {
+            "player_a": "Rossi Carolina",
+            "player_b": "Serrapica Immacolata Aurora",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                3
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                7
+              ]
+            ]
+          },
+          {
+            "player_a": "Marroccoli Gaia",
+            "player_b": "Rassu Arianna",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                9
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                11,
+                6
+              ]
+            ]
+          },
+          {
+            "player_a": "Rossi Carolina",
+            "player_b": "Marroccoli Gaia",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                11,
+                8
+              ]
+            ]
+          },
+          {
+            "player_a": "Serrapica Immacolata Aurora",
+            "player_b": "Rassu Arianna",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                11,
+                9
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                11,
+                7
+              ],
+              [
+                11,
+                8
+              ]
+            ]
+          },
+          {
+            "player_a": "Rassu Arianna",
+            "player_b": "Rossi Carolina",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                6,
+                11
+              ],
+              [
+                3,
+                11
+              ],
+              [
+                2,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Serrapica Immacolata Aurora",
+            "player_b": "Marroccoli Gaia",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                6,
+                11
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                5,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Rossi Carolina",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Marroccoli Gaia",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Serrapica Immacolata Aurora",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Rassu Arianna",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "matches": [
+          {
+            "player_a": "Donetti Ginevra",
+            "player_b": "Kuznetsova Elena",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                8,
+                11
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                11,
+                3
+              ]
+            ]
+          },
+          {
+            "player_a": "Crippa Beatrice",
+            "player_b": "Cavallaro Marina",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                5
+              ]
+            ]
+          },
+          {
+            "player_a": "Donetti Ginevra",
+            "player_b": "Crippa Beatrice",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                6,
+                11
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                10,
+                12
+              ]
+            ]
+          },
+          {
+            "player_a": "Kuznetsova Elena",
+            "player_b": "Cavallaro Marina",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                10,
+                12
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                15,
+                13
+              ],
+              [
+                11,
+                9
+              ]
+            ]
+          },
+          {
+            "player_a": "Cavallaro Marina",
+            "player_b": "Donetti Ginevra",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                1,
+                11
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                7,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Kuznetsova Elena",
+            "player_b": "Crippa Beatrice",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                9,
+                11
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                6,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Crippa Beatrice",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Donetti Ginevra",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Kuznetsova Elena",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Cavallaro Marina",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "matches": [
+          {
+            "player_a": "Yavorivska Evelina",
+            "player_b": "Cuk Lara",
+            "sets_won": [
+              2,
+              3
+            ],
+            "sets": [
+              [
+                11,
+                2
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                12,
+                10
+              ],
+              [
+                13,
+                15
+              ]
+            ]
+          },
+          {
+            "player_a": "Bianchi Sofia",
+            "player_b": "Potenza Elena",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                11,
+                4
+              ]
+            ]
+          },
+          {
+            "player_a": "Yavorivska Evelina",
+            "player_b": "Bianchi Sofia",
+            "sets_won": [
+              3,
+              2
+            ],
+            "sets": [
+              [
+                11,
+                9
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                12,
+                14
+              ],
+              [
+                11,
+                6
+              ]
+            ]
+          },
+          {
+            "player_a": "Cuk Lara",
+            "player_b": "Potenza Elena",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                7,
+                11
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                7
+              ],
+              [
+                11,
+                8
+              ]
+            ]
+          },
+          {
+            "player_a": "Potenza Elena",
+            "player_b": "Yavorivska Evelina",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                5,
+                11
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                5,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Cuk Lara",
+            "player_b": "Bianchi Sofia",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                10,
+                12
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                11,
+                13
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Bianchi Sofia",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 2,
+            "player": "Yavorivska Evelina",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Cuk Lara",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 4,
+            "player": "Potenza Elena",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      }
+    ]
+  }
+}

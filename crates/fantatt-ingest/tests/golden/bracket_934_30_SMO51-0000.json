@@ -1,0 +1,675 @@
+{
+  "tournament": "934_30",
+  "section": "SMO51-0000",
+  "phase": {
+    "phase": "gironi",
+    "gironi": [
+      {
+        "number": 1,
+        "matches": [
+          {
+            "player_a": "Baciocchi Alessandro",
+            "player_b": "Oyebode John Michael",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                12,
+                14
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                7,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Oyebode John Michael",
+            "player_b": "Ragni Lorenzo",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                4
+              ],
+              [
+                13,
+                11
+              ],
+              [
+                11,
+                8
+              ]
+            ]
+          },
+          {
+            "player_a": "Ragni Lorenzo",
+            "player_b": "Baciocchi Alessandro",
+            "sets_won": [
+              2,
+              3
+            ],
+            "sets": [
+              [
+                11,
+                9
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                6,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Oyebode John Michael",
+            "points": 4,
+            "played": 2,
+            "wins": 2,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Baciocchi Alessandro",
+            "points": 3,
+            "played": 2,
+            "wins": 1,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Ragni Lorenzo",
+            "points": 2,
+            "played": 2,
+            "wins": 0,
+            "losses": 2
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "matches": [
+          {
+            "player_a": "Stoyanov Niagol Ivanov",
+            "player_b": "Augustine Emmanuel Damilare",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                2
+              ],
+              [
+                11,
+                7
+              ],
+              [
+                11,
+                9
+              ]
+            ]
+          },
+          {
+            "player_a": "Rossi Daniele",
+            "player_b": "Poma Marco",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                12,
+                10
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                11,
+                4
+              ]
+            ]
+          },
+          {
+            "player_a": "Stoyanov Niagol Ivanov",
+            "player_b": "Rossi Daniele",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                3
+              ]
+            ]
+          },
+          {
+            "player_a": "Augustine Emmanuel Damilare",
+            "player_b": "Poma Marco",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                8,
+                11
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                2,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Poma Marco",
+            "player_b": "Stoyanov Niagol Ivanov",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                11,
+                6
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                3,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Augustine Emmanuel Damilare",
+            "player_b": "Rossi Daniele",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                6,
+                11
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                9,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Stoyanov Niagol Ivanov",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Rossi Daniele",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Poma Marco",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Augustine Emmanuel Damilare",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "matches": [
+          {
+            "player_a": "Puppo Andrea",
+            "player_b": "Guerrini Stefano",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                11,
+                7
+              ],
+              [
+                7,
+                11
+              ],
+              [
+                11,
+                7
+              ],
+              [
+                11,
+                5
+              ]
+            ]
+          },
+          {
+            "player_a": "Cappuccio Marco Antonio",
+            "player_b": "Allegranza Giacomo",
+            "sets_won": [
+              3,
+              2
+            ],
+            "sets": [
+              [
+                12,
+                10
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                11,
+                9
+              ]
+            ]
+          },
+          {
+            "player_a": "Puppo Andrea",
+            "player_b": "Cappuccio Marco Antonio",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                10,
+                12
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                9
+              ]
+            ]
+          },
+          {
+            "player_a": "Guerrini Stefano",
+            "player_b": "Allegranza Giacomo",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                8,
+                11
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                8,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Allegranza Giacomo",
+            "player_b": "Puppo Andrea",
+            "sets_won": [
+              3,
+              2
+            ],
+            "sets": [
+              [
+                11,
+                8
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                2,
+                11
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                11,
+                6
+              ]
+            ]
+          },
+          {
+            "player_a": "Guerrini Stefano",
+            "player_b": "Cappuccio Marco Antonio",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                4,
+                11
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                7
+              ],
+              [
+                11,
+                9
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Allegranza Giacomo",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 2,
+            "player": "Puppo Andrea",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Guerrini Stefano",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Cappuccio Marco Antonio",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "matches": [
+          {
+            "player_a": "Bisi Paolo",
+            "player_b": "Cerea Giacomo",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                7
+              ],
+              [
+                11,
+                4
+              ]
+            ]
+          },
+          {
+            "player_a": "Rossi Carlo",
+            "player_b": "Giordano Antonio",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                6
+              ],
+              [
+                12,
+                10
+              ],
+              [
+                11,
+                4
+              ]
+            ]
+          },
+          {
+            "player_a": "Bisi Paolo",
+            "player_b": "Rossi Carlo",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                6,
+                11
+              ],
+              [
+                7,
+                11
+              ],
+              [
+                6,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Cerea Giacomo",
+            "player_b": "Giordano Antonio",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                6,
+                11
+              ],
+              [
+                12,
+                10
+              ],
+              [
+                3,
+                11
+              ],
+              [
+                11,
+                13
+              ]
+            ]
+          },
+          {
+            "player_a": "Giordano Antonio",
+            "player_b": "Bisi Paolo",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                9,
+                11
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                2,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Cerea Giacomo",
+            "player_b": "Rossi Carlo",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                8,
+                11
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                9,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Rossi Carlo",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Bisi Paolo",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Giordano Antonio",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Cerea Giacomo",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "tournament": "935_30",
+  "section": "SFO56-0023",
+  "phase": {
+    "phase": "placement",
+    "branches": [
+      {
+        "label": "Pos 1",
+        "matches": [
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Buzzoni Clara",
+              "code": "1438"
+            },
+            "player_b": {
+              "name": "Indino Giulia",
+              "code": "2906"
+            },
+            "winner": {
+              "name": "Buzzoni Clara",
+              "code": "1438"
+            },
+            "sets": [
+              {
+                "points": 11,
+                "won": true
+              },
+              {
+                "points": 3,
+                "won": true
+              },
+              {
+                "points": 9,
+                "won": false
+              },
+              {
+                "points": 6,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Abondio Anita",
+              "code": "1438"
+            },
+            "player_b": {
+              "name": "De Fazio Rossana",
+              "code": "127"
+            },
+            "winner": {
+              "name": "De Fazio Rossana",
+              "code": "127"
+            },
+            "sets": [
+              {
+                "points": 7,
+                "won": true
+              },
+              {
+                "points": 4,
+                "won": true
+              },
+              {
+                "points": 9,
+                "won": false
+              },
+              {
+                "points": 5,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 2,
+            "player_a": {
+              "name": "Buzzoni Clara",
+              "code": "1438"
+            },
+            "player_b": {
+              "name": "De Fazio Rossana",
+              "code": "127"
+            },
+            "winner": {
+              "name": "Buzzoni Clara",
+              "code": "1438"
+            },
+            "sets": [
+              {
+                "points": 7,
+                "won": true
+              },
+              {
+                "points": 10,
+                "won": false
+              },
+              {
+                "points": 5,
+                "won": true
+              },
+              {
+                "points": 11,
+                "won": true
+              }
+            ],
+            "retired": false
+          }
+        ]
+      },
+      {
+        "label": "Pos 2",
+        "matches": []
+      },
+      {
+        "label": "Pos 3",
+        "matches": [
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Indino Giulia",
+              "code": "2906"
+            },
+            "player_b": {
+              "name": "Abondio Anita",
+              "code": "1438"
+            },
+            "winner": {
+              "name": "Indino Giulia",
+              "code": "2906"
+            },
+            "sets": [
+              {
+                "points": 7,
+                "won": false
+              },
+              {
+                "points": 10,
+                "won": false
+              },
+              {
+                "points": 5,
+                "won": true
+              },
+              {
+                "points": 4,
+                "won": true
+              },
+              {
+                "points": 7,
+                "won": true
+              }
+            ],
+            "retired": false
+          }
+        ]
+      },
+      {
+        "label": "Pos 4",
+        "matches": []
+      },
+      {
+        "label": "Pos 5",
+        "matches": [
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Lobino Giorgia",
+              "code": "68"
+            },
+            "player_b": {
+              "name": "Piras Ariel",
+              "code": "3474"
+            },
+            "winner": {
+              "name": "Lobino Giorgia",
+              "code": "68"
+            },
+            "sets": [
+              {
+                "points": 4,
+                "won": true
+              },
+              {
+                "points": 7,
+                "won": true
+              },
+              {
+                "points": 2,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Cipiccia Stella",
+              "code": "3794"
+            },
+            "player_b": null,
+            "winner": {
+              "name": "Cipiccia Stella",
+              "code": "3794"
+            },
+            "sets": [],
+            "retired": false
+          },
+          {
+            "round": 2,
+            "player_a": {
+              "name": "Lobino Giorgia",
+              "code": "68"
+            },
+            "player_b": {
+              "name": "Cipiccia Stella",
+              "code": "3794"
+            },
+            "winner": {
+              "name": "Lobino Giorgia",
+              "code": "68"
+            },
+            "sets": [
+              {
+                "points": 4,
+                "won": true
+              },
+              {
+                "points": 2,
+                "won": true
+              },
+              {
+                "points": 4,
+                "won": true
+              }
+            ],
+            "retired": false
+          }
+        ]
+      },
+      {
+        "label": "Pos 6",
+        "matches": []
+      },
+      {
+        "label": "Pos 7",
+        "matches": [
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Piras Ariel",
+              "code": "3474"
+            },
+            "player_b": null,
+            "winner": {
+              "name": "Piras Ariel",
+              "code": "3474"
+            },
+            "sets": [],
+            "retired": false
+          }
+        ]
+      },
+      {
+        "label": "Pos 8",
+        "matches": []
+      }
+    ]
+  }
+}

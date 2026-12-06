@@ -1,0 +1,240 @@
+{
+  "tournament": "934_30",
+  "section": "SMO51-0001",
+  "phase": {
+    "phase": "eliminatorie",
+    "brackets": [
+      {
+        "label": "",
+        "matches": [
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Oyebode John Michael",
+              "code": "115"
+            },
+            "player_b": {
+              "name": "Rossi Daniele",
+              "code": "1111"
+            },
+            "winner": {
+              "name": "Oyebode John Michael",
+              "code": "115"
+            },
+            "sets": [
+              {
+                "points": 8,
+                "won": true
+              },
+              {
+                "points": 9,
+                "won": true
+              },
+              {
+                "points": 8,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Puppo Andrea",
+              "code": "115"
+            },
+            "player_b": {
+              "name": "Rossi Carlo",
+              "code": "132"
+            },
+            "winner": {
+              "name": "Puppo Andrea",
+              "code": "115"
+            },
+            "sets": [
+              {
+                "points": 8,
+                "won": true
+              },
+              {
+                "points": 3,
+                "won": true
+              },
+              {
+                "points": 6,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Allegranza Giacomo",
+              "code": "594"
+            },
+            "player_b": {
+              "name": "Bisi Paolo",
+              "code": "512"
+            },
+            "winner": {
+              "name": "Bisi Paolo",
+              "code": "512"
+            },
+            "sets": [
+              {
+                "points": 5,
+                "won": true
+              },
+              {
+                "points": 8,
+                "won": true
+              },
+              {
+                "points": 9,
+                "won": false
+              },
+              {
+                "points": 7,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Baciocchi Alessandro",
+              "code": "448"
+            },
+            "player_b": {
+              "name": "Stoyanov Niagol Ivanov",
+              "code": "3302"
+            },
+            "winner": {
+              "name": "Stoyanov Niagol Ivanov",
+              "code": "3302"
+            },
+            "sets": [
+              {
+                "points": 11,
+                "won": false
+              },
+              {
+                "points": 7,
+                "won": true
+              },
+              {
+                "points": 9,
+                "won": true
+              },
+              {
+                "points": 9,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 2,
+            "player_a": {
+              "name": "Oyebode John Michael",
+              "code": "115"
+            },
+            "player_b": {
+              "name": "Puppo Andrea",
+              "code": "115"
+            },
+            "winner": {
+              "name": "Puppo Andrea",
+              "code": "115"
+            },
+            "sets": [
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 7,
+                "won": false
+              },
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 7,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 2,
+            "player_a": {
+              "name": "Bisi Paolo",
+              "code": "512"
+            },
+            "player_b": {
+              "name": "Stoyanov Niagol Ivanov",
+              "code": "3302"
+            },
+            "winner": {
+              "name": "Stoyanov Niagol Ivanov",
+              "code": "3302"
+            },
+            "sets": [
+              {
+                "points": 10,
+                "won": true
+              },
+              {
+                "points": 9,
+                "won": true
+              },
+              {
+                "points": 9,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 3,
+            "player_a": {
+              "name": "Puppo Andrea",
+              "code": "115"
+            },
+            "player_b": {
+              "name": "Stoyanov Niagol Ivanov",
+              "code": "3302"
+            },
+            "winner": {
+              "name": "Stoyanov Niagol Ivanov",
+              "code": "3302"
+            },
+            "sets": [
+              {
+                "points": 11,
+                "won": true
+              },
+              {
+                "points": 11,
+                "won": false
+              },
+              {
+                "points": 8,
+                "won": true
+              },
+              {
+                "points": 10,
+                "won": true
+              }
+            ],
+            "retired": false
+          }
+        ]
+      }
+    ]
+  }
+}

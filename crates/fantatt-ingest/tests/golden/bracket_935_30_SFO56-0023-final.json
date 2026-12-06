@@ -1,0 +1,37 @@
+{
+  "tournament": "935_30",
+  "section": "SFO56-0023-final",
+  "phase": {
+    "phase": "final_classification",
+    "rows": [
+      {
+        "rank": 1,
+        "player": "Buzzoni Clara"
+      },
+      {
+        "rank": 2,
+        "player": "De Fazio Rossana"
+      },
+      {
+        "rank": 3,
+        "player": "Indino Giulia"
+      },
+      {
+        "rank": 4,
+        "player": "Abondio Anita"
+      },
+      {
+        "rank": 5,
+        "player": "Lobino Giorgia"
+      },
+      {
+        "rank": 6,
+        "player": "Cipiccia Stella"
+      },
+      {
+        "rank": 7,
+        "player": "Piras Ariel"
+      }
+    ]
+  }
+}

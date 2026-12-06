@@ -1,0 +1,57 @@
+{
+  "tournament": "1^ Torneo OPEN M/F",
+  "place": "Cortemaggiore",
+  "date": "2026-09-12",
+  "sections": [
+    {
+      "href": "2_9_home-SXO51-0000.html",
+      "label": "Singolo M/F Open1 1-500M | 1-50F - gironi",
+      "completeness": null
+    },
+    {
+      "href": "2_9_home-SXO51-0001.html",
+      "label": "Singolo M/F Open1 1-500M | 1-50F - eliminatoria diretta",
+      "completeness": null
+    },
+    {
+      "href": "2_9_home-SXO52-0002.html",
+      "label": "Singolo M/F Open4 1201-4000M | 91-300F - gironi",
+      "completeness": null
+    },
+    {
+      "href": "2_9_home-SXO52-0003.html",
+      "label": "Singolo M/F Open4 1201-4000M | 91-300F - eliminatoria diretta",
+      "completeness": null
+    },
+    {
+      "href": "2_9_home-SXO53-0004.html",
+      "label": "Singolo M/F Open6 3801 seg. M | 231 seg. F - gironi",
+      "completeness": null
+    },
+    {
+      "href": "2_9_home-SXO53-0005.html",
+      "label": "Singolo M/F Open6 3801 seg. M | 231 seg. F - eliminatoria diretta",
+      "completeness": null
+    },
+    {
+      "href": "2_9_home-SXO54-0006.html",
+      "label": "Singolo M/F Open7 5001 seg. M | 351 seg. F - gironi",
+      "completeness": null
+    },
+    {
+      "href": "2_9_home-SXO54-0007.html",
+      "label": "Singolo M/F Open7 5001 seg. M | 351 seg. F - eliminatoria diretta",
+      "completeness": null
+    },
+    {
+      "href": "2_9_home-SXO55-0008.html",
+      "label": "Singolo M/F Open8 6201 seg. M | 451 seg. F - gironi",
+      "completeness": null
+    },
+    {
+      "href": "2_9_home-SXO55-0009.html",
+      "label": "Singolo M/F Open8 6201 seg. M | 451 seg. F - eliminatoria diretta",
+      "completeness": null
+    }
+  ]
+}
