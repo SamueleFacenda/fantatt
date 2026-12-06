@@ -1,5 +1,6 @@
-# why: 10 + 8 + 6 is the matchday score, and with one scored matchday the month
-# and the season carry the same total.
+# why: the three scored slots sum to 24, which is the squad's matchday score,
+# its month's total, and its season total for the smallest settling chain
+# (docs/05-scoring-spec.md §11).
 @prefix r: <https://fantatt.org/rules/settle/1.0.0#> .
 
 <https://fantatt.org/data/squad/7f2a> r:matchdayScore 24 ; r:monthStandings 24 ;

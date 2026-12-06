@@ -76,6 +76,15 @@ pub enum GraphError {
     #[error("the rule artifacts this graph reads could not be loaded: {source}")]
     Rules { source: fantatt_rules::BundleError },
 
+    #[error("the rule file could not be read: {0}")]
+    RuleShape(#[from] crate::engine::book::BookError),
+
+    #[error("the rule program could not be compiled: {0}")]
+    Compile(#[from] crate::engine::compile::CompileError),
+
+    #[error("the rule program could not be evaluated: {0}")]
+    Proof(#[from] crate::engine::proof::ProofError),
+
     #[error("the document {document} violates {count} shape constraint(s)")]
     Quarantined {
         document: String,

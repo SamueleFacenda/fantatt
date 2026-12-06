@@ -85,7 +85,7 @@ axum = "0.8.9"
 tokio = { version = "1", features = ["full"] }
 sqlx = { version = "0.9.0", features = ["runtime-tokio", "postgres", "migrate", "macros"] }
 oxigraph = "0.5.13"
-eyeron = "0.9.2"
+eyeron = "0.9.3"
 shacl = { version = "0.3.42", default-features = false }
 rudof_rdf = "0.3.42"
 utoipa = "6.0.0"

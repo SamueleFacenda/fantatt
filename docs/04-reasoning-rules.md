@@ -24,7 +24,7 @@ independently checked.
 | RDF store | `oxigraph` | 0.5.13 (2026-10-22) | SPARQL 1.1 query/update, atomic writes |
 | Shape validation | `shacl` + `rudof_rdf` | 0.3.42 (2026-11-24) | SHACL validation of asserted facts on the native in-memory engine (docs/adr/0012) |
 | Closure | `reasonable` | 0.5.0-a1 / 0.4.4 | RDFS + OWL 2 RL materialisation |
-| Rules + proofs | `eyeron` | 0.9.2 (2026-11-09) | N3 rules with **checkable proof certificates** |
+| Rules + proofs | `eyeron` | 0.9.3 (2026-11-28) | N3 rules with **checkable proof certificates** |
 | Rule language (authored) | N3 / SPARQL CONSTRUCT | — | Declarative, reviewable |
 
 **Decision:** three rule engines, one store. Oxigraph holds the graph and answers
@@ -323,5 +323,32 @@ For each rule: a **positive case**, a **negative case per violation**, and a
 **boundary case**. Tests are golden-file: input graph, rule bundle, expected
 derived graph, expected proof. This is the mechanism that guarantees the spec in
 `05-scoring-spec.md` §8 stays true forever. A committed bundle carries one
-golden case per entry point; the engine that evaluates them and emits the
-certificates they expect arrives with the reasoning-engine goal.
+golden case per entry point, and the engine decides every one of them.
+
+The engine evaluates each golden case and `just rules` compares what it decided
+against the case's documents, so an edited rule fails the gate instead of
+quietly changing what a verdict means:
+
+- `expected.ttl` holds the facts the case's derivation produces, compared as
+  quad sets with numeric literals compared by value.
+- `expected.proof` holds the verdict (`checked` or `invalid`), the rules that
+  fired, and the violation codes a failing case reports. A rule fires when it
+  took part in the evaluation: the bindings the bridge materialised for an
+  aggregate rule, the facts a rule the program derived.
+- the engine's certificate is re-checked, by eyeron's own checker, against the
+  program that produced it, so a verdict without its proof fails the run.
+
+The bodies an entry point authors split across the two engines that read them:
+the pattern a rule reads (`when`) and the condition it must satisfy (`check`)
+are SPARQL, evaluated by the embedded Oxigraph store, and the arithmetic a rule
+derives (`assert`) is N3, evaluated by eyeron with the proof certificate
+attached. An aggregate rule — one whose `when` body carries a `SELECT` — reads
+its bindings as evidence facts the bridge materialises, one blank node per row
+under the rule's own namespace, and its assertion holds for the bindings its
+check passes. A pattern-shaped check is a closed-world question: the violation
+fires when the entity the rule judges exists while the pattern does not hold for
+it. Facts one rule derives are visible to the next rule's bridge, so a chained
+aggregation — a matchday score into a month total into a season total — settles
+in one evaluation. The engine hands the certificate back untouched so a
+separate process can re-check it, and the verdict, the rules that fired, and the
+violations travel with it as the rule traces §8 reports.

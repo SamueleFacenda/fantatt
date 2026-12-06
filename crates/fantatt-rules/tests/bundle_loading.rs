@@ -249,7 +249,7 @@ fn the_in_repo_rules_directory_discovers() {
 /// The committed `fantatt-core` bundle, recorded so an edit to a rule file, an
 /// ontology file, or a golden expectation fails the suite instead of shipping a
 /// ruleset version nobody reviewed.
-const COMMITTED_RULESET: &str = "54c563a685d05d043eadc174e46e51b7ac0f6ffea7bb65f22a3bfd75be609023";
+const COMMITTED_RULESET: &str = "55b39e593abbad3185fd060ee91973532b9b91fc513bdcdb5629f0c5a5349098";
 
 #[test]
 fn the_committed_bundle_addresses_the_version_it_records() {

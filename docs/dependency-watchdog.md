@@ -46,6 +46,7 @@ unnoticed.
 | webauthn-rs | 0.6.2 | 2026-11-11 | 2026-10-31 (0.6.2) | 4 (Firstyear, agrinman, micolous, yaleman) | 9.6M total, 3.6M recent downloads | 2027-02-09 |
 | shacl | 0.3.42 | 2026-11-29 | 2026-11-24 (0.3.42) | 1 (labra, Jose Emilio Labra Gayo), no team | 74.2k total downloads; the unified successor of the rudof `shacl_ast`/`shacl_ir`/`shacl_rdf`/`shacl_validation` family, adopted because the `rudof` wrapper itself is stale (0.1.12, 2024-08-13) and no longer compiles against its family (docs/adr/0012) | 2027-02-27 |
 | rudof_rdf | 0.3.42 | 2026-11-29 | 2026-11-24 (0.3.42) | 1 (labra, Jose Emilio Labra Gayo), no team | 100.9k total downloads; the RDF term, reader, and data-graph layer `shacl` validates over, from the same rudof-project release train | 2027-02-27 |
+| eyeron | 0.9.3 | 2026-11-30 | 2026-11-28 (0.9.3) | 1 (josd, Jos De Roo), no team | 499 total downloads; pre-1.0 with eight releases since 2026-11-02 (0.8.32-0.9.3); adopted for the G1.10 rule engine because it is the only Rust N3 reasoner that writes and checks proof certificates (docs/adr/0002) | 2027-02-28 |
 
 ## Field meaning
 

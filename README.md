@@ -145,7 +145,7 @@ High-level walkthrough: [`docs/01-architecture.md`](docs/01-architecture.md).
 oauth2 5.0.0, utoipa 6.0.0, governor, validator, tracing + OpenTelemetry.
 
 **Knowledge graph and reasoning** — Oxigraph 0.5.13 (RDF/SPARQL store),
-eyeron 0.9.2 (N3 rules with checkable proofs), reasonable (RDFS/OWL 2 RL
+eyeron 0.9.3 (N3 rules with checkable proofs), reasonable (RDFS/OWL 2 RL
 closure), shacl 0.3.42 + rudof_rdf 0.3.42 for the SHACL shapes an asserted
 document must satisfy before it enters the graph (docs/adr/0012).
 

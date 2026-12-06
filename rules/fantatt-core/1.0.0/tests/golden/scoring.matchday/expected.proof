@@ -1,11 +1,11 @@
-# why: the certificate the engine emits at G1.10 replaces this contract; until
-# then the verdict and the rules that must appear in it are the expectation.
+# why: one appearance against a female opponent keeps the rating floor and one
+# against a male opponent lifts its multiplier, so the matchday's adjusted
+# ratings and rating multipliers are the six facts below
+# (docs/05-scoring-spec.md §2.1 and §2.2). No check fails, so the case decides
+# checked (docs/04-reasoning-rules.md §9).
 verdict: checked
 rules-fired:
-  - scoring.matchday.adjustedOpponentRating (read: appearance/1 opponent gender Female, player gender Male, opponent rating 5900)
-  - scoring.matchday.ratingMultiplier (read: appearance/1 singles, adjusted 4425, player rating 4070)
-  - scoring.matchday.unadjustedOpponentRating (read: appearance/2 opponent gender Male)
-  - scoring.matchday.ratingMultiplier (read: appearance/2 singles, adjusted 5200, player rating 4070)
-derived:
-  - appearance/1 opponentRatingAdjusted 4425, ratingRatio 0.8875, multiplier 1.0
-  - appearance/2 opponentRatingAdjusted 5200, ratingRatio 2.825, multiplier 2.825
+  - scoring.matchday.adjustedOpponentRating
+  - scoring.matchday.unadjustedOpponentRating
+  - scoring.matchday.ratingMultiplier
+violations: []

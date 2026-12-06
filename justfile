@@ -33,9 +33,11 @@ fixtures-verify:
 
 # Verify the committed rule bundles under rules/: every manifest, every declared
 # entry point and its golden case, and the ruleset version each bundle's content
-# addresses to (docs/04-reasoning-rules.md §3).
+# addresses to, and every golden case decides against the engine exactly as its
+# documents (docs/04-reasoning-rules.md §3 and §9).
 rules:
     cargo run -q --bin fantatt-rules -- verify
+    cargo run -q --bin fantatt-conformance
 
 # Verify the SHACL conformance golden cases every shapes bundle carries: the
 # case input graph validated against the compiled shapes must produce exactly
