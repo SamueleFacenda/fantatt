@@ -61,6 +61,46 @@ discover-smoke: db-migrate
     export FANTATT_SMOKE_BASE_URL="http://portale.fitet.org/"
     cargo run -q --example live_sweep -p fantatt-jobs
 
+# Demo the discovery reads (G1.12): seed the read tables from the recorded
+# fixtures, serve the API, and walk the surface a client browses — the
+# competitions, one competition's matchdays, a matchday's ties and
+# appearances with the scoring inputs and the rule citation, a player search,
+# and one paginated appearance list with its Link header.
+discovery-demo: db-migrate
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export DATABASE_URL="{{db-url}}"
+    export FANTATT__DATABASE__URL="{{db-url}}"
+    export FANTATT__CRYPTO__SESSION_SECRET="demo-only-insecure-secret"
+    cargo run -q --example seed_discovery -p fantatt-jobs
+    cargo run -q --bin fantatt-api &
+    server=$!
+    trap 'kill "$server" 2>/dev/null || true' EXIT
+    sleep 3
+    base="http://127.0.0.1:8080/api/v1"
+    competition="$(curl -sS "$base/competitions?limit=1" | sed -n 's/.*"competition_id":"\([^"]*\)".*/\1/p' | head -1)"
+    matchday="$(curl -sS "$base/competitions/$competition/matchdays?limit=1" | sed -n 's/.*"matchday_id":"\([^"]*\)".*/\1/p' | head -1)"
+    player="$(curl -sS "$base/players?search=puppo" | sed -n 's/.*"player_id":"\([^"]*\)".*/\1/p' | head -1)"
+    echo "== GET $base/competitions =="
+    curl -sS "$base/competitions?limit=3"
+    echo
+    echo "== GET $base/competitions/$competition =="
+    curl -sS "$base/competitions/$competition"
+    echo
+    echo "== GET $base/matchdays/$matchday =="
+    curl -sS "$base/matchdays/$matchday"
+    echo
+    echo "== GET $base/players?search=puppo =="
+    curl -sS "$base/players?search=puppo"
+    echo
+    echo "== GET $base/players/$player =="
+    curl -sS "$base/players/$player"
+    echo
+    echo "== GET $base/players/$player/appearances?limit=2 (with its Link header) =="
+    curl -sS -D - -o /dev/null "$base/players/$player/appearances?limit=2"
+    curl -sS "$base/players/$player/appearances?limit=2"
+    echo
+
 # Re-record the live FITET surfaces behind tests/fixtures/fitet/html, rewrite
 # capture.json and manifest.sha256, then verify the refreshed tree. Needs
 # network access to portale.fitet.org; a surface that fails to fetch fails the

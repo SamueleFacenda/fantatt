@@ -15,7 +15,7 @@ pub mod pagination;
 pub mod query;
 pub mod seed;
 
-pub use derive::{MatchRow, MatchdayRecord, derive_matchday};
+pub use derive::{MatchRow, MatchdayRecord, derive_matchday, matchday_status};
 pub use error::DiscoveryError;
 pub use pagination::{DEFAULT_LIMIT, MAX_LIMIT, Page, PaginationError};
 pub use query::{

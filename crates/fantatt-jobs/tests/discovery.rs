@@ -755,6 +755,7 @@ fn recorded_record(
         .iter()
         .find(|leg| leg.contest_id == giornata.contest_id);
     let rows = referto_rows(giornata);
+    let team_score = leg.and_then(|leg| leg.score);
     MatchdayRecord {
         competition: CompetitionSeed {
             name: format!("CAM={}", giornata.championship_id),
@@ -762,11 +763,13 @@ fn recorded_record(
         },
         home_team: giornata.home_team.clone(),
         away_team: giornata.away_team.clone(),
-        matchday: matchday(
-            leg.map(|leg| leg.number).unwrap_or(1),
-            giornata.date.or_else(|| leg.and_then(|leg| leg.date)),
-        ),
-        team_score: leg.and_then(|leg| leg.score),
+        matchday: MatchdaySeed {
+            number: leg.map(|leg| leg.number).unwrap_or(1),
+            scheduled_date: giornata.date.or_else(|| leg.and_then(|leg| leg.date)),
+            status: fantatt_jobs::discovery::derive::matchday_status(rows.len(), team_score),
+            source_uri: None,
+        },
+        team_score,
         players: named_players(&rows, genders),
         rows,
     }
@@ -883,4 +886,44 @@ fn stated_gender(code: &str) -> &'static str {
         "F" => "FEMALE",
         other => panic!("a ranking page states M or F, not {other}"),
     }
+}
+
+/// why: a page walk over a store is asynchronous, so the property runs on a
+/// runtime of its own instead of the one a `#[tokio::test]` already holds.
+#[test]
+fn a_matchday_walk_serves_every_row_once() {
+    proptest!(|(matchdays in 1usize..=7, limit in 1i64..=3)| {
+        let runtime = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .expect("a runtime");
+        runtime.block_on(async {
+            let database = TestDatabase::new().await.expect("boot");
+            let store = SeedStore::new(database.pool().clone());
+            let reads = DiscoveryStore::new(database.pool().clone());
+            for number in 1..=matchdays {
+                seed_one(&store, number as i32, Some((2, 1))).await;
+            }
+            let competition = first_competition(&reads).await;
+            let mut served = Vec::new();
+            let mut cursor = None;
+            loop {
+                let page = reads
+                    .list_matchdays(&competition.competition_id, Page::parse(Some(&limit.to_string()), cursor.as_deref()).expect("a page"))
+                    .await
+                    .expect("the page");
+                served.extend(page.items);
+                match page.next_cursor {
+                    Some(next) => cursor = Some(next),
+                    None => break,
+                }
+            }
+            prop_assert_eq!(served.len(), matchdays, "every matchday served once");
+            let numbers = served.iter().map(|row| row.number as usize).collect::<Vec<_>>();
+            let mut unique = numbers.clone();
+            unique.sort();
+            unique.dedup();
+            prop_assert_eq!(numbers.len(), unique.len(), "no matchday served twice");
+        });
+    });
 }

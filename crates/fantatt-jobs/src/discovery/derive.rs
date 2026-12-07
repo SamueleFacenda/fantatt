@@ -47,6 +47,17 @@ pub struct MatchRow {
     pub sets: Vec<(u8, u8)>,
 }
 
+/// The status one matchday reads as: no kept tie is a matchday that has not
+/// been played, a calendar score over the kept ties is a complete one, and
+/// kept ties the calendar does not score yet are a partial matchday.
+pub fn matchday_status(rows: usize, team_score: Option<(u32, u32)>) -> String {
+    match (rows, team_score) {
+        (0, _) => "SCHEDULED".to_owned(),
+        (_, Some(_)) => "COMPLETE".to_owned(),
+        (_, None) => "PARTIAL".to_owned(),
+    }
+}
+
 /// Derives the rows one matchday seeds.
 pub fn derive_matchday(record: &MatchdayRecord) -> DerivedMatchday {
     let rows = record.rows.len();
@@ -426,5 +437,12 @@ mod tests {
             derived.ties[0].tie.home_score, None,
             "the tie carries the calendar's absence"
         );
+    }
+
+    #[test]
+    fn the_matchday_status_reads_the_referti_the_page_kept() {
+        assert_eq!(matchday_status(0, None), "SCHEDULED");
+        assert_eq!(matchday_status(5, Some((3, 2))), "COMPLETE");
+        assert_eq!(matchday_status(5, None), "PARTIAL");
     }
 }
