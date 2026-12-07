@@ -1,0 +1,960 @@
+{
+  "tournament": "1_6",
+  "section": "SXO54-0007",
+  "phase": {
+    "phase": "eliminatorie",
+    "brackets": [
+      {
+        "label": "",
+        "matches": [
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Bertuzzi Pietro",
+              "code": "3547"
+            },
+            "player_b": null,
+            "winner": {
+              "name": "Bertuzzi Pietro",
+              "code": "3547"
+            },
+            "sets": [],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Vezzosi Marco",
+              "code": "2584"
+            },
+            "player_b": {
+              "name": "Magalini Zeno",
+              "code": "68"
+            },
+            "winner": {
+              "name": "Magalini Zeno",
+              "code": "68"
+            },
+            "sets": [
+              {
+                "points": 9,
+                "won": true
+              },
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 15,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Peterlini Lorenzo",
+              "code": "487"
+            },
+            "player_b": {
+              "name": "Ceschi Nicola",
+              "code": "519"
+            },
+            "winner": {
+              "name": "Peterlini Lorenzo",
+              "code": "487"
+            },
+            "sets": [
+              {
+                "points": 5,
+                "won": true
+              },
+              {
+                "points": 7,
+                "won": true
+              },
+              {
+                "points": 5,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Ceolan Samuel",
+              "code": "267"
+            },
+            "player_b": {
+              "name": "Segatta Michele",
+              "code": "354"
+            },
+            "winner": {
+              "name": "Ceolan Samuel",
+              "code": "267"
+            },
+            "sets": [
+              {
+                "points": 10,
+                "won": false
+              },
+              {
+                "points": 10,
+                "won": true
+              },
+              {
+                "points": 8,
+                "won": true
+              },
+              {
+                "points": 5,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Ferrarini Matteo",
+              "code": "2922"
+            },
+            "player_b": {
+              "name": "Carl Paolo",
+              "code": "354"
+            },
+            "winner": {
+              "name": "Ferrarini Matteo",
+              "code": "2922"
+            },
+            "sets": [
+              {
+                "points": 4,
+                "won": false
+              },
+              {
+                "points": 8,
+                "won": true
+              },
+              {
+                "points": 9,
+                "won": true
+              },
+              {
+                "points": 11,
+                "won": false
+              },
+              {
+                "points": 13,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Engl Kevin",
+              "code": "3844"
+            },
+            "player_b": {
+              "name": "Marino Davide",
+              "code": "3547"
+            },
+            "winner": {
+              "name": "Marino Davide",
+              "code": "3547"
+            },
+            "sets": [
+              {
+                "points": 5,
+                "won": true
+              },
+              {
+                "points": 5,
+                "won": true
+              },
+              {
+                "points": 8,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Ciaschi Elide",
+              "code": "487"
+            },
+            "player_b": {
+              "name": "Carl Giacomo",
+              "code": "354"
+            },
+            "winner": {
+              "name": "Ciaschi Elide",
+              "code": "487"
+            },
+            "sets": [
+              {
+                "points": 10,
+                "won": true
+              },
+              {
+                "points": 5,
+                "won": true
+              },
+              {
+                "points": 19,
+                "won": false
+              },
+              {
+                "points": 6,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": null,
+            "player_b": {
+              "name": "Liu Leo",
+              "code": "631"
+            },
+            "winner": {
+              "name": "Liu Leo",
+              "code": "631"
+            },
+            "sets": [],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Stefani Ciro Pietro",
+              "code": "2584"
+            },
+            "player_b": null,
+            "winner": {
+              "name": "Stefani Ciro Pietro",
+              "code": "2584"
+            },
+            "sets": [],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Trentini Franco",
+              "code": "401"
+            },
+            "player_b": {
+              "name": "Conocchia Camilla",
+              "code": "136"
+            },
+            "winner": {
+              "name": "Conocchia Camilla",
+              "code": "136"
+            },
+            "sets": [
+              {
+                "points": 9,
+                "won": false
+              },
+              {
+                "points": 10,
+                "won": true
+              },
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 11,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Scannella Marco",
+              "code": "3547"
+            },
+            "player_b": {
+              "name": "Marchese Giuseppe",
+              "code": "136"
+            },
+            "winner": {
+              "name": "Scannella Marco",
+              "code": "3547"
+            },
+            "sets": [
+              {
+                "points": 4,
+                "won": true
+              },
+              {
+                "points": 3,
+                "won": true
+              },
+              {
+                "points": 4,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Bello Alessandro",
+              "code": "68"
+            },
+            "player_b": {
+              "name": "Bernato Simone",
+              "code": "631"
+            },
+            "winner": {
+              "name": "Bernato Simone",
+              "code": "631"
+            },
+            "sets": [
+              {
+                "points": 2,
+                "won": true
+              },
+              {
+                "points": 8,
+                "won": true
+              },
+              {
+                "points": 7,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "La Placa Alessandro",
+              "code": "319"
+            },
+            "player_b": {
+              "name": "Trapin Luca",
+              "code": "267"
+            },
+            "winner": {
+              "name": "Trapin Luca",
+              "code": "267"
+            },
+            "sets": [
+              {
+                "points": 10,
+                "won": true
+              },
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 6,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Ciulla Matteo",
+              "code": "3547"
+            },
+            "player_b": {
+              "name": "Boscarini Elia",
+              "code": "583"
+            },
+            "winner": {
+              "name": "Boscarini Elia",
+              "code": "583"
+            },
+            "sets": [
+              {
+                "points": 9,
+                "won": false
+              },
+              {
+                "points": 5,
+                "won": true
+              },
+              {
+                "points": 10,
+                "won": false
+              },
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 8,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Michielli Ardelio",
+              "code": "136"
+            },
+            "player_b": {
+              "name": "Lobino Mirko",
+              "code": "68"
+            },
+            "winner": {
+              "name": "Michielli Ardelio",
+              "code": "136"
+            },
+            "sets": [
+              {
+                "points": 7,
+                "won": false
+              },
+              {
+                "points": 11,
+                "won": true
+              },
+              {
+                "points": 11,
+                "won": false
+              },
+              {
+                "points": 8,
+                "won": true
+              },
+              {
+                "points": 3,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": null,
+            "player_b": {
+              "name": "Facenda Samuele",
+              "code": "354"
+            },
+            "winner": {
+              "name": "Facenda Samuele",
+              "code": "354"
+            },
+            "sets": [],
+            "retired": false
+          },
+          {
+            "round": 2,
+            "player_a": {
+              "name": "Bertuzzi Pietro",
+              "code": "3547"
+            },
+            "player_b": {
+              "name": "Magalini Zeno",
+              "code": "68"
+            },
+            "winner": {
+              "name": "Magalini Zeno",
+              "code": "68"
+            },
+            "sets": [
+              {
+                "points": 6,
+                "won": false
+              },
+              {
+                "points": 11,
+                "won": false
+              },
+              {
+                "points": 3,
+                "won": true
+              },
+              {
+                "points": 5,
+                "won": true
+              },
+              {
+                "points": 7,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 2,
+            "player_a": {
+              "name": "Peterlini Lorenzo",
+              "code": "487"
+            },
+            "player_b": {
+              "name": "Ceolan Samuel",
+              "code": "267"
+            },
+            "winner": {
+              "name": "Peterlini Lorenzo",
+              "code": "487"
+            },
+            "sets": [
+              {
+                "points": 9,
+                "won": true
+              },
+              {
+                "points": 7,
+                "won": true
+              },
+              {
+                "points": 10,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 2,
+            "player_a": {
+              "name": "Ferrarini Matteo",
+              "code": "2922"
+            },
+            "player_b": {
+              "name": "Marino Davide",
+              "code": "3547"
+            },
+            "winner": {
+              "name": "Marino Davide",
+              "code": "3547"
+            },
+            "sets": [
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 6,
+                "won": false
+              },
+              {
+                "points": 3,
+                "won": true
+              },
+              {
+                "points": 4,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 2,
+            "player_a": {
+              "name": "Ciaschi Elide",
+              "code": "487"
+            },
+            "player_b": {
+              "name": "Liu Leo",
+              "code": "631"
+            },
+            "winner": {
+              "name": "Liu Leo",
+              "code": "631"
+            },
+            "sets": [
+              {
+                "points": 4,
+                "won": true
+              },
+              {
+                "points": 4,
+                "won": true
+              },
+              {
+                "points": 3,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 2,
+            "player_a": {
+              "name": "Stefani Ciro Pietro",
+              "code": "2584"
+            },
+            "player_b": {
+              "name": "Conocchia Camilla",
+              "code": "136"
+            },
+            "winner": {
+              "name": "Conocchia Camilla",
+              "code": "136"
+            },
+            "sets": [
+              {
+                "points": 8,
+                "won": true
+              },
+              {
+                "points": 9,
+                "won": true
+              },
+              {
+                "points": 11,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 2,
+            "player_a": {
+              "name": "Scannella Marco",
+              "code": "3547"
+            },
+            "player_b": {
+              "name": "Bernato Simone",
+              "code": "631"
+            },
+            "winner": {
+              "name": "Bernato Simone",
+              "code": "631"
+            },
+            "sets": [
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 4,
+                "won": true
+              },
+              {
+                "points": 2,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 2,
+            "player_a": {
+              "name": "Trapin Luca",
+              "code": "267"
+            },
+            "player_b": {
+              "name": "Boscarini Elia",
+              "code": "583"
+            },
+            "winner": {
+              "name": "Boscarini Elia",
+              "code": "583"
+            },
+            "sets": [
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 7,
+                "won": false
+              },
+              {
+                "points": 10,
+                "won": false
+              },
+              {
+                "points": 5,
+                "won": true
+              },
+              {
+                "points": 4,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 2,
+            "player_a": {
+              "name": "Michielli Ardelio",
+              "code": "136"
+            },
+            "player_b": {
+              "name": "Facenda Samuele",
+              "code": "354"
+            },
+            "winner": {
+              "name": "Facenda Samuele",
+              "code": "354"
+            },
+            "sets": [
+              {
+                "points": 9,
+                "won": true
+              },
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 8,
+                "won": false
+              },
+              {
+                "points": 9,
+                "won": false
+              },
+              {
+                "points": 7,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 3,
+            "player_a": {
+              "name": "Magalini Zeno",
+              "code": "68"
+            },
+            "player_b": {
+              "name": "Peterlini Lorenzo",
+              "code": "487"
+            },
+            "winner": {
+              "name": "Peterlini Lorenzo",
+              "code": "487"
+            },
+            "sets": [
+              {
+                "points": 5,
+                "won": true
+              },
+              {
+                "points": 12,
+                "won": true
+              },
+              {
+                "points": 5,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 3,
+            "player_a": {
+              "name": "Marino Davide",
+              "code": "3547"
+            },
+            "player_b": {
+              "name": "Liu Leo",
+              "code": "631"
+            },
+            "winner": {
+              "name": "Liu Leo",
+              "code": "631"
+            },
+            "sets": [
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 5,
+                "won": false
+              },
+              {
+                "points": 9,
+                "won": true
+              },
+              {
+                "points": 8,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 3,
+            "player_a": {
+              "name": "Conocchia Camilla",
+              "code": "136"
+            },
+            "player_b": {
+              "name": "Bernato Simone",
+              "code": "631"
+            },
+            "winner": {
+              "name": "Bernato Simone",
+              "code": "631"
+            },
+            "sets": [
+              {
+                "points": 7,
+                "won": true
+              },
+              {
+                "points": 6,
+                "won": false
+              },
+              {
+                "points": 1,
+                "won": true
+              },
+              {
+                "points": 3,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 3,
+            "player_a": {
+              "name": "Boscarini Elia",
+              "code": "583"
+            },
+            "player_b": {
+              "name": "Facenda Samuele",
+              "code": "354"
+            },
+            "winner": {
+              "name": "Boscarini Elia",
+              "code": "583"
+            },
+            "sets": [
+              {
+                "points": 8,
+                "won": true
+              },
+              {
+                "points": 11,
+                "won": true
+              },
+              {
+                "points": 10,
+                "won": false
+              },
+              {
+                "points": 6,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 4,
+            "player_a": {
+              "name": "Peterlini Lorenzo",
+              "code": "487"
+            },
+            "player_b": {
+              "name": "Liu Leo",
+              "code": "631"
+            },
+            "winner": {
+              "name": "Liu Leo",
+              "code": "631"
+            },
+            "sets": [
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 5,
+                "won": true
+              },
+              {
+                "points": 7,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 4,
+            "player_a": {
+              "name": "Bernato Simone",
+              "code": "631"
+            },
+            "player_b": {
+              "name": "Boscarini Elia",
+              "code": "583"
+            },
+            "winner": {
+              "name": "Bernato Simone",
+              "code": "631"
+            },
+            "sets": [
+              {
+                "points": 5,
+                "won": true
+              },
+              {
+                "points": 8,
+                "won": true
+              },
+              {
+                "points": 2,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 5,
+            "player_a": {
+              "name": "Liu Leo",
+              "code": "631"
+            },
+            "player_b": {
+              "name": "Bernato Simone",
+              "code": "631"
+            },
+            "winner": {
+              "name": "Bernato Simone",
+              "code": "631"
+            },
+            "sets": [
+              {
+                "points": 7,
+                "won": false
+              },
+              {
+                "points": 8,
+                "won": true
+              },
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 3,
+                "won": true
+              }
+            ],
+            "retired": false
+          }
+        ]
+      }
+    ]
+  }
+}

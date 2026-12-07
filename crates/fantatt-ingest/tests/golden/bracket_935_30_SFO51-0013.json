@@ -1,0 +1,248 @@
+{
+  "tournament": "935_30",
+  "section": "SFO51-0013",
+  "phase": {
+    "phase": "eliminatorie",
+    "brackets": [
+      {
+        "label": "",
+        "matches": [
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Angeli Caterina",
+              "code": "63"
+            },
+            "player_b": {
+              "name": "Ciaramella Maria",
+              "code": "2455"
+            },
+            "winner": {
+              "name": "Angeli Caterina",
+              "code": "63"
+            },
+            "sets": [
+              {
+                "points": 7,
+                "won": true
+              },
+              {
+                "points": 16,
+                "won": false
+              },
+              {
+                "points": 12,
+                "won": true
+              },
+              {
+                "points": 10,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Oprandi Melissa",
+              "code": "631"
+            },
+            "player_b": {
+              "name": "Seu Francesca",
+              "code": "54"
+            },
+            "winner": {
+              "name": "Seu Francesca",
+              "code": "54"
+            },
+            "sets": [
+              {
+                "points": 2,
+                "won": true
+              },
+              {
+                "points": 3,
+                "won": true
+              },
+              {
+                "points": 11,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Minurri Sofia",
+              "code": "54"
+            },
+            "player_b": {
+              "name": "Pinna Laura Alba",
+              "code": "115"
+            },
+            "winner": {
+              "name": "Pinna Laura Alba",
+              "code": "115"
+            },
+            "sets": [
+              {
+                "points": 10,
+                "won": true
+              },
+              {
+                "points": 5,
+                "won": false
+              },
+              {
+                "points": 8,
+                "won": true
+              },
+              {
+                "points": 2,
+                "won": false
+              },
+              {
+                "points": 7,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 1,
+            "player_a": {
+              "name": "Interlandi Federica",
+              "code": "54"
+            },
+            "player_b": {
+              "name": "Moretti Irene",
+              "code": "2455"
+            },
+            "winner": {
+              "name": "Moretti Irene",
+              "code": "2455"
+            },
+            "sets": [
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 9,
+                "won": false
+              },
+              {
+                "points": 7,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 2,
+            "player_a": {
+              "name": "Angeli Caterina",
+              "code": "63"
+            },
+            "player_b": {
+              "name": "Seu Francesca",
+              "code": "54"
+            },
+            "winner": {
+              "name": "Angeli Caterina",
+              "code": "63"
+            },
+            "sets": [
+              {
+                "points": 6,
+                "won": true
+              },
+              {
+                "points": 5,
+                "won": true
+              },
+              {
+                "points": 6,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 2,
+            "player_a": {
+              "name": "Pinna Laura Alba",
+              "code": "115"
+            },
+            "player_b": {
+              "name": "Moretti Irene",
+              "code": "2455"
+            },
+            "winner": {
+              "name": "Moretti Irene",
+              "code": "2455"
+            },
+            "sets": [
+              {
+                "points": 5,
+                "won": true
+              },
+              {
+                "points": 3,
+                "won": true
+              },
+              {
+                "points": 6,
+                "won": true
+              }
+            ],
+            "retired": false
+          },
+          {
+            "round": 3,
+            "player_a": {
+              "name": "Angeli Caterina",
+              "code": "63"
+            },
+            "player_b": {
+              "name": "Moretti Irene",
+              "code": "2455"
+            },
+            "winner": {
+              "name": "Angeli Caterina",
+              "code": "63"
+            },
+            "sets": [
+              {
+                "points": 8,
+                "won": false
+              },
+              {
+                "points": 9,
+                "won": true
+              },
+              {
+                "points": 10,
+                "won": false
+              },
+              {
+                "points": 10,
+                "won": true
+              },
+              {
+                "points": 9,
+                "won": true
+              }
+            ],
+            "retired": false
+          }
+        ]
+      }
+    ]
+  }
+}

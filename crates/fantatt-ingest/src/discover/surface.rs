@@ -100,6 +100,8 @@ pub enum Surface {
     TournamentList,
     TournamentResults,
     BracketHome,
+    TabelloneHome,
+    BracketSection,
     ChampionshipIndex,
     ChampionshipList,
     ChampionshipPage,
@@ -118,10 +120,12 @@ impl Surface {
     /// from the classification header, so they stay parser targets only.
     pub fn classify(uri: &Uri) -> Option<Self> {
         let page = uri.path().rsplit('/').next().unwrap_or_default();
-        PAGES
-            .iter()
-            .find(|entry| entry.file == page)
-            .map(|entry| entry.surface)
+        tabellone_surface(page).or_else(|| {
+            PAGES
+                .iter()
+                .find(|entry| entry.file == page)
+                .map(|entry| entry.surface)
+        })
     }
 
     /// True for the cheap topology a sweep re-fetches every run and always
@@ -140,6 +144,9 @@ impl Surface {
     }
 
     /// The stable name a job of this surface carries.
+    // why: one arm per surface is the whole vocabulary as data, which the
+    // line limit measures without any branch to simplify
+    #[allow(clippy::too_many_lines)]
     pub fn slug(self) -> &'static str {
         match self {
             Self::Menu => "menu",
@@ -152,6 +159,8 @@ impl Surface {
             Self::TournamentList => "tournament-list",
             Self::TournamentResults => "tournament-results",
             Self::BracketHome => "bracket-home",
+            Self::TabelloneHome => "tabellone-home",
+            Self::BracketSection => "bracket-section",
             Self::ChampionshipIndex => "championship-index",
             Self::ChampionshipList => "championship-list",
             Self::ChampionshipPage => "championship-page",
@@ -162,6 +171,24 @@ impl Surface {
             Self::MatchDetail => "match-detail",
         }
     }
+}
+
+/// The tabellone surfaces a bracket home links: `{idt}_{com}_home.html` and
+/// the section pages it lists, `{idt}_{com}_home-S…-000N.html` or the
+/// `-final.html` page a Top AB gara links beside its bracket. why: the file
+/// names carry the tournament identity, so the classification reads the
+/// layout rather than a fixed page name.
+fn tabellone_surface(page: &str) -> Option<Surface> {
+    if !page.ends_with(".html") || !page.contains("_home") {
+        return None;
+    }
+    if page.ends_with("-final.html") || page.contains("_home-S") {
+        return Some(Surface::BracketSection);
+    }
+    if page.ends_with("_home.html") {
+        return Some(Surface::TabelloneHome);
+    }
+    None
 }
 
 #[cfg(test)]
@@ -286,6 +313,52 @@ mod tests {
         ] {
             assert_eq!(Surface::classify(&uri(input)), None, "{input}");
         }
+    }
+
+    #[test]
+    fn the_tabellone_home_classifies_by_its_file_layout() {
+        for input in [
+            "risultati/tornei/tabelloni/1_6_home.html",
+            "risultati/tornei/tabelloni/934_30_home.html",
+        ] {
+            let input = format!("https://portale.fitet.org/{input}");
+            assert_eq!(
+                Surface::classify(&uri(&input)),
+                Some(Surface::TabelloneHome)
+            );
+        }
+    }
+
+    #[test]
+    fn the_bracket_sections_classify_by_their_file_layout() {
+        for input in [
+            "risultati/tornei/tabelloni/1_6_home-SXO51-0000.html",
+            "risultati/tornei/tabelloni/935_30_home-SMO56-0011-final.html",
+        ] {
+            let input = format!("https://portale.fitet.org/{input}");
+            assert_eq!(
+                Surface::classify(&uri(&input)),
+                Some(Surface::BracketSection)
+            );
+        }
+    }
+
+    #[test]
+    fn the_documents_a_bracket_home_also_links_stay_unclassified() {
+        for input in [
+            "risultati/tornei/tabelloni/694_934.pdf",
+            "risultati/tornei/visualizza.php?ANNO=41&GARA=1021&IDT=1&COM=6",
+            "risultati/tornei/dati_sintetici.php?IDT=950&TIPO=21&COM=30",
+        ] {
+            let input = format!("https://portale.fitet.org/{input}");
+            assert_eq!(Surface::classify(&uri(&input)), None, "{input}");
+        }
+    }
+
+    #[test]
+    fn the_tabellone_surfaces_are_expansion_levels_not_topology() {
+        assert!(!Surface::TabelloneHome.is_topology());
+        assert!(!Surface::BracketSection.is_topology());
     }
 
     #[test]

@@ -1,0 +1,137 @@
+{
+  "tournament": "1^ Torneo Nazionale Giovanile 2026/2027",
+  "place": "Terni",
+  "date": "2026-11-26",
+  "sections": [
+    {
+      "href": "935_30_home-SMO51-0000.html",
+      "label": "Singolo Maschile Under21 - gironi",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SMO51-0001.html",
+      "label": "Singolo Maschile Under21 - eliminatoria diretta",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SMO52-0002.html",
+      "label": "Singolo Maschile Under19 - gironi",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SMO52-0003.html",
+      "label": "Singolo Maschile Under19 - eliminatoria diretta",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SMO53-0004.html",
+      "label": "Singolo Maschile Under17 - gironi",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SMO53-0005.html",
+      "label": "Singolo Maschile Under17 - eliminatoria diretta",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SMO54-0006.html",
+      "label": "Singolo Maschile Under15 - gironi",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SMO54-0007.html",
+      "label": "Singolo Maschile Under15 - eliminatoria diretta",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SMO55-0008.html",
+      "label": "Singolo Maschile Under13 - gironi",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SMO55-0009.html",
+      "label": "Singolo Maschile Under13 - eliminatoria diretta",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SMO56-0010.html",
+      "label": "Singolo Maschile Under11 - gironi",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SMO56-0011.html",
+      "label": "Singolo Maschile Under11 - Top AB",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SMO56-0011-final.html",
+      "label": "Singolo Maschile Under11 - Top AB (classifica finale)",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SFO51-0012.html",
+      "label": "Singolo Femminile Under21 - gironi",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SFO51-0013.html",
+      "label": "Singolo Femminile Under21 - eliminatoria diretta",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SFO52-0014.html",
+      "label": "Singolo Femminile Under19 - gironi",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SFO52-0015.html",
+      "label": "Singolo Femminile Under19 - eliminatoria diretta",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SFO53-0016.html",
+      "label": "Singolo Femminile Under17 - gironi",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SFO53-0017.html",
+      "label": "Singolo Femminile Under17 - eliminatoria diretta",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SFO54-0018.html",
+      "label": "Singolo Femminile Under15 - gironi",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SFO54-0019.html",
+      "label": "Singolo Femminile Under15 - eliminatoria diretta",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SFO55-0020.html",
+      "label": "Singolo Femminile Under13 - gironi",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SFO55-0021.html",
+      "label": "Singolo Femminile Under13 - eliminatoria diretta",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SFO56-0022.html",
+      "label": "Singolo Femminile Under11 - gironi",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SFO56-0023.html",
+      "label": "Singolo Femminile Under11 - Top AB",
+      "completeness": null
+    },
+    {
+      "href": "935_30_home-SFO56-0023-final.html",
+      "label": "Singolo Femminile Under11 - Top AB (classifica finale)",
+      "completeness": null
+    }
+  ]
+}

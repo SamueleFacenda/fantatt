@@ -10,6 +10,7 @@
 #![forbid(unsafe_code)]
 
 pub mod archive;
+pub mod bracket;
 pub mod breaker;
 pub mod calendar;
 pub mod championship;
@@ -30,6 +31,12 @@ pub mod tournament;
 pub mod transport;
 pub mod uri;
 
+pub use bracket::{
+    BracketCoordinates, BracketParseError, BracketPhase, BracketSet, Completeness,
+    EliminationBracket, EliminationMatch, Entrant, FinalRow, Girone, GironeMatch,
+    ParsedBracketSection, ParsedTabelloneHome, PlacementBranch, SkippedSection, StandingRow,
+    TabelloneEntry, parse_bracket_section, parse_tabellone_home,
+};
 pub use calendar::{
     CalendarCoordinates, CalendarLeg, CalendarMatch, CalendarParseError, CalendarRound,
     ParsedCalendar, parse_calendar,

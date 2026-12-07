@@ -1,0 +1,22 @@
+{
+  "tournament": "7� Trofeo Citt� dei Candelieri Memorial GANAU VISIOLI",
+  "place": "Sassari",
+  "date": "2026-09-04",
+  "sections": [
+    {
+      "href": "934_30_home-SMO51-0000.html",
+      "label": "Singolo Maschile TOP 1 - gironi",
+      "completeness": null
+    },
+    {
+      "href": "934_30_home-SMO51-0001.html",
+      "label": "Singolo Maschile TOP 1 - eliminatoria diretta",
+      "completeness": null
+    },
+    {
+      "href": "934_30_home-SFO51-0002.html",
+      "label": "Singolo Femminile TOP 1 - gironi",
+      "completeness": null
+    }
+  ]
+}

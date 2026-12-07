@@ -314,7 +314,7 @@ mod tests {
         let set = FixtureSet::discover().expect("fixture tree");
         let report = set.verify().expect("verification");
         assert_eq!(report.matches, 1085);
-        assert_eq!(report.surfaces, 43);
+        assert_eq!(report.surfaces, 96);
         assert_eq!(report.files, report.entries);
     }
 

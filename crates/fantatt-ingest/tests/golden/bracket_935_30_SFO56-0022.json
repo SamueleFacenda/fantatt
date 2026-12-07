@@ -1,0 +1,359 @@
+{
+  "tournament": "935_30",
+  "section": "SFO56-0022",
+  "phase": {
+    "phase": "gironi",
+    "gironi": [
+      {
+        "number": 1,
+        "matches": [
+          {
+            "player_a": "Buzzoni Clara",
+            "player_b": "Abondio Anita",
+            "sets_won": [
+              3,
+              1
+            ],
+            "sets": [
+              [
+                12,
+                10
+              ],
+              [
+                11,
+                7
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                13,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Lobino Giorgia",
+            "player_b": "Kxz Paola",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                0
+              ],
+              [
+                11,
+                0
+              ],
+              [
+                11,
+                0
+              ]
+            ]
+          },
+          {
+            "player_a": "Buzzoni Clara",
+            "player_b": "Lobino Giorgia",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                6
+              ],
+              [
+                11,
+                4
+              ]
+            ]
+          },
+          {
+            "player_a": "Abondio Anita",
+            "player_b": "Kxz Paola",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                0
+              ],
+              [
+                11,
+                0
+              ],
+              [
+                11,
+                0
+              ]
+            ]
+          },
+          {
+            "player_a": "Kxz Paola",
+            "player_b": "Buzzoni Clara",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                0,
+                11
+              ],
+              [
+                0,
+                11
+              ],
+              [
+                0,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Lobino Giorgia",
+            "player_b": "Abondio Anita",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                7,
+                11
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                6,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "Buzzoni Clara",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Abondio Anita",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Lobino Giorgia",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Kxz Paola",
+            "points": 0,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "matches": [
+          {
+            "player_a": "Indino Giulia",
+            "player_b": "Piras Ariel",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                3
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                1
+              ]
+            ]
+          },
+          {
+            "player_a": "De Fazio Rossana",
+            "player_b": "Cipiccia Stella",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                3
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                11,
+                1
+              ]
+            ]
+          },
+          {
+            "player_a": "Indino Giulia",
+            "player_b": "De Fazio Rossana",
+            "sets_won": [
+              1,
+              3
+            ],
+            "sets": [
+              [
+                3,
+                11
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                11,
+                4
+              ],
+              [
+                7,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Piras Ariel",
+            "player_b": "Cipiccia Stella",
+            "sets_won": [
+              3,
+              0
+            ],
+            "sets": [
+              [
+                11,
+                0
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                11,
+                0
+              ]
+            ]
+          },
+          {
+            "player_a": "Cipiccia Stella",
+            "player_b": "Indino Giulia",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                1,
+                11
+              ],
+              [
+                0,
+                11
+              ],
+              [
+                1,
+                11
+              ]
+            ]
+          },
+          {
+            "player_a": "Piras Ariel",
+            "player_b": "De Fazio Rossana",
+            "sets_won": [
+              0,
+              3
+            ],
+            "sets": [
+              [
+                2,
+                11
+              ],
+              [
+                7,
+                11
+              ],
+              [
+                7,
+                11
+              ]
+            ]
+          }
+        ],
+        "standings": [
+          {
+            "rank": 1,
+            "player": "De Fazio Rossana",
+            "points": 6,
+            "played": 3,
+            "wins": 3,
+            "losses": 0
+          },
+          {
+            "rank": 2,
+            "player": "Indino Giulia",
+            "points": 5,
+            "played": 3,
+            "wins": 2,
+            "losses": 1
+          },
+          {
+            "rank": 3,
+            "player": "Piras Ariel",
+            "points": 4,
+            "played": 3,
+            "wins": 1,
+            "losses": 2
+          },
+          {
+            "rank": 4,
+            "player": "Cipiccia Stella",
+            "points": 3,
+            "played": 3,
+            "wins": 0,
+            "losses": 3
+          }
+        ]
+      }
+    ]
+  }
+}

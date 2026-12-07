@@ -17,7 +17,9 @@ replacement.
 | Championship list | `risultati/regioni/menu_reg.php?REG=` + campionati table | Championship ids |
 | Tournament types | `risultati/regioni/menu_tor.php?REG=` | Type codes |
 | Tournament list | `risultati/tornei/elenco_tornei.php?TOR=&COMIT=&ID=0` | Tournament ids and names |
-| Tabelloni | `risultati/tornei/tabelloni/{id}_{region}_home.html` | Bracket pages per section |
+| Bracket home | `risultati/tornei/elenco_gare.php?IDT=&COM=` | The tabellone home of one tournament |
+| Tabellone home | `risultati/tornei/tabelloni/{idt}_{com}_home.html` | Section links per gara, with completeness markers |
+| Bracket section | `risultati/tornei/tabelloni/{idt}_{com}_home-S…-000N.html` (or `-final.html`) | One gara's gironi, eliminatorie, Top AB placement, or final classification |
 | Calendar | `risultati/campionati/Calendario.asp?CAM=&ANNO=` | Giornata links |
 | Giornata | `risultati/campionati/giornata.php?CAM=&INCONTRO=&FORMULA=1` | Full matchday table |
 | Classifica | `risultati/new_rank/...` + date pattern | Ranking snapshot id and date |
@@ -134,7 +136,7 @@ matchday calendar, and the tournament surfaces land with G1.5
 (`fantatt-ingest::championship`, `::calendar`, `::tournament`), the
 classification and player surfaces land with G1.5 as well
 (`::classification`, `::player`), and the bracket tables that turn those pages
-into gironi and eliminatorie land with G1.11.
+into gironi and eliminatorie land with G1.11 (`fantatt-ingest::bracket`).
 
 Canonical record:
 
@@ -188,6 +190,33 @@ Parsing rules:
 - Tournament brackets use the elimination-table layout with `bit_count` logic
   for byes, third-place matches, and consolation brackets.
 - Set scores in brackets may carry `(R)` for retired, encoded as 0.
+- The bracket parser (`fantatt-ingest::bracket`, G1.11) reads a tabellone as a
+  positioned table grid. The first column holds the entrants in seed order;
+  every later column holds the winners, each cell spanning twice the rows of
+  the round before it. One wide cell is one tie: its round is the bit count of
+  the entrants its span covers, its two entrants are the winners of the two
+  halves of its span in the round before — the entrants themselves in the
+  first round — and its sets are the points printed beside the winner, a minus
+  prefix marking a set the winner lost. `< X >` is a bye and `-` an unplayed
+  place; neither is an entrant.
+- A wide cell runs the winner and the set points together after the code the
+  portal prints in parentheses, so the split is the last digit-only
+  parenthesis group; a trailing `(R)` marker stays in the set points and scores
+  the set zero with the tie marked retired.
+- The gironi pages print one tie table and one classification table per group
+  (`Incontri girone N`, `Classifica girone N` with PTS/G/V/P columns), joined by
+  the number they name. A sets cell that prints a marker instead of the score —
+  `[gioc.1 assente]`, `[gioc.2 ritirato]` — is a walkover to the other side,
+  recorded as three sets to love.
+- The Top AB gare (the placement brackets the prototype skipped) print one
+  table of branch blocks, each branch deciding a placement window the header
+  names (`Pos 1`, `Pos 2`, `Pos 3`, …) and ending in the classification the
+  `-final.html` page prints beside it. The third place is a branch of its own,
+  like every other placement.
+- The completeness marker a tabellone home prints beside a section link is the
+  skip decision: a section the marker reports partial is never fetched, and a
+  section page that carries the marker itself is refused with its counts,
+  exactly as a giornata referto is.
 
 ### 3.5 Validate
 
