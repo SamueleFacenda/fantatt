@@ -10,14 +10,27 @@ pub use models::{
     AppearancePage, AppearanceSummary, CompetitionDetail, CompetitionPage, CompetitionSummary,
     CompetitionsQuery, MatchdayDetail, MatchdayPage, MatchdaySummary, PageQuery, PlayerDetail,
     PlayerPage, PlayerRef, PlayerSummary, PlayersQuery, RatingSummary, RuleCitation, ScoringInputs,
-    SetScore, TeamSummary, TieSummary, competition_detail_public, matchday_detail_public,
-    player_detail_public,
+    SetScore, TeamSummary, TieSummary, appearance_summaries, competition_detail_public,
+    competition_summaries, matchday_detail_public, matchday_summaries, player_detail_public,
+    player_summaries,
 };
 
 use axum::Json;
-use axum::extract::{OriginalUri, Path, Query, State};
-use axum::http::{Uri, header};
+use axum::extract::{Path, Query, State};
+use axum::http::header;
 use axum::response::{IntoResponse, Response};
+
+/// The route the competition list answers on.
+const COMPETITIONS_PATH: &str = "/api/v1/competitions";
+
+/// The route the player search answers on.
+const PLAYERS_PATH: &str = "/api/v1/players";
+
+/// The route one competition's matchdays answer on.
+pub const MATCHDAYS_ROUTE: &str = "/api/v1/competitions/{competition_id}/matchdays";
+
+/// The route one player's appearances answer on.
+pub const APPEARANCES_ROUTE: &str = "/api/v1/players/{player_id}/appearances";
 
 use fantatt_core::authz::Capability;
 use fantatt_jobs::discovery::{
@@ -38,37 +51,47 @@ use crate::state::AppState;
 ))]
 pub async fn list_competitions(
     State(state): State<AppState>,
-    OriginalUri(uri): OriginalUri,
     Query(query): Query<CompetitionsQuery>,
 ) -> Result<Response, Problem> {
     let page = page_of(query.limit.as_deref(), query.cursor.as_deref())?;
-    let filter = CompetitionFilter {
+    let store = DiscoveryStore::new(state.pool().clone());
+    let listed = store
+        .list_competitions(&competition_filter(&query), page)
+        .await
+        .map_err(refused)?;
+    let body = CompetitionPage {
+        items: competition_summaries(&listed.items),
+        next_cursor: listed.next_cursor.clone(),
+    };
+    let next = next_page(
+        &listed.next_cursor,
+        COMPETITIONS_PATH,
+        &filter_pairs(&query),
+    );
+    Ok(list_response(next, Json(body).into_response()))
+}
+
+/// The location the next page opens from, or none when the page closed the
+/// list.
+fn next_page(
+    cursor: &Option<String>,
+    location: &str,
+    pairs: &[(String, String)],
+) -> Option<String> {
+    cursor
+        .as_ref()
+        .map(|cursor| next_location(location, pairs, cursor))
+}
+
+/// The filters the query values state.
+fn competition_filter(query: &CompetitionsQuery) -> CompetitionFilter {
+    CompetitionFilter {
         region: query.region.clone(),
         division_tier: query.division_tier.clone(),
         season_year: query.season_year,
         gender_band: query.gender_band.clone(),
         kind: query.kind.clone(),
-    };
-    let store = DiscoveryStore::new(state.pool().clone());
-    let listed = store
-        .list_competitions(&filter, page)
-        .await
-        .map_err(refused)?;
-    let items = listed
-        .items
-        .iter()
-        .map(CompetitionSummary::from_row)
-        .collect();
-    let body = CompetitionPage {
-        items,
-        next_cursor: listed.next_cursor.clone(),
-    };
-    Ok(link_next(
-        &uri,
-        &filter_pairs(&query),
-        &listed.next_cursor,
-        Json(body).into_response(),
-    ))
+    }
 }
 
 /// One competition and every matchday it holds.
@@ -102,7 +125,6 @@ pub async fn competition_detail(
 ))]
 pub async fn list_matchdays(
     State(state): State<AppState>,
-    OriginalUri(uri): OriginalUri,
     Path(competition_id): Path<String>,
     Query(query): Query<PageQuery>,
 ) -> Result<Response, Problem> {
@@ -112,15 +134,13 @@ pub async fn list_matchdays(
         .list_matchdays(&competition_id, page)
         .await
         .map_err(refused)?;
-    let items = listed.items.iter().map(MatchdaySummary::from_row).collect();
     let body = MatchdayPage {
-        items,
+        items: matchday_summaries(&listed.items),
         next_cursor: listed.next_cursor.clone(),
     };
-    Ok(link_next(
-        &uri,
-        &[],
-        &listed.next_cursor,
+    let location = format!("/api/v1/competitions/{competition_id}/matchdays");
+    Ok(list_response(
+        next_page(&listed.next_cursor, &location, &[]),
         Json(body).into_response(),
     ))
 }
@@ -156,26 +176,27 @@ pub async fn matchday_detail(
 ))]
 pub async fn list_players(
     State(state): State<AppState>,
-    OriginalUri(uri): OriginalUri,
     Query(query): Query<PlayersQuery>,
 ) -> Result<Response, Problem> {
     let page = page_of(query.limit.as_deref(), query.cursor.as_deref())?;
-    let filter = PlayerFilter {
-        search: query.search.clone(),
-    };
     let store = DiscoveryStore::new(state.pool().clone());
-    let listed = store.list_players(&filter, page).await.map_err(refused)?;
-    let items = listed.items.iter().map(PlayerSummary::from_row).collect();
+    let listed = store
+        .list_players(&player_filter(&query), page)
+        .await
+        .map_err(refused)?;
     let body = PlayerPage {
-        items,
+        items: player_summaries(&listed.items),
         next_cursor: listed.next_cursor.clone(),
     };
-    Ok(link_next(
-        &uri,
-        &search_pairs(&query),
-        &listed.next_cursor,
-        Json(body).into_response(),
-    ))
+    let next = next_page(&listed.next_cursor, PLAYERS_PATH, &search_pairs(&query));
+    Ok(list_response(next, Json(body).into_response()))
+}
+
+/// The search filter the query values state.
+fn player_filter(query: &PlayersQuery) -> PlayerFilter {
+    PlayerFilter {
+        search: query.search.clone(),
+    }
 }
 
 /// One player with the rating a classification stated and its recent
@@ -210,7 +231,6 @@ pub async fn player_detail(
 ))]
 pub async fn list_appearances(
     State(state): State<AppState>,
-    OriginalUri(uri): OriginalUri,
     Path(player_id): Path<String>,
     Query(query): Query<PageQuery>,
 ) -> Result<Response, Problem> {
@@ -220,21 +240,40 @@ pub async fn list_appearances(
         .list_appearances(&player_id, page)
         .await
         .map_err(refused)?;
-    let items = listed
-        .items
-        .iter()
-        .map(AppearanceSummary::from_row)
-        .collect();
     let body = AppearancePage {
-        items,
+        items: appearance_summaries(&listed.items),
         next_cursor: listed.next_cursor.clone(),
     };
-    Ok(link_next(
-        &uri,
-        &[],
-        &listed.next_cursor,
+    let location = format!("/api/v1/players/{player_id}/appearances");
+    Ok(list_response(
+        next_page(&listed.next_cursor, &location, &[]),
         Json(body).into_response(),
     ))
+}
+
+/// The response a list answers with: the `Link` header the next page opens
+/// with, beside the filters that asked for it.
+fn list_response(next: Option<String>, response: Response) -> Response {
+    let Some(next) = next else {
+        return response;
+    };
+    let value = format!("<{next}>; rel=\"next\"");
+    let Ok(header_value) = header::HeaderValue::from_str(&value) else {
+        return response;
+    };
+    let mut response = response;
+    response.headers_mut().insert(header::LINK, header_value);
+    response
+}
+
+/// The location the next page opens: the same path and filters with the
+/// page's own cursor.
+fn next_location(location: &str, pairs: &[(String, String)], cursor: &str) -> String {
+    let mut location = location.to_owned();
+    for (name, value) in pairs {
+        location = replace_param(&location, name, value);
+    }
+    replace_param(&location, "cursor", cursor)
 }
 
 /// The page request the query values state.
@@ -300,31 +339,6 @@ fn search_pairs(query: &PlayersQuery) -> Vec<(String, String)> {
         .clone()
         .map(|search| vec![("search".to_owned(), search)])
         .unwrap_or_default()
-}
-
-/// The `Link` header the next page answers with (docs/07-api-spec.md §1):
-/// the same path and filters with the page's own cursor.
-fn link_next(
-    uri: &Uri,
-    pairs: &[(String, String)],
-    next: &Option<String>,
-    response: Response,
-) -> Response {
-    let Some(next) = next else {
-        return response;
-    };
-    let mut location = uri.path().to_owned();
-    for (name, value) in pairs {
-        location = replace_param(&location, name, value);
-    }
-    let location = replace_param(&location, "cursor", next);
-    let value = format!("<{location}>; rel=\"next\"");
-    let Ok(header_value) = header::HeaderValue::from_str(&value) else {
-        return response;
-    };
-    let mut response = response;
-    response.headers_mut().insert(header::LINK, header_value);
-    response
 }
 
 /// One query parameter replaced in place, or appended when the path carries

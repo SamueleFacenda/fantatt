@@ -133,7 +133,7 @@ fn discovery_routes(router: DeclaredRouter<AppState>) -> DeclaredRouter<AppState
     router
         .route(
             "/api/v1/competitions",
-            authz::get(routes::discovery::list_competitions, guard.clone()),
+            authz::get(routes::discovery::list_competitions, guard),
         )
         .route(
             "/api/v1/players",

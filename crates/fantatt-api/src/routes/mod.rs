@@ -74,37 +74,22 @@ fn shell_declarations(state: AppState) -> DeclaredRouter<AppState> {
 /// declares the public capability beside the admin surface.
 fn discovery_declarations(shell: DeclaredRouter<AppState>) -> DeclaredRouter<AppState> {
     let guard = discovery::discovery_guard();
+    let competition_list = authz::get(discovery::list_competitions, guard);
+    let competition_detail = authz::get(discovery::competition_detail, guard);
+    let competition_matchdays = authz::get(discovery::list_matchdays, guard);
+    let matchday_detail = authz::get(discovery::matchday_detail, guard);
+    let player_list = authz::get(discovery::list_players, guard);
+    let player_detail = authz::get(discovery::player_detail, guard);
+    let player_appearances = authz::get(discovery::list_appearances, guard);
     shell
-        .route(
-            "/api/v1/competitions",
-            authz::get(discovery::list_competitions, guard.clone()),
-        )
-        .route(
-            "/api/v1/competitions/{competition_id}",
-            authz::get(discovery::competition_detail, guard.clone()),
-        )
-        .route(
-            "/api/v1/competitions/{competition_id}/matchdays",
-            authz::get(discovery::list_matchdays, guard.clone()),
-        )
-        .route(
-            "/api/v1/matchdays/{matchday_id}",
-            authz::get(discovery::matchday_detail, guard.clone()),
-        )
-        .route(
-            "/api/v1/players",
-            authz::get(discovery::list_players, guard.clone()),
-        )
-        .route(
-            "/api/v1/players/{player_id}",
-            authz::get(discovery::player_detail, guard.clone()),
-        )
-        .route(
-            "/api/v1/players/{player_id}/appearances",
-            authz::get(discovery::list_appearances, guard),
-        )
+        .route("/api/v1/competitions", competition_list)
+        .route("/api/v1/competitions/{competition_id}", competition_detail)
+        .route(discovery::MATCHDAYS_ROUTE, competition_matchdays)
+        .route("/api/v1/matchdays/{matchday_id}", matchday_detail)
+        .route("/api/v1/players", player_list)
+        .route("/api/v1/players/{player_id}", player_detail)
+        .route(discovery::APPEARANCES_ROUTE, player_appearances)
 }
-
 fn shell_routes(revoke: MethodRouter<AppState>) -> DeclaredRouter<AppState> {
     DeclaredRouter::new()
         .route("/healthz", authz::get(health::healthz, public_guard()))

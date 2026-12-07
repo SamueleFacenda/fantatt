@@ -280,15 +280,20 @@ impl AppearanceSummary {
             opponent_rating: row.opponent_rating,
             is_away: row.is_away,
             score: None,
-            inputs: ScoringInputs {
-                is_decider: row.is_decider,
-                is_comeback: row.is_comeback,
-                is_away: row.is_away,
-                is_team_win: row.is_team_win,
-                is_doublet: row.is_doublet,
-            },
+            inputs: scoring_inputs(row),
             rule: rule_citation(),
         }
+    }
+}
+
+/// The flags one stored appearance carries, as the read surface states them.
+fn scoring_inputs(row: &AppearanceRow) -> ScoringInputs {
+    ScoringInputs {
+        is_decider: row.is_decider,
+        is_comeback: row.is_comeback,
+        is_away: row.is_away,
+        is_team_win: row.is_team_win,
+        is_doublet: row.is_doublet,
     }
 }
 
@@ -306,29 +311,33 @@ pub fn rule_citation() -> RuleCitation {
     CITATION.get_or_init(load_citation).clone()
 }
 
+/// The citation the read surface carries when no committed bundle addresses
+/// it: the spec step beside empty identities, so the shape stays whole.
+fn empty_citation() -> RuleCitation {
+    RuleCitation {
+        spec: SCORING_SPEC.to_owned(),
+        section: SCORING_SECTION.to_owned(),
+        bundle: String::new(),
+        bundle_version: String::new(),
+        ruleset_version: String::new(),
+    }
+}
+
 fn load_citation() -> RuleCitation {
     let bundle = fantatt_rules::BundleSet::discover()
         .ok()
         .and_then(|set| set.bundles().ok())
         .and_then(|bundles| bundles.into_iter().next());
-    match bundle {
-        Some(bundle) => RuleCitation {
-            spec: SCORING_SPEC.to_owned(),
-            section: SCORING_SECTION.to_owned(),
-            bundle: bundle.name().to_owned(),
-            bundle_version: bundle.version().to_owned(),
-            ruleset_version: bundle.ruleset_version().as_str().to_owned(),
-        },
-        None => {
-            tracing::warn!("no committed rule bundle addresses the citation");
-            RuleCitation {
-                spec: SCORING_SPEC.to_owned(),
-                section: SCORING_SECTION.to_owned(),
-                bundle: String::new(),
-                bundle_version: String::new(),
-                ruleset_version: String::new(),
-            }
-        }
+    let Some(bundle) = bundle else {
+        tracing::warn!("no committed rule bundle addresses the citation");
+        return empty_citation();
+    };
+    RuleCitation {
+        spec: SCORING_SPEC.to_owned(),
+        section: SCORING_SECTION.to_owned(),
+        bundle: bundle.name().to_owned(),
+        bundle_version: bundle.version().to_owned(),
+        ruleset_version: bundle.ruleset_version().as_str().to_owned(),
     }
 }
 
@@ -391,4 +400,24 @@ impl TeamSummary {
             name: team.name.clone(),
         }
     }
+}
+
+/// The competition summaries one stored page carries.
+pub fn competition_summaries(rows: &[CompetitionRow]) -> Vec<CompetitionSummary> {
+    rows.iter().map(CompetitionSummary::from_row).collect()
+}
+
+/// The matchday summaries one stored page carries.
+pub fn matchday_summaries(rows: &[MatchdayRow]) -> Vec<MatchdaySummary> {
+    rows.iter().map(MatchdaySummary::from_row).collect()
+}
+
+/// The appearance summaries one stored page carries.
+pub fn appearance_summaries(rows: &[AppearanceRow]) -> Vec<AppearanceSummary> {
+    rows.iter().map(AppearanceSummary::from_row).collect()
+}
+
+/// The player summaries one stored page carries.
+pub fn player_summaries(rows: &[PlayerRow]) -> Vec<PlayerSummary> {
+    rows.iter().map(PlayerSummary::from_row).collect()
 }

@@ -15,7 +15,7 @@ use fantatt_ingest::{
     parse_calendar, parse_classification, parse_giornata,
 };
 use fantatt_jobs::discovery::{
-    CompetitionSeed, MatchdayRecord, MatchdaySeed, MatchRow, PlayerSeed, RatingSeed, SeedStore,
+    CompetitionSeed, MatchRow, MatchdayRecord, MatchdaySeed, PlayerSeed, RatingSeed, SeedStore,
 };
 
 /// The season the recorded Sardinian calendar states (ANNO=41).
@@ -44,36 +44,89 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let url = std::env::var("DATABASE_URL")
         .map_err(|_| "set DATABASE_URL to the dev database, as `just db-start` prints")?;
     let set = FixtureSet::discover().map_err(|error| error.to_string())?;
-    let calendar = recorded_calendar(&set);
-    let genders = recorded_genders(&set);
     let pool = sqlx::postgres::PgPoolOptions::new()
         .connect(&url)
         .await
         .map_err(|error| format!("connect {url}: {error}"))?;
-    let store = SeedStore::new(pool);
-    let mut matchdays = 0;
-    let mut ties = 0;
-    for surface in set.html_surfaces().map_err(|error| error.to_string())? {
-        if !surface.url.contains(GIORNATA_SURFACE) {
-            continue;
-        }
-        let bytes = std::fs::read(set.file_path(&surface.file))?;
-        let uri = Uri::parse(&surface.url)?;
-        let coordinates = GiornataCoordinates::from_uri(&uri).ok_or("no referto coordinates")?;
-        let parsed = parse_giornata(&bytes, &coordinates)?;
-        let record = recorded_record(&parsed.giornata, &calendar, &genders);
-        let derived = fantatt_jobs::discovery::derive::derive_matchday(&record);
-        let seeded = store.seed_matchday(&derived).await?;
-        matchdays += 1;
-        ties += seeded.ties;
-    }
-    let ratings = recorded_ratings(&set);
-    let rated = ratings.len();
-    store.record_ratings(&ratings).await?;
-    println!(
-        "seeded {matchdays} matchdays, {ties} ties, and {rated} ratings from the recorded fixtures"
-    );
+    let report = seed_fixtures(&set, SeedStore::new(pool)).await?;
+    println!("{report}");
     Ok(())
+}
+
+/// One seeding run over the recorded fixtures: every referto seeded, every
+/// tie it carries, and every rating the ranking pages state.
+async fn seed_fixtures(set: &FixtureSet, store: SeedStore) -> Result<String, String> {
+    let calendar = recorded_calendar(set);
+    let genders = recorded_genders(set);
+    let walk = RefertoWalk {
+        set,
+        calendar: &calendar,
+        genders: &genders,
+    };
+    let giornate = giornata_surfaces(set)?;
+    let ties = seed_giornate(&store, &walk, &giornate).await?;
+    let ratings = recorded_ratings(set);
+    store
+        .record_ratings(&ratings)
+        .await
+        .map_err(|error| error.to_string())?;
+    Ok(seed_report(giornate.len(), ties, ratings.len()))
+}
+
+/// The line one seeding run answers with.
+fn seed_report(matchdays: usize, ties: usize, ratings: usize) -> String {
+    format!(
+        "seeded {matchdays} matchdays, {ties} ties, and {ratings} ratings from the recorded fixtures"
+    )
+}
+
+/// Every tie the recorded referti carry, seeded one matchday at a time.
+async fn seed_giornate(
+    store: &SeedStore,
+    walk: &RefertoWalk<'_>,
+    giornate: &[fantatt_fixtures::capture::Surface],
+) -> Result<usize, String> {
+    let mut ties = 0;
+    for surface in giornate {
+        let record = walk.record(surface);
+        let derived = fantatt_jobs::discovery::derive::derive_matchday(&record);
+        ties += store
+            .seed_matchday(&derived)
+            .await
+            .map_err(|error| error.to_string())?
+            .ties;
+    }
+    Ok(ties)
+}
+
+/// The recorded surfaces a referto names.
+fn giornata_surfaces(set: &FixtureSet) -> Result<Vec<fantatt_fixtures::capture::Surface>, String> {
+    let surfaces = set
+        .html_surfaces()
+        .map_err(|error| error.to_string())?
+        .into_iter()
+        .filter(|surface| surface.url.contains(GIORNATA_SURFACE))
+        .collect();
+    Ok(surfaces)
+}
+
+/// The walk one referto surface seeds in: the calendar facts, the ranking
+/// genders, and the fixture tree itself.
+struct RefertoWalk<'a> {
+    set: &'a FixtureSet,
+    calendar: &'a [RecordedLeg],
+    genders: &'a std::collections::BTreeMap<String, String>,
+}
+
+impl<'a> RefertoWalk<'a> {
+    /// One referto surface, as the seed reads it.
+    fn record(&self, surface: &fantatt_fixtures::capture::Surface) -> MatchdayRecord {
+        let bytes = std::fs::read(self.set.file_path(&surface.file)).expect("page bytes");
+        let uri = Uri::parse(&surface.url).expect("page uri");
+        let coordinates = GiornataCoordinates::from_uri(&uri).expect("coordinates");
+        let parsed = parse_giornata(&bytes, &coordinates).expect("page parses");
+        recorded_record(&parsed.giornata, self.calendar, self.genders)
+    }
 }
 
 /// The recorded calendar: the matchday number, day, and team score each leg
@@ -112,14 +165,9 @@ fn calendar_legs(round: &fantatt_ingest::CalendarRound) -> Vec<RecordedLeg> {
 /// The gender each recorded ranking page states, by normalised name.
 fn recorded_genders(set: &FixtureSet) -> std::collections::BTreeMap<String, String> {
     let mut genders = std::collections::BTreeMap::new();
-    for surface in set.html_surfaces().expect("recorded surfaces") {
-        if !surface.url.contains(RANKING_SURFACE) {
-            continue;
-        }
-        let bytes = std::fs::read(set.file_path(&surface.file)).expect("page bytes");
-        let uri = Uri::parse(&surface.url).expect("page uri");
-        let coordinates = ClassificationCoordinates::from_uri(&uri).expect("coordinates");
-        let parsed = parse_classification(&bytes, &coordinates).expect("page parses");
+    for surface in ranking_surfaces(set) {
+        let coordinates = ranking_coordinates(&surface);
+        let parsed = ranking_page(set, &surface, &coordinates);
         let gender = stated_gender(&coordinates.gender);
         for row in &parsed.rows {
             genders.insert(
@@ -131,18 +179,38 @@ fn recorded_genders(set: &FixtureSet) -> std::collections::BTreeMap<String, Stri
     genders
 }
 
+/// The recorded surfaces a ranking page names.
+fn ranking_surfaces(set: &FixtureSet) -> Vec<fantatt_fixtures::capture::Surface> {
+    set.html_surfaces()
+        .expect("recorded surfaces")
+        .into_iter()
+        .filter(|surface| surface.url.contains(RANKING_SURFACE))
+        .collect()
+}
+
+/// The coordinates one ranking page carries.
+fn ranking_coordinates(surface: &fantatt_fixtures::capture::Surface) -> ClassificationCoordinates {
+    let uri = Uri::parse(&surface.url).expect("page uri");
+    ClassificationCoordinates::from_uri(&uri).expect("coordinates")
+}
+
+/// One ranking page, parsed.
+fn ranking_page(
+    set: &FixtureSet,
+    surface: &fantatt_fixtures::capture::Surface,
+    coordinates: &ClassificationCoordinates,
+) -> fantatt_ingest::ParsedClassification {
+    let bytes = std::fs::read(set.file_path(&surface.file)).expect("page bytes");
+    parse_classification(&bytes, coordinates).expect("page parses")
+}
+
 /// The rating every recorded ranking row states, keyed by the player its
 /// normalised name addresses and the value its points string carries.
 fn recorded_ratings(set: &FixtureSet) -> Vec<RatingSeed> {
     let mut ratings = Vec::new();
-    for surface in set.html_surfaces().expect("recorded surfaces") {
-        if !surface.url.contains(RANKING_SURFACE) {
-            continue;
-        }
-        let bytes = std::fs::read(set.file_path(&surface.file)).expect("page bytes");
-        let uri = Uri::parse(&surface.url).expect("page uri");
-        let coordinates = ClassificationCoordinates::from_uri(&uri).expect("coordinates");
-        let parsed = parse_classification(&bytes, &coordinates).expect("page parses");
+    for surface in ranking_surfaces(set) {
+        let coordinates = ranking_coordinates(&surface);
+        let parsed = ranking_page(set, &surface, &coordinates);
         for row in &parsed.rows {
             let digits = row.points.trim_end_matches(|c: char| !c.is_ascii_digit());
             if let Ok(value) = digits.parse::<i32>() {
@@ -179,7 +247,54 @@ fn recorded_record(
     let leg = calendar
         .iter()
         .find(|leg| leg.contest_id == giornata.contest_id);
-    let rows = giornata
+    let rows = referto_rows(giornata);
+    let team_score = leg.and_then(|leg| leg.score);
+    MatchdayRecord {
+        competition: referto_competition(giornata),
+        home_team: giornata.home_team.clone(),
+        away_team: giornata.away_team.clone(),
+        matchday: referto_matchday(giornata, leg, rows.len()),
+        team_score,
+        players: named_players(&rows, genders),
+        rows,
+    }
+}
+
+/// The championship one referto names, with the seed's stated defaults where
+/// no recorded menu names it.
+fn referto_competition(giornata: &RawGiornata) -> CompetitionSeed {
+    CompetitionSeed {
+        kind: "CHAMPIONSHIP".to_owned(),
+        region: SEED_REGION.to_owned(),
+        season_year: SEED_SEASON,
+        division_tier: SEED_TIER.to_owned(),
+        name: format!("CAM={}", giornata.championship_id),
+        gender_band: "MIXED".to_owned(),
+        source_uri: None,
+    }
+}
+
+/// The matchday row one referto states: the calendar's number and day where
+/// the recorded calendar names it, the referto's own day otherwise.
+/// The matchday row one referto states: the calendar's number and day where
+/// the recorded calendar names it, the referto's own day otherwise.
+fn referto_matchday(
+    giornata: &RawGiornata,
+    leg: Option<&RecordedLeg>,
+    rows: usize,
+) -> MatchdaySeed {
+    let team_score = leg.and_then(|leg| leg.score);
+    MatchdaySeed {
+        number: leg.map(|leg| leg.number).unwrap_or(1),
+        scheduled_date: giornata.date.or_else(|| leg.and_then(|leg| leg.date)),
+        status: fantatt_jobs::discovery::derive::matchday_status(rows, team_score),
+        source_uri: None,
+    }
+}
+
+/// The ties one referto keeps, in the order it prints them.
+fn referto_rows(giornata: &RawGiornata) -> Vec<MatchRow> {
+    giornata
         .rows
         .iter()
         .map(|row| MatchRow {
@@ -188,32 +303,8 @@ fn recorded_record(
             away_players: split_pair(&row.player_b),
             sets: row.sets.clone(),
         })
-        .collect::<Vec<_>>();
-    let team_score = leg.and_then(|leg| leg.score);
-    MatchdayRecord {
-        competition: CompetitionSeed {
-            kind: "CHAMPIONSHIP".to_owned(),
-            region: SEED_REGION.to_owned(),
-            season_year: SEED_SEASON,
-            division_tier: SEED_TIER.to_owned(),
-            name: format!("CAM={}", giornata.championship_id),
-            gender_band: "MIXED".to_owned(),
-            source_uri: None,
-        },
-        home_team: giornata.home_team.clone(),
-        away_team: giornata.away_team.clone(),
-        matchday: MatchdaySeed {
-            number: leg.map(|leg| leg.number).unwrap_or(1),
-            scheduled_date: giornata.date.or_else(|| leg.and_then(|leg| leg.date)),
-            status: fantatt_jobs::discovery::derive::matchday_status(rows.len(), team_score),
-            source_uri: None,
-        },
-        team_score,
-        players: named_players(&rows, genders),
-        rows,
-    }
+        .collect()
 }
-
 /// Every player the rows name, each with the gender a ranking page states.
 fn named_players(
     rows: &[MatchRow],

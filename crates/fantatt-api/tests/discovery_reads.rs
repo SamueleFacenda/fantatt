@@ -13,17 +13,22 @@ mod common;
 use common::{header, read_json, spawn_shell};
 
 /// The synthetic matchday the seeds share: the Sassari matchday of the corpus.
-fn record(number: i32, competition: &str, team_score: Option<(u32, u32)>) -> MatchdayRecord {
+/// The championship the synthetic referti belong to.
+fn competition(name: &str) -> CompetitionSeed {
+    CompetitionSeed {
+        kind: "CHAMPIONSHIP".to_owned(),
+        region: "FITET".to_owned(),
+        season_year: 41,
+        division_tier: "C1".to_owned(),
+        name: name.to_owned(),
+        gender_band: "MIXED".to_owned(),
+        source_uri: None,
+    }
+}
+
+fn record(number: i32, name: &str, team_score: Option<(u32, u32)>) -> MatchdayRecord {
     MatchdayRecord {
-        competition: CompetitionSeed {
-            kind: "CHAMPIONSHIP".to_owned(),
-            region: "FITET".to_owned(),
-            season_year: 41,
-            division_tier: "C1".to_owned(),
-            name: competition.to_owned(),
-            gender_band: "MIXED".to_owned(),
-            source_uri: None,
-        },
+        competition: competition(name),
         home_team: "TENNISTAVOLO SASSARI".to_owned(),
         away_team: "ASD MURAVERA TT".to_owned(),
         matchday: MatchdaySeed {
@@ -33,27 +38,37 @@ fn record(number: i32, competition: &str, team_score: Option<(u32, u32)>) -> Mat
             source_uri: None,
         },
         team_score,
-        rows: vec![
-            MatchRow {
-                ordinal: 1,
-                home_players: vec!["Puppo Andrea".to_owned()],
-                away_players: vec!["Kozul Deni".to_owned()],
-                sets: vec![(5, 11), (11, 9), (11, 7), (9, 11), (11, 8)],
-            },
-            MatchRow {
-                ordinal: 2,
-                home_players: vec!["Motta Lodovica".to_owned()],
-                away_players: vec!["Rizzo Alessandro".to_owned()],
-                sets: vec![(11, 6), (11, 8)],
-            },
-        ],
-        players: vec![
-            player("Puppo Andrea", Some("MALE")),
-            player("Kozul Deni", Some("MALE")),
-            player("Motta Lodovica", Some("FEMALE")),
-            player("Rizzo Alessandro", Some("MALE")),
-        ],
+        rows: ties(),
+        players: players(),
     }
+}
+
+/// The two ties one synthetic referto prints.
+fn ties() -> Vec<MatchRow> {
+    vec![
+        MatchRow {
+            ordinal: 1,
+            home_players: vec!["Puppo Andrea".to_owned()],
+            away_players: vec!["Kozul Deni".to_owned()],
+            sets: vec![(5, 11), (11, 9), (11, 7), (9, 11), (11, 8)],
+        },
+        MatchRow {
+            ordinal: 2,
+            home_players: vec!["Motta Lodovica".to_owned()],
+            away_players: vec!["Rizzo Alessandro".to_owned()],
+            sets: vec![(11, 6), (11, 8)],
+        },
+    ]
+}
+
+/// The players the referto names.
+fn players() -> Vec<PlayerSeed> {
+    vec![
+        player("Puppo Andrea", Some("MALE")),
+        player("Kozul Deni", Some("MALE")),
+        player("Motta Lodovica", Some("FEMALE")),
+        player("Rizzo Alessandro", Some("MALE")),
+    ]
 }
 
 fn player(name: &str, gender: Option<&str>) -> PlayerSeed {
@@ -183,19 +198,32 @@ async fn a_matchday_detail_carries_the_ties_and_the_inputs() {
     let body = read_json(&shell, &format!("/api/v1/matchdays/{matchday_id}")).await;
     let ties = body["ties"].as_array().expect("the ties");
     assert_eq!(ties.len(), 2);
-    let tie = &ties[0];
+    assert_tie_shape(&ties[0]);
+    let puppet = appearance_of(ties, "Puppo Andrea");
+    assert_appearance_inputs(puppet);
+    assert_rule_citation(puppet);
+}
+
+fn assert_tie_shape(tie: &Value) {
     assert_eq!(tie["home_score"], 2);
     assert_eq!(tie["away_score"], 1);
     assert_eq!(tie["format"], "SWAYTHLING");
     assert!(tie["home_team"]["name"].is_string());
+}
+
+/// One appearance the ties carry, by the player it names.
+fn appearance_of<'a>(ties: &'a [Value], name: &str) -> &'a Value {
     let appearances = ties
         .iter()
         .flat_map(|tie| tie["appearances"].as_array().expect("the appearances"))
         .collect::<Vec<_>>();
-    let puppet = appearances
+    appearances
         .iter()
-        .find(|appearance| appearance["player"]["full_name"] == "Puppo Andrea")
-        .expect("the home side");
+        .find(|appearance| appearance["player"]["full_name"] == name)
+        .expect("the named player")
+}
+
+fn assert_appearance_inputs(puppet: &Value) {
     assert_eq!(puppet["kind"], "SINGLES");
     assert_eq!(puppet["outcome"], "WIN");
     assert_eq!(puppet["sets"][0]["home"], 5);
@@ -206,6 +234,9 @@ async fn a_matchday_detail_carries_the_ties_and_the_inputs() {
     assert_eq!(puppet["inputs"]["is_team_win"], true);
     assert_eq!(puppet["inputs"]["is_away"], false);
     assert!(puppet["score"].is_null(), "the engine has not run yet");
+}
+
+fn assert_rule_citation(puppet: &Value) {
     assert!(puppet["rule"]["spec"].is_string());
     assert!(puppet["rule"]["section"].is_string());
     let version = puppet["rule"]["ruleset_version"]
@@ -280,34 +311,20 @@ async fn an_unknown_player_answers_the_named_problem() {
 #[tokio::test]
 async fn the_competition_list_pages_with_a_cursor() {
     let shell = three_competitions().await;
-    let first = read_json(&shell, "/api/v1/competitions?limit=1").await;
+    let response = competition_request(&shell, None).await;
+    let link = header(&response, "link");
+    assert!(
+        link.contains("rel=\"next\""),
+        "the link names the next page"
+    );
+    let first: Value = response.json().await.expect("the first body");
     assert_eq!(first["items"].as_array().expect("the items").len(), 1);
     let cursor = first["next_cursor"].as_str().expect("a second page");
-    let response = reqwest::get(format!(
-        "{}/api/v1/competitions?limit=1&cursor={cursor}",
-        shell.base_url
-    ))
-    .await
-    .expect("the second page");
-    let link = header(&response, "link");
-    assert!(link.contains("rel=\"next\""), "{link}");
-    assert!(link.contains("cursor="), "{link}");
-    let second: Value = response.json().await.expect("the second body");
-    let second_id = second["items"][0]["competition_id"]
-        .as_str()
-        .expect("an id");
-    let first_id = first["items"][0]["competition_id"].as_str().expect("an id");
-    assert_ne!(first_id, second_id, "no competition served twice");
+    assert!(link.contains(cursor), "the link opens the body's cursor");
+    let second = page(&shell, Some(cursor)).await;
+    assert_distinct(&first, &second, "no competition served twice");
     let cursor = second["next_cursor"].as_str().expect("a third page");
-    let third: Value = reqwest::get(format!(
-        "{}/api/v1/competitions?limit=1&cursor={cursor}",
-        shell.base_url
-    ))
-    .await
-    .expect("the third page")
-    .json()
-    .await
-    .expect("the third body");
+    let third = page(&shell, Some(cursor)).await;
     assert_eq!(third["items"].as_array().expect("the items").len(), 1);
     assert!(
         third["next_cursor"].is_null(),
@@ -315,45 +332,75 @@ async fn the_competition_list_pages_with_a_cursor() {
     );
 }
 
+/// The first ids two pages carry, which must differ.
+fn assert_distinct(first: &Value, second: &Value, message: &str) {
+    let first_id = first["items"][0]["competition_id"].as_str().expect("an id");
+    let second_id = second["items"][0]["competition_id"]
+        .as_str()
+        .expect("an id");
+    assert_ne!(first_id, second_id, "{message}");
+}
+
+/// One page of the competition list, beside its headers.
+async fn competition_request(shell: &common::Shell, cursor: Option<&str>) -> reqwest::Response {
+    let location = match cursor {
+        Some(cursor) => format!(
+            "{}/api/v1/competitions?limit=1&cursor={cursor}",
+            shell.base_url
+        ),
+        None => format!("{}/api/v1/competitions?limit=1", shell.base_url),
+    };
+    reqwest::get(location).await.expect("the page")
+}
+
+/// One page of the competition list.
+async fn page(shell: &common::Shell, cursor: Option<&str>) -> Value {
+    competition_request(shell, cursor)
+        .await
+        .json()
+        .await
+        .expect("the page body")
+}
+
 #[tokio::test]
 async fn the_matchday_list_pages_with_a_cursor() {
     let shell = three_matchdays().await;
     let competition_id = first_competition_id(&shell).await;
-    let first = read_json(
-        &shell,
-        &format!("/api/v1/competitions/{competition_id}/matchdays?limit=1"),
-    )
-    .await;
+    let first = read_json(&shell, &matchdays_path(&competition_id, None)).await;
     let cursor = first["next_cursor"].as_str().expect("a second page");
-    let second = read_json(
-        &shell,
-        &format!("/api/v1/competitions/{competition_id}/matchdays?limit=1&cursor={cursor}"),
-    )
-    .await;
-    let numbers = second["items"]
-        .as_array()
-        .expect("the items")
-        .iter()
-        .map(|row| row["number"].as_i64().expect("a number"))
-        .collect::<Vec<_>>();
-    assert_eq!(numbers, vec![2], "the first page served number one");
-    let cursor = second["next_cursor"].as_str().expect("a third page");
-    let third = read_json(
-        &shell,
-        &format!("/api/v1/competitions/{competition_id}/matchdays?limit=1&cursor={cursor}"),
-    )
-    .await;
-    let numbers = third["items"]
-        .as_array()
-        .expect("the items")
-        .iter()
-        .map(|row| row["number"].as_i64().expect("a number"))
-        .collect::<Vec<_>>();
-    assert_eq!(numbers, vec![3], "the second page served number two");
-    assert!(
-        third["next_cursor"].is_null(),
-        "the third page closed the list"
+    let second = read_json(&shell, &matchdays_path(&competition_id, Some(cursor))).await;
+    assert_eq!(
+        numbers(&second),
+        vec![2],
+        "the first page served number one"
     );
+    let cursor = second["next_cursor"].as_str().expect("a third page");
+    let third = read_json(&shell, &matchdays_path(&competition_id, Some(cursor))).await;
+    assert_eq!(
+        numbers(&third),
+        vec![3],
+        "the second page served number two"
+    );
+    assert!(third["next_cursor"].is_null(), "the third page closed it");
+}
+
+/// One page of the competition's matchdays.
+fn matchdays_path(competition_id: &str, cursor: Option<&str>) -> String {
+    let base = format!("/api/v1/competitions/{competition_id}/matchdays?limit=1");
+    match cursor {
+        Some(cursor) => format!("{base}&cursor={cursor}"),
+        None => base,
+    }
+}
+
+/// The numbers one page of matchdays carries.
+fn numbers(page: &Value) -> Vec<i64> {
+    page["items"]
+        .as_array()
+        .expect("the items")
+        .iter()
+        .map(|row| row["number"].as_i64().expect("a number"))
+        .collect()
 }
 
 #[tokio::test]

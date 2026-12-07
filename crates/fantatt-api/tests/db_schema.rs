@@ -286,7 +286,7 @@ async fn migrate_revert_migrate_round_trip() {
     fantatt_test_support::migrate(database.pool())
         .await
         .expect("re-apply all migrations");
-    assert_version_count(database.pool(), 4).await;
+    assert_version_count(database.pool(), 5).await;
 }
 
 #[tokio::test]
