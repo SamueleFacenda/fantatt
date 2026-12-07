@@ -19,6 +19,7 @@ use crate::state::AppState;
 
 pub mod auth;
 pub mod csp_report;
+pub mod discovery;
 pub mod health;
 pub mod reconciliation;
 
@@ -65,7 +66,43 @@ fn with_authorization(
 
 fn shell_declarations(state: AppState) -> DeclaredRouter<AppState> {
     let revoke = with_csrf(state.clone(), delete(auth::revoke_session));
-    admin_declarations(shell_routes(revoke), state)
+    let shell = shell_routes(revoke);
+    admin_declarations(discovery_declarations(shell), state)
+}
+
+/// why: the discovery reads serve anonymous visitors, so every one of them
+/// declares the public capability beside the admin surface.
+fn discovery_declarations(shell: DeclaredRouter<AppState>) -> DeclaredRouter<AppState> {
+    let guard = discovery::discovery_guard();
+    shell
+        .route(
+            "/api/v1/competitions",
+            authz::get(discovery::list_competitions, guard.clone()),
+        )
+        .route(
+            "/api/v1/competitions/{competition_id}",
+            authz::get(discovery::competition_detail, guard.clone()),
+        )
+        .route(
+            "/api/v1/competitions/{competition_id}/matchdays",
+            authz::get(discovery::list_matchdays, guard.clone()),
+        )
+        .route(
+            "/api/v1/matchdays/{matchday_id}",
+            authz::get(discovery::matchday_detail, guard.clone()),
+        )
+        .route(
+            "/api/v1/players",
+            authz::get(discovery::list_players, guard.clone()),
+        )
+        .route(
+            "/api/v1/players/{player_id}",
+            authz::get(discovery::player_detail, guard.clone()),
+        )
+        .route(
+            "/api/v1/players/{player_id}/appearances",
+            authz::get(discovery::list_appearances, guard),
+        )
 }
 
 fn shell_routes(revoke: MethodRouter<AppState>) -> DeclaredRouter<AppState> {

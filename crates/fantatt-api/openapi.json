@@ -133,6 +133,258 @@
         }
       }
     },
+    "/api/v1/competitions": {
+      "get": {
+        "tags": [
+          "crate::routes::discovery"
+        ],
+        "summary": "The competitions the filters state, newest season first.",
+        "operationId": "list_competitions",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "example": "FITET"
+          },
+          {
+            "name": "division_tier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "example": "C1"
+          },
+          {
+            "name": "season_year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "example": 2026
+          },
+          {
+            "name": "gender_band",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "example": "MALE"
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "example": "CHAMPIONSHIP"
+          },
+          {
+            "name": "limit",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The competitions the filters match, newest season first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompetitionPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A stated filter, limit, or cursor is outside the grammar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The read model is unreadable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/competitions/{competition_id}": {
+      "get": {
+        "tags": [
+          "crate::routes::discovery"
+        ],
+        "summary": "One competition and every matchday it holds.",
+        "operationId": "competition_detail",
+        "parameters": [
+          {
+            "name": "competition_id",
+            "in": "path",
+            "description": "The competition to read",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The competition and its matchdays",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompetitionDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No competition carries that id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The read model is unreadable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/competitions/{competition_id}/matchdays": {
+      "get": {
+        "tags": [
+          "crate::routes::discovery"
+        ],
+        "summary": "The matchdays one competition holds, in calendar order.",
+        "operationId": "list_matchdays",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "competition_id",
+            "in": "path",
+            "description": "The competition to read",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The matchdays the competition holds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchdayPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A stated limit or cursor is outside the grammar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The read model is unreadable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/csp-report": {
       "post": {
         "tags": [
@@ -156,6 +408,261 @@
           },
           "400": {
             "description": "The report is malformed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/matchdays/{matchday_id}": {
+      "get": {
+        "tags": [
+          "crate::routes::discovery"
+        ],
+        "summary": "One matchday with the ties its referto kept.",
+        "operationId": "matchday_detail",
+        "parameters": [
+          {
+            "name": "matchday_id",
+            "in": "path",
+            "description": "The matchday to read",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The matchday, its ties, and the appearances each tie holds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchdayDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No matchday carries that id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The read model is unreadable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/players": {
+      "get": {
+        "tags": [
+          "crate::routes::discovery"
+        ],
+        "summary": "The players the search matches, by full name.",
+        "operationId": "list_players",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "example": "puppo"
+          },
+          {
+            "name": "limit",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The players the search matches",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A stated limit or cursor is outside the grammar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The read model is unreadable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/players/{player_id}": {
+      "get": {
+        "tags": [
+          "crate::routes::discovery"
+        ],
+        "summary": "One player with the rating a classification stated and its recent\nappearances.",
+        "operationId": "player_detail",
+        "parameters": [
+          {
+            "name": "player_id",
+            "in": "path",
+            "description": "The player to read",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The player, its rating, and its recent appearances",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No player carries that id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The read model is unreadable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/players/{player_id}/appearances": {
+      "get": {
+        "tags": [
+          "crate::routes::discovery"
+        ],
+        "summary": "Every appearance one player holds, most recent first.",
+        "operationId": "list_appearances",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "player_id",
+            "in": "path",
+            "description": "The player to read",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The appearances the player holds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppearancePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A stated limit or cursor is outside the grammar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The read model is unreadable",
             "content": {
               "application/json": {
                 "schema": {
@@ -318,6 +825,104 @@
           }
         }
       },
+      "AppearancePage": {
+        "type": "object",
+        "description": "One page of appearances.",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppearanceSummary"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "AppearanceSummary": {
+        "type": "object",
+        "description": "One appearance as the read surface states it: the inputs the engine\nconsumes and the rule citation, with the derived points null until the\nengine runs (G2.1).",
+        "required": [
+          "appearance_id",
+          "player",
+          "kind",
+          "played",
+          "sets",
+          "is_away",
+          "inputs",
+          "rule"
+        ],
+        "properties": {
+          "appearance_id": {
+            "type": "string"
+          },
+          "inputs": {
+            "$ref": "#/components/schemas/ScoringInputs"
+          },
+          "is_away": {
+            "type": "boolean"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "opponent_rating": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "outcome": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "played": {
+            "type": "boolean"
+          },
+          "player": {
+            "$ref": "#/components/schemas/PlayerRef"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/RuleCitation"
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "sets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SetScore"
+            }
+          },
+          "sets_lost": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "sets_won": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          }
+        }
+      },
       "CandidatePlayer": {
         "type": "object",
         "description": "One candidate of a queued ambiguity.",
@@ -331,6 +936,131 @@
           },
           "player_id": {
             "type": "string"
+          }
+        }
+      },
+      "CompetitionDetail": {
+        "type": "object",
+        "description": "One competition with every matchday it holds.",
+        "required": [
+          "competition",
+          "matchdays"
+        ],
+        "properties": {
+          "competition": {
+            "$ref": "#/components/schemas/CompetitionSummary"
+          },
+          "matchdays": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MatchdaySummary"
+            }
+          }
+        }
+      },
+      "CompetitionPage": {
+        "type": "object",
+        "description": "One page of competitions, with the cursor the next page opens with.",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompetitionSummary"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "CompetitionSummary": {
+        "type": "object",
+        "required": [
+          "competition_id",
+          "kind",
+          "region",
+          "season_year",
+          "division_tier",
+          "name",
+          "gender_band"
+        ],
+        "properties": {
+          "competition_id": {
+            "type": "string"
+          },
+          "division_tier": {
+            "type": "string"
+          },
+          "gender_band": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "season_year": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CompetitionsQuery": {
+        "type": "object",
+        "description": "The competition list reads the discovery surface (docs/07 §4).",
+        "properties": {
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "division_tier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "gender_band": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "region": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "season_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -364,6 +1094,217 @@
         "properties": {
           "status": {
             "type": "string"
+          }
+        }
+      },
+      "MatchdayDetail": {
+        "type": "object",
+        "description": "One matchday with the ties its referto kept.",
+        "required": [
+          "matchday",
+          "ties"
+        ],
+        "properties": {
+          "matchday": {
+            "$ref": "#/components/schemas/MatchdaySummary"
+          },
+          "ties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TieSummary"
+            }
+          }
+        }
+      },
+      "MatchdayPage": {
+        "type": "object",
+        "description": "One page of matchdays.",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MatchdaySummary"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "MatchdaySummary": {
+        "type": "object",
+        "description": "One matchday as a list entry states it.",
+        "required": [
+          "matchday_id",
+          "competition_id",
+          "number",
+          "status"
+        ],
+        "properties": {
+          "competition_id": {
+            "type": "string"
+          },
+          "matchday_id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "scheduled_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "PageQuery": {
+        "type": "object",
+        "description": "The list reads the discovery surface, with its page cursor.",
+        "properties": {
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "PlayerDetail": {
+        "type": "object",
+        "description": "One player with the rating a classification stated and the recent\nappearances the read surface lists beside the profile.",
+        "required": [
+          "player",
+          "recent"
+        ],
+        "properties": {
+          "player": {
+            "$ref": "#/components/schemas/PlayerSummary"
+          },
+          "rating": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RatingSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recent": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppearanceSummary"
+            }
+          }
+        }
+      },
+      "PlayerPage": {
+        "type": "object",
+        "description": "One page of players.",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlayerSummary"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "PlayerRef": {
+        "type": "object",
+        "description": "One player as an appearance names it.",
+        "required": [
+          "player_id",
+          "full_name"
+        ],
+        "properties": {
+          "full_name": {
+            "type": "string"
+          },
+          "player_id": {
+            "type": "string"
+          }
+        }
+      },
+      "PlayerSummary": {
+        "type": "object",
+        "description": "One player as a list entry states it.",
+        "required": [
+          "player_id",
+          "full_name",
+          "provisional"
+        ],
+        "properties": {
+          "fitet_person_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "gender": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "player_id": {
+            "type": "string"
+          },
+          "provisional": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PlayersQuery": {
+        "type": "object",
+        "description": "The player search reads the discovery surface (docs/07 §4).",
+        "properties": {
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "search": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },
@@ -422,6 +1363,27 @@
           }
         }
       },
+      "RatingSummary": {
+        "type": "object",
+        "description": "One rating value a classification snapshot stated.",
+        "required": [
+          "value",
+          "as_of",
+          "source"
+        ],
+        "properties": {
+          "as_of": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "ResolutionConfirmation": {
         "type": "object",
         "description": "The merge the admin decision settled.",
@@ -453,6 +1415,161 @@
           },
           "resolved_player_id": {
             "type": "string"
+          }
+        }
+      },
+      "RuleCitation": {
+        "type": "object",
+        "description": "The rule citation one appearance carries: the spec step and the content\naddress of the bundle that decides it.",
+        "required": [
+          "spec",
+          "section",
+          "bundle",
+          "bundle_version",
+          "ruleset_version"
+        ],
+        "properties": {
+          "bundle": {
+            "type": "string"
+          },
+          "bundle_version": {
+            "type": "string"
+          },
+          "ruleset_version": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "spec": {
+            "type": "string"
+          }
+        }
+      },
+      "ScoringInputs": {
+        "type": "object",
+        "description": "The scoring inputs one appearance carries: the flags\ndocs/05-scoring-spec.md §8 multiplies and adds beside the sets.",
+        "required": [
+          "is_decider",
+          "is_comeback",
+          "is_away",
+          "is_team_win",
+          "is_doublet"
+        ],
+        "properties": {
+          "is_away": {
+            "type": "boolean"
+          },
+          "is_comeback": {
+            "type": "boolean"
+          },
+          "is_decider": {
+            "type": "boolean"
+          },
+          "is_doublet": {
+            "type": "boolean"
+          },
+          "is_team_win": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SetScore": {
+        "type": "object",
+        "description": "One set as its scoreline states it.",
+        "required": [
+          "home",
+          "away"
+        ],
+        "properties": {
+          "away": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "home": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "TeamSummary": {
+        "type": "object",
+        "description": "One society as a tie names it.",
+        "required": [
+          "team_id",
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "team_id": {
+            "type": "string"
+          }
+        }
+      },
+      "TieSummary": {
+        "type": "object",
+        "description": "One tie of a matchday, with the appearances each side plays.",
+        "required": [
+          "tie_id",
+          "format",
+          "appearances"
+        ],
+        "properties": {
+          "appearances": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppearanceSummary"
+            }
+          },
+          "away_score": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "away_team": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TeamSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "format": {
+            "type": "string"
+          },
+          "home_score": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "home_team": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TeamSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tie_id": {
+            "type": "string"
+          },
+          "winner_team_id": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },

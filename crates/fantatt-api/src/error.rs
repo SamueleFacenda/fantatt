@@ -14,6 +14,7 @@ const PROBLEM_TYPE_URI_PREFIX: &str = "https://fantatt.org/problems/";
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ProblemType {
     RouteNotFound,
+    ResourceNotFound,
     MethodNotAllowed,
     InvalidRequest,
     BadRequest,
@@ -32,6 +33,7 @@ impl ProblemType {
     fn slug(self) -> &'static str {
         match self {
             Self::RouteNotFound => "route-not-found",
+            Self::ResourceNotFound => "resource-not-found",
             Self::MethodNotAllowed => "method-not-allowed",
             Self::InvalidRequest => "invalid-request",
             Self::BadRequest => "bad-request",
@@ -50,6 +52,7 @@ impl ProblemType {
     fn title(self) -> &'static str {
         match self {
             Self::RouteNotFound => "Route not found",
+            Self::ResourceNotFound => "The requested resource does not exist",
             Self::MethodNotAllowed => "Method not allowed",
             Self::InvalidRequest => "The request could not be processed",
             Self::BadRequest => "The request could not be processed",
@@ -67,7 +70,7 @@ impl ProblemType {
 
     pub fn status(self) -> StatusCode {
         match self {
-            Self::RouteNotFound => StatusCode::NOT_FOUND,
+            Self::RouteNotFound | Self::ResourceNotFound => StatusCode::NOT_FOUND,
             Self::MethodNotAllowed => StatusCode::METHOD_NOT_ALLOWED,
             Self::InvalidRequest | Self::BadRequest | Self::MalformedJson => {
                 StatusCode::BAD_REQUEST
@@ -175,9 +178,10 @@ fn problem_type_for_status(status: StatusCode) -> ProblemType {
 mod tests {
     use super::*;
 
-    fn all_kinds() -> [ProblemType; 13] {
+    fn all_kinds() -> [ProblemType; 14] {
         [
             ProblemType::RouteNotFound,
+            ProblemType::ResourceNotFound,
             ProblemType::MethodNotAllowed,
             ProblemType::InvalidRequest,
             ProblemType::BadRequest,

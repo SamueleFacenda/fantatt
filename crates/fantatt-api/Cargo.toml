@@ -11,6 +11,7 @@ async-trait.workspace = true
 fantatt-config = { path = "../fantatt-config" }
 fantatt-core = { path = "../fantatt-core" }
 fantatt-jobs = { path = "../fantatt-jobs" }
+fantatt-rules = { path = "../fantatt-rules" }
 governor.workspace = true
 hmac.workspace = true
 oauth2.workspace = true
