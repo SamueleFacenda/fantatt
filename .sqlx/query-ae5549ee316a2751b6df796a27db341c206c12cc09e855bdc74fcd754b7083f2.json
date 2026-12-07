@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO fantatt.appearances (appearance_id, tie_id, matchday_id, player_id, kind, partner_id, opponent_id, opponent_rating, played, outcome, sets_won, sets_lost, scoreline, is_decider, is_comeback, is_away, is_team_win, is_doublet) VALUES ($1, $2, $3, $4, $5, $6, $7, NULL, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17) ON CONFLICT (appearance_id) DO UPDATE SET kind = EXCLUDED.kind, partner_id = EXCLUDED.partner_id, opponent_id = EXCLUDED.opponent_id, outcome = EXCLUDED.outcome, sets_won = EXCLUDED.sets_won, sets_lost = EXCLUDED.sets_lost, scoreline = EXCLUDED.scoreline, is_decider = EXCLUDED.is_decider, is_comeback = EXCLUDED.is_comeback, is_away = EXCLUDED.is_away, is_team_win = EXCLUDED.is_team_win, is_doublet = EXCLUDED.is_doublet",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Bool",
+        "Text",
+        "Int4",
+        "Int4",
+        "Jsonb",
+        "Bool",
+        "Bool",
+        "Bool",
+        "Bool",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ae5549ee316a2751b6df796a27db341c206c12cc09e855bdc74fcd754b7083f2"
+}
