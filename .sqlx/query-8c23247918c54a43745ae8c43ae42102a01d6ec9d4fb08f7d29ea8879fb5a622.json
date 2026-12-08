@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO fantatt.ties (tie_id, matchday_id, home_team_id, away_team_id, home_score, away_score, winner_team_id, format) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ON CONFLICT (tie_id) DO UPDATE SET home_score = EXCLUDED.home_score, away_score = EXCLUDED.away_score, winner_team_id = EXCLUDED.winner_team_id, format = EXCLUDED.format, updated_at = now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Int4",
+        "Int4",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8c23247918c54a43745ae8c43ae42102a01d6ec9d4fb08f7d29ea8879fb5a622"
+}

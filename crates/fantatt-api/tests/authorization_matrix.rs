@@ -128,12 +128,26 @@ fn account_routes(router: DeclaredRouter<AppState>) -> DeclaredRouter<AppState> 
     )
 }
 
+fn discovery_routes(router: DeclaredRouter<AppState>) -> DeclaredRouter<AppState> {
+    let guard = routes::discovery::discovery_guard();
+    router
+        .route(
+            "/api/v1/competitions",
+            authz::get(routes::discovery::list_competitions, guard),
+        )
+        .route(
+            "/api/v1/players",
+            authz::get(routes::discovery::list_players, guard),
+        )
+}
+
 fn matrix_routes() -> (axum::Router<AppState>, authz::RouteTable) {
     let declared = shell_routes(DeclaredRouter::<AppState>::new());
     let declared = league_mutation_routes(declared);
     let declared = admin_routes(declared);
     let declared = identity_routes(declared);
     let declared = account_routes(declared);
+    let declared = discovery_routes(declared);
     let (router, table) = declared.build();
     (
         router.route("/stub-undeclared", axum::routing::get(stub_handler)),
@@ -395,6 +409,24 @@ async fn a_session_route_scopes_to_the_own_account() {
     let platform = seed_caller(&shell, 'A', "SUPERADMIN").await;
     let response = read(&shell, &foreign, Some(&platform)).await;
     assert_eq!(response.status(), 200, "the superadmin reads every account");
+}
+
+#[tokio::test]
+async fn the_discovery_reads_serve_every_caller() {
+    let shell = boot().await;
+    let anonymous = read(&shell, "/api/v1/competitions", None).await;
+    assert_eq!(
+        anonymous.status(),
+        200,
+        "anonymous browses the competitions"
+    );
+    for (last, role) in [('B', "MEMBER"), ('C', "MANAGER"), ('E', "LEAGUE_ADMIN")] {
+        let cookie = seed_caller(&shell, last, role).await;
+        let response = read(&shell, "/api/v1/competitions", Some(&cookie)).await;
+        assert_eq!(response.status(), 200, "{role} browses the competitions");
+    }
+    let players = read(&shell, "/api/v1/players?search=any", None).await;
+    assert_eq!(players.status(), 200, "anonymous searches the players");
 }
 
 #[tokio::test]

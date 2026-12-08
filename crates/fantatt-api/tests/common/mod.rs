@@ -121,6 +121,16 @@ pub fn header(response: &reqwest::Response, name: &str) -> String {
         .to_owned()
 }
 
+/// The JSON body a GET answered with.
+pub async fn read_json(shell: &Shell, path: &str) -> serde_json::Value {
+    reqwest::get(format!("{}{path}", shell.base_url))
+        .await
+        .expect("the request is answered")
+        .json()
+        .await
+        .expect("the json body")
+}
+
 /// Issues a CSRF token and returns the session cookie pair with the token.
 pub async fn issue_session(base_url: &str) -> (String, String) {
     let issued = reqwest::get(format!("{base_url}/auth/csrf"))

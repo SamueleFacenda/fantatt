@@ -6,6 +6,12 @@ use utoipa::OpenApi;
 use crate::error::Problem;
 use crate::routes::auth::CsrfToken;
 use crate::routes::csp_report::{CspReport, ViolationReport};
+use crate::routes::discovery::{
+    AppearancePage, AppearanceSummary, CompetitionDetail, CompetitionPage, CompetitionSummary,
+    CompetitionsQuery, MatchdayDetail, MatchdayPage, MatchdaySummary, PageQuery, PlayerDetail,
+    PlayerPage, PlayerRef, PlayerSummary, PlayersQuery, RatingSummary, RuleCitation, ScoringInputs,
+    SetScore, TeamSummary, TieSummary,
+};
 use crate::routes::health::HealthStatus;
 use crate::routes::reconciliation::{
     AmbiguityItem, AmbiguityQueue, CandidatePlayer, ResolutionConfirmation, ResolutionRequest,
@@ -23,6 +29,13 @@ use crate::routes::reconciliation::{
         crate::routes::auth::issue_csrf_token,
         crate::routes::auth::revoke_session,
         crate::routes::csp_report::report_violation,
+        crate::routes::discovery::list_competitions,
+        crate::routes::discovery::competition_detail,
+        crate::routes::discovery::list_matchdays,
+        crate::routes::discovery::matchday_detail,
+        crate::routes::discovery::list_players,
+        crate::routes::discovery::player_detail,
+        crate::routes::discovery::list_appearances,
         crate::routes::reconciliation::list_ambiguities,
         crate::routes::reconciliation::resolve_ambiguity,
         openapi_document,
@@ -38,6 +51,27 @@ use crate::routes::reconciliation::{
         CandidatePlayer,
         ResolutionRequest,
         ResolutionConfirmation,
+        CompetitionPage,
+        CompetitionSummary,
+        CompetitionDetail,
+        MatchdayPage,
+        MatchdaySummary,
+        MatchdayDetail,
+        TieSummary,
+        TeamSummary,
+        SetScore,
+        AppearancePage,
+        AppearanceSummary,
+        ScoringInputs,
+        RuleCitation,
+        PlayerRef,
+        PlayerPage,
+        PlayerSummary,
+        PlayerDetail,
+        RatingSummary,
+        CompetitionsQuery,
+        PlayersQuery,
+        PageQuery,
     ))
 )]
 pub struct ApiDoc;

@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO fantatt.player_ratings (rating_id, player_id, value, as_of, source, confidence, valid_from) VALUES ($1, $2, $3, $4, $5, $6, $7) ON CONFLICT (player_id, source, as_of) DO UPDATE SET value = EXCLUDED.value, valid_from = EXCLUDED.valid_from",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Int4",
+        "Date",
+        "Text",
+        "Text",
+        "Date"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "51032e3425abfe9249ac02dc255f053fb4a8572d4a193adeaecc1ddcb3c227a3"
+}

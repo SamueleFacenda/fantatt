@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO fantatt.teams (team_id, competition_id, name, season_year) VALUES ($1, $2, $3, $4) ON CONFLICT (competition_id, season_year, name) DO UPDATE SET name = EXCLUDED.name RETURNING team_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "team_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.teams",
+            "name": "team_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "ae5b62ef198c79803e394276922b1b85ec09dd8c731559f124b379a055ef41c4"
+}

@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO fantatt.competitions (competition_id, kind, region, season_year, division_tier, name, gender_band, source_uri) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ON CONFLICT (region, season_year, division_tier, name) DO UPDATE SET kind = EXCLUDED.kind, gender_band = EXCLUDED.gender_band, source_uri = EXCLUDED.source_uri, updated_at = now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Int4",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ecd80303b9ef27e15c05919360aedb38c45b792934135e8c074b7670e66b080c"
+}

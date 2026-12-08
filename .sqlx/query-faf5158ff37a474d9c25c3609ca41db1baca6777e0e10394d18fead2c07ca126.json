@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO fantatt.matchdays (matchday_id, competition_id, number, scheduled_date, status, source_uri) VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT (competition_id, number) DO UPDATE SET scheduled_date = EXCLUDED.scheduled_date, status = EXCLUDED.status, source_uri = EXCLUDED.source_uri, updated_at = now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Int4",
+        "Date",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "faf5158ff37a474d9c25c3609ca41db1baca6777e0e10394d18fead2c07ca126"
+}
