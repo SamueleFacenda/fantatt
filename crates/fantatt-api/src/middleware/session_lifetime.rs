@@ -25,7 +25,7 @@ pub async fn enforce_absolute_lifetime(
     };
     let started_at: Option<i64> = session.get(SESSION_STARTED_AT_KEY).await.unwrap_or(None);
     let cap = i64::from(state.settings().session.absolute_seconds);
-    if started_at.is_some_and(|started| unix_now() - started > cap) {
+    if started_at.is_some_and(|started| expired(started, unix_now(), cap)) {
         session.flush().await.ok();
         return Problem::from_type(ProblemType::SessionExpired).into_response();
     }
@@ -36,6 +36,11 @@ pub async fn enforce_absolute_lifetime(
             .ok();
     }
     next.run(request).await
+}
+
+/// Whether a session that started at the given second outlived the cap.
+pub fn expired(started_at: i64, now: i64, absolute_cap: i64) -> bool {
+    now.saturating_sub(started_at) > absolute_cap
 }
 
 /// why: a session without an id belongs to a first-time visitor; acting on it
@@ -50,4 +55,29 @@ pub(crate) fn live_session(request: &Request) -> Option<tower_sessions::Session>
 
 pub fn unix_now() -> i64 {
     OffsetDateTime::now_utc().unix_timestamp()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const CAP: i64 = 12 * 3_600;
+
+    #[test]
+    fn a_session_inside_the_cap_stays_alive() {
+        let started = 1_700_000_000;
+        assert!(!expired(started, started + CAP - 1, CAP));
+        assert!(!expired(started, started + CAP, CAP));
+    }
+
+    #[test]
+    fn a_session_past_the_cap_is_expired() {
+        let started = 1_700_000_000;
+        assert!(expired(started, started + CAP + 1, CAP));
+    }
+
+    #[test]
+    fn a_start_time_from_the_future_does_not_expire_a_session() {
+        assert!(!expired(1_700_000_000, 1_699_999_000, CAP));
+    }
 }
