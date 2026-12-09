@@ -1,7 +1,7 @@
 //! Integration suite: the real reqwest transport against the loopback mock
 //! portal, asserting the politeness contract of docs/06-data-pipeline.md §3.3 —
 //! the concurrency cap, retries, the circuit breaker, the User-Agent, the
-//! redirect policy, and conditional requests.
+//! redirect policy, the scheme floor, and conditional requests.
 
 mod common;
 
@@ -14,6 +14,9 @@ use fantatt_ingest::{FetchClient, FetchError, FetchSettings, Fetched};
 use common::{Counters, MockPortal};
 
 /// Settings aimed at the mock: tight politeness so the suite stays fast.
+///
+/// why: the mock binds a loopback listener without a certificate, so the suite
+/// opts into the plain http that production settings refuse.
 fn settings(base_url: &str) -> FetchSettings {
     FetchSettings {
         concurrency: 4,
@@ -27,6 +30,7 @@ fn settings(base_url: &str) -> FetchSettings {
         timeout_ms: 5_000,
         max_redirects: 5,
         source_base_url: base_url.to_owned(),
+        allow_insecure_http: true,
         allowed_hosts: vec!["127.0.0.1".to_owned()],
         user_agent: "fantatt-ingest-test/0.1.0 (+https://example.invalid)".to_owned(),
         archive_path: None,
@@ -172,6 +176,44 @@ async fn a_same_host_redirect_is_followed() {
     assert_eq!(page.status, 200);
     assert_eq!(portal.counters().hits("loop"), 1);
     assert_eq!(portal.counters().hits("ua"), 1);
+}
+
+#[tokio::test]
+async fn a_plain_http_base_url_never_builds_a_client() {
+    let mut settings = settings("http://127.0.0.1:9");
+    settings.allow_insecure_http = false;
+
+    let error = match FetchClient::from_settings(settings) {
+        Ok(_) => panic!("a plain http base url must not build a client"),
+        Err(error) => error,
+    };
+
+    assert!(
+        matches!(error, FetchError::Settings(_)),
+        "the base url is refused at construction, before any socket: {error}"
+    );
+}
+
+#[tokio::test]
+async fn a_plain_http_url_is_refused_even_when_its_host_is_listed() {
+    let portal = portal().await;
+    let mut settings = settings(&portal.base_url);
+    settings.allow_insecure_http = false;
+    settings.source_base_url = "https://portale.fitet.org/".to_owned();
+    let client = FetchClient::from_settings(settings).expect("client");
+    let url = path(&portal.base_url, "/ua");
+
+    let error = client
+        .fetch(&url, Default::default())
+        .await
+        .expect_err("blocked");
+
+    assert!(matches!(error, FetchError::Blocked { .. }), "{error}");
+    assert_eq!(
+        portal.counters().hits("ua"),
+        0,
+        "the scheme check runs before the socket opens"
+    );
 }
 
 #[tokio::test]
