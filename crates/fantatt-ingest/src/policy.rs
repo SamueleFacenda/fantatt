@@ -16,15 +16,27 @@ use crate::error::FetchError;
 #[derive(Debug, Clone, Default)]
 pub struct HostPolicy {
     allowed: HashSet<String>,
+    http_allowed: bool,
 }
 
 impl HostPolicy {
+    /// A host allow-list that refuses plain http targets.
     pub fn new(hosts: impl IntoIterator<Item = impl Into<String>>) -> Self {
         Self {
-            allowed: hosts
-                .into_iter()
-                .map(|host| host.into().to_ascii_lowercase())
-                .collect(),
+            allowed: collect_hosts(hosts),
+            http_allowed: false,
+        }
+    }
+
+    /// A host allow-list that also accepts plain http.
+    ///
+    /// why: a loopback mock and a portal that terminates TLS in front of itself
+    /// have no certificate to present, so tests and an explicit operator
+    /// override opt in instead of the default standing down.
+    pub fn allowing_http(hosts: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        Self {
+            allowed: collect_hosts(hosts),
+            http_allowed: true,
         }
     }
 
@@ -32,19 +44,26 @@ impl HostPolicy {
         self.allowed.contains(&host.to_ascii_lowercase())
     }
 
-    /// Rejects a URL whose host the allow-list does not name.
+    /// Rejects a URL whose host the allow-list does not name, and a plain http
+    /// URL while the policy does not allow it.
     pub fn check(&self, url: &Url) -> Result<(), FetchError> {
         let host = host_of(url).ok_or_else(|| FetchError::Blocked {
             url: url.to_string(),
             reason: "the url names no host".to_owned(),
         })?;
-        if self.allows(host) {
-            return Ok(());
+        if !self.allows(host) {
+            return Err(FetchError::Blocked {
+                url: url.to_string(),
+                reason: format!("{host} is not an allowed host"),
+            });
         }
-        Err(FetchError::Blocked {
-            url: url.to_string(),
-            reason: format!("{host} is not an allowed host"),
-        })
+        if url.scheme() == "http" && !self.http_allowed {
+            return Err(FetchError::Blocked {
+                url: url.to_string(),
+                reason: "http is not an allowed scheme; use https".to_owned(),
+            });
+        }
+        Ok(())
     }
 
     /// The reqwest redirect policy: followed only inside the allow-list and
@@ -67,6 +86,14 @@ impl HostPolicy {
 /// The host of a URL, if it names one.
 pub fn host_of(url: &Url) -> Option<&str> {
     url.host_str()
+}
+
+/// The allow-list in comparable form: hosts match case-insensitively.
+fn collect_hosts(hosts: impl IntoIterator<Item = impl Into<String>>) -> HashSet<String> {
+    hosts
+        .into_iter()
+        .map(|host| host.into().to_ascii_lowercase())
+        .collect()
 }
 
 /// What one redirect carries: the chain it arrives from and where it points.
@@ -136,6 +163,28 @@ mod tests {
     fn the_host_match_ignores_the_case() {
         assert!(policy().allows("PORTALE.FITET.ORG"));
         assert!(!policy().allows("www.example.org"));
+    }
+
+    #[test]
+    fn a_plain_http_target_is_rejected_by_default() {
+        let url = Url::parse("http://portale.fitet.org/menu.php").expect("url");
+        let error = policy().check(&url).expect_err("blocked");
+        assert!(
+            matches!(&error, FetchError::Blocked { reason, .. } if reason.contains("http")),
+            "{error}"
+        );
+    }
+
+    #[test]
+    fn a_plain_http_target_passes_when_the_policy_allows_it() {
+        let url = Url::parse("http://127.0.0.1:8080/menu.php").expect("url");
+        assert!(HostPolicy::allowing_http(["127.0.0.1"]).check(&url).is_ok());
+    }
+
+    #[test]
+    fn an_https_target_passes_the_secure_policy() {
+        let url = Url::parse("https://portale.fitet.org/menu.php").expect("url");
+        assert!(policy().check(&url).is_ok());
     }
 
     #[test]
