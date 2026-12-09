@@ -1,0 +1,10 @@
+# Accepted-risk suppressions for `trivy fs`, mirroring the reasoning recorded
+# for each advisory in .cargo/audit.toml. A suppression reopens on the same
+# trigger that reopens its cargo-audit entry.
+#
+# why: rsa reaches the workspace transitively through openidconnect and
+# webauthn-rs, which the passkey and Google sign-in flows depend on. Fantatt
+# neither generates nor stores RSA private keys, so the timing side channel the
+# CVE describes has no path to a secret here. Reopen when openidconnect or
+# webauthn-rs pins a rsa version above the fixed one.
+CVE-2023-49092
