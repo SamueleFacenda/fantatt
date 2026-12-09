@@ -132,7 +132,7 @@ cargo dependency reuse; `rust-overlay` supplies toolchains.
 | Run all tests | `just test` |
 | Format | `nix fmt` (nixfmt) + `cargo fmt` + `prettier` |
 | Lint | `cargo clippy -- -D warnings`, `eslint` |
-| Security | `just security` (semgrep, trivy, git-secrets, cargo-audit) |
+| Security | `just security` (cargo-audit, trivy, semgrep) + `just secrets` (gitleaks) |
 
 Frontend builds use `buildNpmPackage` with `importNpmLock` (hermetic offline
 npm installs from `package-lock.json`, no separate hash to maintain).
@@ -143,7 +143,7 @@ npm installs from `package-lock.json`, no separate hash to maintain).
 flowchart LR
     PR["Pull request"] --> L["Lint + format"]
     PR --> T["Unit + integration tests"]
-    PR --> C["cargo-audit + npm audit + trivy + semgrep"]
+    PR --> C["cargo-audit + trivy + semgrep"]
     PR --> N["nix flake check"]
     L --> E["E2E (Playwright)"]
     T --> E
@@ -157,9 +157,10 @@ flowchart LR
 ```
 
 Required status checks on PR: format, clippy, unit tests, integration tests,
-contract tests, `cargo audit`, `npm audit`, trivy, semgrep, secret scan, and
-`nix flake check`. Branches are protected; merges are squash commits in
-conventional-commit form.
+contract tests, `cargo audit`, trivy, semgrep, secret scan, and
+`nix flake check`. JS dependency audits join the gate set with the frontend
+(G3.1), once `web/` carries a `package.json`. Branches are protected; merges
+are squash commits in conventional-commit form.
 
 Tags trigger the release pipeline: version bump, changelog generation, image
 build and push, deployment. Rollback is "deploy the previous Nix closure", which
