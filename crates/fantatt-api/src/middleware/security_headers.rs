@@ -52,6 +52,27 @@ pub fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|byte| format!("{byte:02x}")).collect()
 }
 
+/// The bytes a hexadecimal string names; any other byte sequence is not one.
+pub fn decode_hex(text: &str) -> Option<Vec<u8>> {
+    let digits: Vec<u8> = text.bytes().collect();
+    if !digits.len().is_multiple_of(2) {
+        return None;
+    }
+    digits
+        .chunks(2)
+        .map(|pair| Some(digit_value(pair[0])? << 4 | digit_value(pair[1])?))
+        .collect()
+}
+
+fn digit_value(digit: u8) -> Option<u8> {
+    match digit {
+        b'0'..=b'9' => Some(digit - b'0'),
+        b'a'..=b'f' => Some(digit - b'a' + 10),
+        b'A'..=b'F' => Some(digit - b'A' + 10),
+        _ => None,
+    }
+}
+
 fn header_value(text: &str) -> HeaderValue {
     // why: every input is a constant or freshly generated hexadecimal, both of
     // which are valid header values; a failure here is a programming error.
@@ -76,5 +97,20 @@ mod tests {
         let nonce = generate_nonce();
         assert_eq!(nonce.len(), 32);
         assert!(nonce.chars().all(|character| character.is_ascii_hexdigit()));
+    }
+
+    #[test]
+    fn a_digest_round_trips_through_the_decoder() {
+        let bytes = [0x00, 0x0f, 0xa7, 0xff];
+        assert_eq!(decode_hex(&hex(&bytes)), Some(bytes.to_vec()));
+    }
+
+    #[test]
+    fn a_string_that_is_not_hexadecimal_decodes_to_nothing() {
+        for text in ["zz", "ab!", "abc", "zzzz"] {
+            assert_eq!(decode_hex(text), None, "{text}");
+        }
+        assert_eq!(decode_hex("AB"), Some(vec![0xab]));
+        assert_eq!(decode_hex(""), Some(Vec::new()));
     }
 }
