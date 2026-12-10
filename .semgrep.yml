@@ -1,0 +1,47 @@
+rules:
+  - id: fantatt-no-unsafe-code
+    message: |
+      Workspace crates forbid unsafe code (docs/10-security.md §7). Move the FFI
+      into a crate that documents the audit, or record an exception in an ADR.
+    languages: [rust]
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: unsafe { ... }
+          - pattern: unsafe fn $F(...) { ... }
+          - pattern: unsafe impl $T { ... }
+          - pattern: unsafe trait $T { ... }
+    paths:
+      exclude:
+        - "**/build.rs"
+  - id: fantatt-no-tls-verification-bypass
+    message: |
+      Outbound fetches talk to FITET over verified TLS. Disabling certificate or
+      hostname verification reopens the SSRF surface (docs/10-security.md §2).
+    languages: [rust]
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: $BUILDER.danger_accept_invalid_certs(true)
+          - pattern: $BUILDER.danger_accept_invalid_hostnames(true)
+    paths:
+      exclude:
+        - "**/fantatt-ingest/tests/**"
+  - id: fantatt-no-subprocess-in-product-code
+    message: |
+      Product code spawns no subprocesses. Shell out only from test helpers or
+      scripts/.
+    languages: [rust]
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: std::process::Command::new($ARG)
+          - pattern: process::Command::new($ARG)
+          - pattern: Command::new($ARG)
+    paths:
+      exclude:
+        - "**/crates/*/tests/**"
+        # why: the harness provisions the ephemeral test Postgres, so it shells
+        # out to initdb and postgres by design.
+        - "**/fantatt-test-support/**"
+        - "**/build.rs"

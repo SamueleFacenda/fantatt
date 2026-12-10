@@ -204,6 +204,11 @@ Audits are first-class goals with the same Definition of Done. They are schedule
 - **Verify**: findings triaged and fixed, or filed as goals with owners and deadlines; audit report appended to `docs/audits/SA-1.md`; re-run of every scan clean.
 - **Depends**: G0.8, G1.12
 
+Follow-up goals SA-1 filed, with detail in [audits/SA-1.md](audits/SA-1.md):
+
+- **SA-1.1 — shared rate limiting**: the rate budget is shared across API instances through a Redis store rather than a per-instance governor. Owner Samuelef, deadline 2027-02-28 (before the first multi-instance deployment).
+- **SA-1.2 — idempotent mutations**: a replayed `Idempotency-Key` answers with the recorded response instead of re-executing. Owner Samuelef, deadline 2027-01-15 (before the auction phase).
+
 ## 6. Phase 2 — Core Game (server)
 
 ### G2.1 — Scoring engine

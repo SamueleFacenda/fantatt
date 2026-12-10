@@ -1,5 +1,6 @@
 //! Rate limits: the auth budget exhausts per key and answers 429 with a
-//! problem body and a Retry-After header.
+//! problem body and a Retry-After header, and an anonymous caller spends the
+//! general budget of its own address.
 
 mod common;
 
@@ -11,6 +12,33 @@ async fn the_auth_budget_exhausts_after_ten_requests_per_key() {
     let client = reqwest::Client::new();
     exhaust(&client, &shell.base_url).await;
     assert_limited(&client, &shell.base_url).await;
+}
+
+#[tokio::test]
+async fn an_anonymous_csp_report_spends_the_budget_of_its_address() {
+    let shell = spawn_shell().await;
+    let client = reqwest::Client::new();
+    for _ in 0..300 {
+        let response = client
+            .post(format!("{}/api/v1/csp-report", shell.base_url))
+            .json(&report())
+            .send()
+            .await
+            .expect("post");
+        assert_eq!(response.status(), 204);
+    }
+    let limited = client
+        .post(format!("{}/api/v1/csp-report", shell.base_url))
+        .json(&report())
+        .send()
+        .await
+        .expect("post");
+    assert_eq!(limited.status(), 429);
+    assert!(!header(&limited, "retry-after").is_empty());
+}
+
+fn report() -> serde_json::Value {
+    serde_json::json!({ "csp-report": { "blocked-uri": "https://evil.example.org/", "effective-directive": "script-src" } })
 }
 
 async fn exhaust(client: &reqwest::Client, base_url: &str) {

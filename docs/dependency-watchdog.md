@@ -30,8 +30,8 @@ unnoticed.
 | openidconnect | 4.1.0 | 2026-11-11 | 2026-10-31 (4.1.0) | 1 (ramosbugs) | 18.1M total, 6.1M recent downloads | 2027-02-09 |
 | oxigraph | 0.5.13 | 2026-11-11 | 2026-10-22 (0.5.13) | 1 (Tpt) | 1.0M total, 334.2K recent downloads; single owner (docs/adr/0002) | 2027-02-09 |
 | reqwest | 0.13.0 | 2026-11-11 | 2026-09-08 (0.13.5) | 1 (seanmonstar) | 933.6M total, 274.9M recent downloads; a newer 0.13 patch line sits upstream | 2027-02-09 |
-| serde | 1.0.229 | 2026-11-11 | 2026-07-18 (1.0.229) | 2 (1 user + `serde-rs:publish` team) | 1741.6M total, 445.4M recent downloads | 2027-02-09 |
-| serde_json | 1.0.154 | 2026-11-12 | 2026-10-11 (1.0.154) | 2 (1 user + `serde-rs:publish` team) | 1648.6M total, 448.2M recent downloads | 2027-02-10 |
+| serde | 1.0.230 | 2026-12-09 | 2026-12-08 (1.0.230) | 2 (1 user + `serde-rs:publish` team) | 1741.6M total, 445.4M recent downloads; adopted for the SA-1 scan baseline because the pinned 1.0.229 is yanked and 1.0.230 keeps `serde_derive` on syn 3 | 2027-03-09 |
+| serde_json | 1.0.157 | 2026-12-09 | 2026-12-07 (1.0.157) | 2 (1 user + `serde-rs:publish` team) | 1648.6M total, 448.2M recent downloads; adopted for the SA-1 scan baseline because 1.0.154 triggers RUSTSEC-2026-0649, RUSTSEC-2026-0650, and RUSTSEC-2026-0659 | 2027-03-09 |
 | sqlx | 0.9.0 | 2026-11-11 | 2026-11-18 (0.9.1) | 2 (abonander, mehcode) | 194.1M total, 60.2M recent downloads; the 0.9.1 patch was released the day before this review | 2027-02-09 |
 | thiserror | 1.0.69 | 2026-11-11 | 2026-09-23 (2.0.21) | 1 (dtolnay) | 1894.8M total, 548.4M recent downloads; the 2.0 major line is newer and not adopted | 2027-02-09 |
 | time | 0.3.55 | 2026-11-11 | 2026-08-01 (0.3.55) | 1 (jhpratt) | 1097.2M total, 255.4M recent downloads; last release 2026-08-01 | 2027-02-09 |

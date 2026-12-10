@@ -19,6 +19,9 @@ use crate::state::AppState;
 pub enum LimitKey {
     Ip,
     Session,
+    /// why: a budget declared per account or per manager names an identity the
+    /// caller either has or does not have; an anonymous caller has none.
+    Identity,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -75,7 +78,8 @@ fn window_seconds(unit: &str) -> Result<u32, RateRuleError> {
 fn limit_key(key: &str) -> Result<LimitKey, RateRuleError> {
     match key {
         "ip" => Ok(LimitKey::Ip),
-        "session" | "user" | "account" | "manager" => Ok(LimitKey::Session),
+        "session" | "user" => Ok(LimitKey::Session),
+        "account" | "manager" => Ok(LimitKey::Identity),
         _ => Err(RateRuleError::UnknownKey {
             key: key.to_owned(),
         }),
@@ -141,13 +145,13 @@ pub async fn enforce_rate_limits(
         let Some(rule) = state.rate_limits().rule(name) else {
             continue;
         };
-        // why: a session-scoped budget needs an identity to key on; binding
-        // every anonymous visitor to one bucket would let a single client
-        // exhaust the limit for all of them.
-        if rule.key == LimitKey::Session && session_id.is_none() {
+        // why: a session-scoped budget needs an identity to key on; an
+        // anonymous caller is keyed by its peer address so a single client
+        // cannot exhaust the budget for everyone, and one that names no
+        // address at all still lands in one bucket instead of none.
+        let Some(key) = budget_key(&rule, &session_id, &peer_ip) else {
             continue;
-        }
-        let key = limit_key_for(rule.key, &session_id, &peer_ip);
+        };
         if let Some(not_until) = state.rate_limits().check(name, &key) {
             return too_many_requests(not_until);
         }
@@ -170,10 +174,23 @@ fn peer_ip(request: &Request) -> Option<String> {
         .map(|connect_info| connect_info.0.ip().to_string())
 }
 
-fn limit_key_for(key: LimitKey, session_id: &Option<String>, peer_ip: &Option<String>) -> String {
-    match key {
-        LimitKey::Ip => format!("ip:{}", peer_ip.as_deref().unwrap_or("local")),
-        LimitKey::Session => format!("session:{}", session_id.as_deref().unwrap_or("anonymous")),
+/// The bucket a request spends, or nothing when a rule keys on an identity the
+/// request does not carry.
+fn budget_key(
+    rule: &RateRule,
+    session_id: &Option<String>,
+    peer_ip: &Option<String>,
+) -> Option<String> {
+    let address = peer_ip.as_deref().unwrap_or("local");
+    match rule.key {
+        LimitKey::Ip => Some(format!("ip:{address}")),
+        LimitKey::Session => Some(match session_id {
+            Some(session) => format!("session:{session}"),
+            None => format!("ip:{address}"),
+        }),
+        LimitKey::Identity => session_id
+            .as_ref()
+            .map(|session| format!("session:{session}")),
     }
 }
 
@@ -225,7 +242,10 @@ mod tests {
                     assert_eq!(rule.window_seconds, 60);
                     assert_eq!(rule.key, LimitKey::Ip);
                 }
-                "auth-account" => assert_eq!(rule.requests, 5),
+                "auth-account" => {
+                    assert_eq!(rule.requests, 5);
+                    assert_eq!(rule.key, LimitKey::Identity);
+                }
                 "search" => assert_eq!(rule.requests, 60),
                 "reads" => assert_eq!(rule.key, LimitKey::Session),
                 _ => assert_eq!(rule.requests, 20),
@@ -256,16 +276,48 @@ mod tests {
     #[test]
     fn an_absent_key_falls_back_to_the_local_bucket() {
         let rule = parse_rule("10/min per ip").expect("parse");
-        assert_eq!(limit_key_for(rule.key, &None, &None), "ip:local");
+        assert_eq!(budget_key(&rule, &None, &None).as_deref(), Some("ip:local"));
         let session_rule = parse_rule("300/min per session").expect("parse");
         assert_eq!(
-            limit_key_for(session_rule.key, &None, &None),
-            "session:anonymous"
+            budget_key(&session_rule, &None, &None).as_deref(),
+            Some("ip:local")
         );
         assert_eq!(
-            limit_key_for(session_rule.key, &Some("abc".to_owned()), &None),
-            "session:abc"
+            budget_key(&session_rule, &Some("abc".to_owned()), &None).as_deref(),
+            Some("session:abc")
         );
+    }
+
+    #[test]
+    fn an_anonymous_caller_shares_the_bucket_of_its_peer_address() {
+        let session_rule = parse_rule("300/min per session").expect("parse");
+        assert_eq!(
+            budget_key(&session_rule, &None, &Some("203.0.113.7".to_owned())).as_deref(),
+            Some("ip:203.0.113.7")
+        );
+    }
+
+    #[test]
+    fn an_account_rule_binds_a_session_and_skips_an_anonymous_caller() {
+        let account_rule = parse_rule("5/min per account").expect("parse");
+        assert_eq!(
+            budget_key(&account_rule, &Some("abc".to_owned()), &None).as_deref(),
+            Some("session:abc")
+        );
+        assert_eq!(
+            budget_key(&account_rule, &None, &Some("203.0.113.7".to_owned())),
+            None
+        );
+    }
+
+    #[test]
+    fn a_budget_exhausts_once_per_anonymous_address() {
+        let limits = RateLimits::build(&rules()).expect("build");
+        for _ in 0..300 {
+            assert!(limits.check("reads", "ip:203.0.113.7").is_none());
+        }
+        assert!(limits.check("reads", "ip:203.0.113.7").is_some());
+        assert!(limits.check("reads", "ip:203.0.113.8").is_none());
     }
 
     #[test]

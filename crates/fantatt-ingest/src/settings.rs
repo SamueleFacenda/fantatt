@@ -39,6 +39,9 @@ pub struct FetchSettings {
     pub timeout_ms: u64,
     pub max_redirects: usize,
     pub source_base_url: String,
+    /// why: a mock or a TLS-terminating front door has no certificate to
+    /// present, so plain http stays refused until an operator opens it.
+    pub allow_insecure_http: bool,
     pub allowed_hosts: Vec<String>,
     pub user_agent: String,
     pub archive_path: Option<PathBuf>,
@@ -58,6 +61,7 @@ impl Default for FetchSettings {
             timeout_ms: 15_000,
             max_redirects: 5,
             source_base_url: "https://portale.fitet.org/".to_owned(),
+            allow_insecure_http: false,
             allowed_hosts: Vec::new(),
             user_agent: DEFAULT_USER_AGENT.to_owned(),
             archive_path: None,
@@ -123,12 +127,9 @@ impl FetchSettings {
         if self.user_agent.trim().is_empty() {
             return Err(SettingsViolation::UserAgent);
         }
-        if reqwest::Url::parse(&self.source_base_url)
-            .ok()
-            .filter(|url| url.host_str().is_some())
-            .is_none()
-        {
-            return Err(SettingsViolation::BaseUrl {
+        let base = self.base_url()?;
+        if base.scheme() == "http" && !self.allow_insecure_http {
+            return Err(SettingsViolation::InsecureHttp {
                 value: self.source_base_url.clone(),
             });
         }
@@ -156,15 +157,24 @@ impl FetchSettings {
 
     /// The allow-list seeded by the source base URL plus the extra hosts.
     pub fn host_policy(&self) -> Result<HostPolicy, SettingsViolation> {
-        let base = reqwest::Url::parse(&self.source_base_url)
+        let base = self.base_url()?;
+        let mut hosts = vec![base.host_str().unwrap_or_default().to_owned()];
+        hosts.extend(self.allowed_hosts.iter().cloned());
+        if self.allow_insecure_http {
+            Ok(HostPolicy::allowing_http(hosts))
+        } else {
+            Ok(HostPolicy::new(hosts))
+        }
+    }
+
+    /// The parsed source base URL; it must name a host to seed discovery.
+    fn base_url(&self) -> Result<reqwest::Url, SettingsViolation> {
+        reqwest::Url::parse(&self.source_base_url)
             .ok()
-            .and_then(|url| url.host_str().map(str::to_owned))
+            .filter(|url| url.host_str().is_some())
             .ok_or_else(|| SettingsViolation::BaseUrl {
                 value: self.source_base_url.clone(),
-            })?;
-        let mut hosts = vec![base];
-        hosts.extend(self.allowed_hosts.iter().cloned());
-        Ok(HostPolicy::new(hosts))
+            })
     }
 }
 
@@ -197,6 +207,9 @@ pub enum SettingsViolation {
 
     #[error("source_base_url must be an absolute URL with a host, got {value:?}")]
     BaseUrl { value: String },
+
+    #[error("plain http needs allow_insecure_http, got {value:?}")]
+    InsecureHttp { value: String },
 }
 
 #[cfg(test)]
@@ -271,6 +284,34 @@ mod tests {
     }
 
     #[test]
+    fn a_plain_http_base_url_is_rejected_by_default() {
+        let settings = FetchSettings {
+            source_base_url: "http://portale.fitet.org/".to_owned(),
+            ..FetchSettings::default()
+        };
+        assert_eq!(
+            settings.validate(),
+            Err(SettingsViolation::InsecureHttp {
+                value: "http://portale.fitet.org/".to_owned()
+            })
+        );
+        let policy = settings.host_policy().expect("a policy still builds");
+        let url = reqwest::Url::parse("http://portale.fitet.org/menu.php").expect("url");
+        assert!(policy.check(&url).is_err());
+    }
+
+    #[test]
+    fn an_operator_can_opt_into_plain_http() {
+        let settings = FetchSettings {
+            source_base_url: "http://127.0.0.1:8080/".to_owned(),
+            allow_insecure_http: true,
+            ..FetchSettings::default()
+        };
+        assert!(settings.validate().is_ok());
+        assert!(settings.host_policy().expect("policy").allows("127.0.0.1"));
+    }
+
+    #[test]
     fn the_host_policy_seeds_the_base_host_and_the_extras() {
         let settings = FetchSettings {
             allowed_hosts: vec!["127.0.0.1".to_owned()],
@@ -290,5 +331,6 @@ mod tests {
         assert_eq!(settings.min_interval_ms, 750);
         assert_eq!(settings.user_agent, DEFAULT_USER_AGENT);
         assert_eq!(settings.archive_path, None);
+        assert!(!settings.allow_insecure_http);
     }
 }

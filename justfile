@@ -143,9 +143,12 @@ commit-lint +args:
 install-hooks:
     lefthook install
 
-# Dependency advisory scan (requires network).
+# Security scans: dependency advisories, filesystem vulnerabilities, secrets,
+# misconfigurations, and the committed SAST rules (requires network).
 security:
     cargo audit
+    trivy fs --scanners vuln,secret,misconfig --exit-code 1 --ignore-unfixed --skip-dirs target --skip-dirs .git .
+    semgrep scan --config .semgrep.yml --error --metrics=off .
 
 # Fail when a direct dependency lacks a watchdog row, the row disagrees with
 # Cargo.lock, or a newer upstream release stayed unreviewed for 90 days

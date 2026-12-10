@@ -176,6 +176,10 @@
               just
               lefthook
               gitleaks
+              # why: SA-1 — `just security` reproduces the CI scans locally, so
+              # trivy and semgrep ship in the shell instead of only in CI.
+              trivy
+              semgrep
               cargo-nextest
               cargo-audit
               cargo-llvm-cov
