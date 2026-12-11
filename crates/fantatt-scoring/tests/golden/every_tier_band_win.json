@@ -1,0 +1,66 @@
+{
+  "case": "One singles win in each band, against an evenly rated opponent: B2 15, C1 12, C2 10, D1 8, D2 6, and no bonus because three singles wins is not the individual doublet.",
+  "input": {
+    "team_won": false,
+    "date": "2026-09-26",
+    "played_before": ["2026-01-10", "2026-05-02"],
+    "appearances": [
+      {
+        "tier": "B2",
+        "kind": "Singles",
+        "outcome": "Win",
+        "played": true,
+        "contestants": { "player_rating": 4070, "opponent_rating": 4000, "player_gender": "Male", "opponent_gender": "Male" },
+        "conditions": { "is_away": false, "is_comeback": false, "is_decider": false }
+      },
+      {
+        "tier": "C1",
+        "kind": "Singles",
+        "outcome": "Win",
+        "played": true,
+        "contestants": { "player_rating": 4070, "opponent_rating": 4000, "player_gender": "Male", "opponent_gender": "Male" },
+        "conditions": { "is_away": false, "is_comeback": false, "is_decider": false }
+      },
+      {
+        "tier": "C2",
+        "kind": "Singles",
+        "outcome": "Win",
+        "played": true,
+        "contestants": { "player_rating": 4070, "opponent_rating": 4000, "player_gender": "Male", "opponent_gender": "Male" },
+        "conditions": { "is_away": false, "is_comeback": false, "is_decider": false }
+      },
+      {
+        "tier": "D1",
+        "kind": "Singles",
+        "outcome": "Win",
+        "played": true,
+        "contestants": { "player_rating": 4070, "opponent_rating": 4000, "player_gender": "Male", "opponent_gender": "Male" },
+        "conditions": { "is_away": false, "is_comeback": false, "is_decider": false }
+      },
+      {
+        "tier": "D2",
+        "kind": "Singles",
+        "outcome": "Win",
+        "played": true,
+        "contestants": { "player_rating": 4070, "opponent_rating": 4000, "player_gender": "Male", "opponent_gender": "Male" },
+        "conditions": { "is_away": false, "is_comeback": false, "is_decider": false }
+      }
+    ]
+  },
+  "expected": {
+    "contribution": "counted",
+    "appearances": [
+      { "base_points": "15.0", "multipliers": { "away": "1.0", "rating": "1.0", "comeback": "1.0", "decider": "1.0" }, "points": "15.0" },
+      { "base_points": "12.0", "multipliers": { "away": "1.0", "rating": "1.0", "comeback": "1.0", "decider": "1.0" }, "points": "12.0" },
+      { "base_points": "10.0", "multipliers": { "away": "1.0", "rating": "1.0", "comeback": "1.0", "decider": "1.0" }, "points": "10.0" },
+      { "base_points": "8.0", "multipliers": { "away": "1.0", "rating": "1.0", "comeback": "1.0", "decider": "1.0" }, "points": "8.0" },
+      { "base_points": "6.0", "multipliers": { "away": "1.0", "rating": "1.0", "comeback": "1.0", "decider": "1.0" }, "points": "6.0" }
+    ],
+    "match_points": "51.0",
+    "team_win_bonus": "0.0",
+    "doublet_bonus": "0.0",
+    "total": "51.0",
+    "total_stored": "51.0000",
+    "total_display": "51.0"
+  }
+}

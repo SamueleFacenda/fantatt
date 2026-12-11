@@ -1,0 +1,75 @@
+{
+  "case": "A matchday of two lost singles and a lost doubles away: a loss carries its base loss points with the away multiplier, its rating ratio when one applies, and the halves a doubles carries.",
+  "input": {
+    "team_won": false,
+    "date": "2026-09-26",
+    "played_before": ["2026-01-10", "2026-05-02"],
+    "appearances": [
+      {
+        "tier": "D1",
+        "kind": "Singles",
+        "outcome": "Loss",
+        "played": true,
+        "contestants": {
+          "player_rating": 4070,
+          "opponent_rating": 4000,
+          "player_gender": "Male",
+          "opponent_gender": "Male"
+        },
+        "conditions": { "is_away": false, "is_comeback": false, "is_decider": false }
+      },
+      {
+        "tier": "D1",
+        "kind": "Singles",
+        "outcome": "Loss",
+        "played": true,
+        "contestants": {
+          "player_rating": 4070,
+          "opponent_rating": 4847,
+          "player_gender": "Male",
+          "opponent_gender": "Male"
+        },
+        "conditions": { "is_away": false, "is_comeback": false, "is_decider": false }
+      },
+      {
+        "tier": "D1",
+        "kind": "Doubles",
+        "outcome": "Loss",
+        "played": true,
+        "contestants": {
+          "player_rating": 4070,
+          "opponent_rating": 4000,
+          "player_gender": "Male",
+          "opponent_gender": "Male"
+        },
+        "conditions": { "is_away": true, "is_comeback": false, "is_decider": false }
+      }
+    ]
+  },
+  "expected": {
+    "contribution": "counted",
+    "appearances": [
+      {
+        "base_points": "2.0",
+        "multipliers": { "away": "1.0", "rating": "1.0", "comeback": "1.0", "decider": "1.0" },
+        "points": "2.0"
+      },
+      {
+        "base_points": "2.0",
+        "multipliers": { "away": "1.0", "rating": "1.9425", "comeback": "1.0", "decider": "1.0" },
+        "points": "3.885"
+      },
+      {
+        "base_points": "2.0",
+        "multipliers": { "away": "1.2", "rating": "1.0", "comeback": "1.0", "decider": "1.0" },
+        "points": "1.2"
+      }
+    ],
+    "match_points": "7.085",
+    "team_win_bonus": "0.0",
+    "doublet_bonus": "0.0",
+    "total": "7.085",
+    "total_stored": "7.0850",
+    "total_display": "7.1"
+  }
+}

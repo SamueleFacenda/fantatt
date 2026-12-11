@@ -1,0 +1,39 @@
+{
+  "case": "A female player against a female opponent: the adjustment reads a male player against a female opponent only, so her opponent's rating stands.",
+  "input": {
+    "team_won": false,
+    "date": "2026-09-26",
+    "played_before": ["2026-01-10", "2026-05-02"],
+    "appearances": [
+      {
+        "tier": "D1",
+        "kind": "Singles",
+        "outcome": "Win",
+        "played": true,
+        "contestants": {
+          "player_rating": 4070,
+          "opponent_rating": 5900,
+          "player_gender": "Female",
+          "opponent_gender": "Female"
+        },
+        "conditions": { "is_away": false, "is_comeback": false, "is_decider": false }
+      }
+    ]
+  },
+  "expected": {
+    "contribution": "counted",
+    "appearances": [
+      {
+        "base_points": "8.0",
+        "multipliers": { "away": "1.0", "rating": "4.575", "comeback": "1.0", "decider": "1.0" },
+        "points": "36.6"
+      }
+    ],
+    "match_points": "36.6",
+    "team_win_bonus": "0.0",
+    "doublet_bonus": "0.0",
+    "total": "36.6",
+    "total_stored": "36.6000",
+    "total_display": "36.6"
+  }
+}
