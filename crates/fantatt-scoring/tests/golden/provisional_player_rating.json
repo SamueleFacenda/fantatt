@@ -1,0 +1,39 @@
+{
+  "case": "A player the source names no rating for plays provisionally on 2000, so a rating ratio of 7.1175 lifts a singles win far above its base points.",
+  "input": {
+    "team_won": false,
+    "date": "2026-09-26",
+    "played_before": ["2026-01-10", "2026-05-02"],
+    "appearances": [
+      {
+        "tier": "D1",
+        "kind": "Singles",
+        "outcome": "Win",
+        "played": true,
+        "contestants": {
+          "player_rating": null,
+          "opponent_rating": 4847,
+          "player_gender": "Male",
+          "opponent_gender": "Male"
+        },
+        "conditions": { "is_away": false, "is_comeback": false, "is_decider": false }
+      }
+    ]
+  },
+  "expected": {
+    "contribution": "counted",
+    "appearances": [
+      {
+        "base_points": "8.0",
+        "multipliers": { "away": "1.0", "rating": "7.1175", "comeback": "1.0", "decider": "1.0" },
+        "points": "56.94"
+      }
+    ],
+    "match_points": "56.94",
+    "team_win_bonus": "0.0",
+    "doublet_bonus": "0.0",
+    "total": "56.94",
+    "total_stored": "56.9400",
+    "total_display": "56.9"
+  }
+}

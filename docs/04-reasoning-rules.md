@@ -224,8 +224,11 @@ r:ratingMultiplier a r:Rule ;
 ```
 
 The 0.75 gender adjustment applies to the **opponent** when the player is male and
-the opponent female, per the spec's example (`4432 = 5970 * 0.75`). The reverse
-case (female player vs male opponent) is not adjusted, per the spec text.
+the opponent female, per the spec's example (`4425 = 5900 * 0.75`). Both genders
+must be stated: an unstated gender on either side resolves to the unadjusted
+branch, which is what the `FILTER NOT EXISTS` guard of `r:unadjustedOpponentRating`
+decides. The reverse case (female player vs male opponent) is not adjusted, per the
+spec text.
 
 ## 5. Auction rules (strict concurrency)
 

@@ -1,0 +1,39 @@
+{
+  "case": "A win against an opponent rated exactly like the player and a loss against a weaker one: neither ratio clears the floor, so both score their base points.",
+  "input": {
+    "team_won": false,
+    "date": "2026-09-26",
+    "played_before": ["2026-01-10", "2026-05-02"],
+    "appearances": [
+      {
+        "tier": "D1",
+        "kind": "Singles",
+        "outcome": "Win",
+        "played": true,
+        "contestants": { "player_rating": 4070, "opponent_rating": 4070, "player_gender": "Male", "opponent_gender": "Male" },
+        "conditions": { "is_away": false, "is_comeback": false, "is_decider": false }
+      },
+      {
+        "tier": "D1",
+        "kind": "Singles",
+        "outcome": "Loss",
+        "played": true,
+        "contestants": { "player_rating": 4070, "opponent_rating": 3000, "player_gender": "Male", "opponent_gender": "Male" },
+        "conditions": { "is_away": false, "is_comeback": false, "is_decider": false }
+      }
+    ]
+  },
+  "expected": {
+    "contribution": "counted",
+    "appearances": [
+      { "base_points": "8.0", "multipliers": { "away": "1.0", "rating": "1.0", "comeback": "1.0", "decider": "1.0" }, "points": "8.0" },
+      { "base_points": "2.0", "multipliers": { "away": "1.0", "rating": "1.0", "comeback": "1.0", "decider": "1.0" }, "points": "2.0" }
+    ],
+    "match_points": "10.0",
+    "team_win_bonus": "0.0",
+    "doublet_bonus": "0.0",
+    "total": "10.0",
+    "total_stored": "10.0000",
+    "total_display": "10.0"
+  }
+}

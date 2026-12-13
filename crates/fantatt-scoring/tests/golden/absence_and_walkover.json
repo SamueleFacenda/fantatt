@@ -1,0 +1,33 @@
+{
+  "case": "A player whose team won the tie while the player contested no match: no appearance points, and the team victory bonus still lands.",
+  "input": {
+    "team_won": true,
+    "date": "2026-09-26",
+    "played_before": ["2026-01-10", "2026-05-02"],
+    "appearances": [
+      {
+        "tier": "D1",
+        "kind": "Singles",
+        "outcome": "Win",
+        "played": false,
+        "contestants": {
+          "player_rating": 4070,
+          "opponent_rating": 4000,
+          "player_gender": "Male",
+          "opponent_gender": "Male"
+        },
+        "conditions": { "is_away": false, "is_comeback": false, "is_decider": false }
+      }
+    ]
+  },
+  "expected": {
+    "contribution": "counted",
+    "appearances": [],
+    "match_points": "0.0",
+    "team_win_bonus": "3.0",
+    "doublet_bonus": "0.0",
+    "total": "3.0",
+    "total_stored": "3.0000",
+    "total_display": "3.0"
+  }
+}

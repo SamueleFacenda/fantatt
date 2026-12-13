@@ -97,31 +97,41 @@ and every league. Rationale: league assignment for players is unknown before the
 first matchday, so points would be arbitrary. Implemented as a rule that marks
 those matchdays `tt:Excluded` and excludes them from every aggregation.
 
-## 8. Worked example (from the spec, D1 player, rating 4070, away)
+## 8. Worked example (D1 player, rating 4070, away)
 
-**Match 1 — vs female player, base 5970, adjusted 5970 × 0.75 = 4432, won 3-2:**
+**Match 1 — against a female opponent rated 5900, adjusted 5900 × 0.75 = 4425, won 3-2:**
 
 ```
-Ratio = (4432 - 4070) / 400 = 0.905 ≤ 1.0  →  Mult_rating = 1.0
+Ratio = (4425 - 4070) / 400 = 0.8875 ≤ 1.0  →  Mult_rating = 1.0
 Points = 8 (D1 base) × 1.2 (away) × 1.0 = 9.6
 ```
 
-**Match 2 — vs opponent rating 4847, won 3-1:**
+**Match 2 — against an opponent rated 4847, won 3-1:**
 
 ```
-Ratio = (4847 - 4070) / 400 = 1.9425      →  Mult_rating = 1.94
-Points = 8 × 1.2 × 1.94 = 18.624
+Ratio = (4847 - 4070) / 400 = 1.9425      →  Mult_rating = 1.9425
+Points = 8 × 1.2 × 1.9425 = 18.648
 ```
 
 **Bonuses:** team win +3, individual doublet +2.
 
 ```
-Total = 9.6 + 18.624 + 3 + 2 = 33.224  → 33.2 (round half up to 1 decimal)
+Total = 9.6 + 18.648 + 3 + 2 = 33.248  → 33.2 (one decimal, half away from zero)
 ```
 
 **Rounding rule:** keep full precision internally; round for display to 1
-decimal using round-half-away-from-zero. Standings sum unrounded values and only
-round at presentation, so a dispute can be recomputed exactly.
+decimal using round-half-away-from-zero. Storage keeps 4 decimal places. Standings
+sum unrounded values and only round at presentation, so a dispute can be
+recomputed exactly.
+
+### 8.1 The rating boundary
+
+The adjustment is applied before the ratio, so the rating a ratio turns on is the
+adjusted one: a female opponent rated 5960 reaches exactly 4470, a ratio of
+exactly 1.0, and the multiplier stays on the floor; a female opponent rated 5970
+reaches 4477.5, a ratio of 1.01875, and the same match scores
+8 × 1.2 × 1.01875 = 9.78. A ratio of exactly 1.0 is not above 1.0, so the floor
+holds.
 
 ## 9. Rounding and precision policy
 

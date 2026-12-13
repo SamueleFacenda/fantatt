@@ -16,14 +16,14 @@ build:
 test:
     cargo nextest run --workspace
 
-# Line coverage for the domain core and the API shell. The invariant code of
-# fantatt-core must stay fully covered; the workspace gate is 80% lines
-# (docs/15-testing.md). Needs llvm-tools matching the pinned toolchain's LLVM
-# version: either rustup component add llvm-tools-preview or
-# LLVM_COV/LLVM_PROFDATA pointing at that exact LLVM release (a different
-# llvm-cov rejects the raw profile).
+# Line coverage for the domain core, the API shell, and the scoring engine. The
+# invariant code of fantatt-core and the engine's arithmetic must stay fully
+# covered; the workspace gate is 80% lines (docs/15-testing.md). Needs
+# llvm-tools matching the pinned toolchain's LLVM version: either rustup
+# component add llvm-tools-preview or LLVM_COV/LLVM_PROFDATA pointing at that
+# exact LLVM release (a different llvm-cov rejects the raw profile).
 coverage:
-    cargo llvm-cov -p fantatt-core -p fantatt-api --summary-only
+    cargo llvm-cov -p fantatt-core -p fantatt-api -p fantatt-scoring --summary-only
 
 # Verify the recorded FITET fixture tree: every file against
 # manifest.sha256, every declared match array, and the record and surface

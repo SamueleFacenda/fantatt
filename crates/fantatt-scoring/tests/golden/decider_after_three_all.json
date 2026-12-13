@@ -1,0 +1,39 @@
+{
+  "case": "The deciding singles of a 3-3 tie, won without a comeback: only the decider multiplier applies.",
+  "input": {
+    "team_won": false,
+    "date": "2026-09-26",
+    "played_before": ["2026-01-10", "2026-05-02"],
+    "appearances": [
+      {
+        "tier": "D1",
+        "kind": "Singles",
+        "outcome": "Win",
+        "played": true,
+        "contestants": {
+          "player_rating": 4070,
+          "opponent_rating": 4000,
+          "player_gender": "Male",
+          "opponent_gender": "Male"
+        },
+        "conditions": { "is_away": false, "is_comeback": false, "is_decider": true }
+      }
+    ]
+  },
+  "expected": {
+    "contribution": "counted",
+    "appearances": [
+      {
+        "base_points": "8.0",
+        "multipliers": { "away": "1.0", "rating": "1.0", "comeback": "1.0", "decider": "1.3" },
+        "points": "10.4"
+      }
+    ],
+    "match_points": "10.4",
+    "team_win_bonus": "0.0",
+    "doublet_bonus": "0.0",
+    "total": "10.4",
+    "total_stored": "10.4000",
+    "total_display": "10.4"
+  }
+}
