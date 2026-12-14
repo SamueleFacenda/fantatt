@@ -1654,6 +1654,8 @@ name = "fantatt-scoring"
 version = "0.1.0"
 dependencies = [
  "fantatt-core",
+ "fantatt-reasoning",
+ "fantatt-rules",
  "proptest",
  "serde",
  "serde_json",

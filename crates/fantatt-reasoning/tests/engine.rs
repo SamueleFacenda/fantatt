@@ -93,10 +93,71 @@ fn derives_value(derived: &[String], expected: (&str, &str, &str)) -> bool {
         .any(|line| line.contains(subject) && line.contains(predicate) && line.contains(value))
 }
 
+/// The rating chain, the base points, the contextual multipliers, the composed
+/// points, and the matchday totals the scoring case derives.
+const SCORED_FACTS: [(&str, &str, &str); 20] = [
+    ("appearance/1", "opponentRatingAdjusted", "4425"),
+    ("appearance/1", "ratingRatio", "0.8875"),
+    ("appearance/1", "multiplier", "1.0"),
+    ("appearance/2", "opponentRatingAdjusted", "4847"),
+    ("appearance/2", "ratingRatio", "1.9425"),
+    ("appearance/2", "multiplier", "1.9425"),
+    ("appearance/1", "basePoints", "8"),
+    ("appearance/3", "basePoints", "2"),
+    ("appearance/4", "basePoints", "15"),
+    ("appearance/1", "awayMultiplier", "1.2"),
+    ("appearance/1", "deciderMultiplier", "1.3"),
+    ("appearance/3", "comebackMultiplier", "1.0"),
+    ("appearance/2", "points", "15.54"),
+    ("appearance/1", "points", "16.224"),
+    ("appearance/1", "pointsStored", "162240"),
+    ("appearance/4", "pointsStored", "117000"),
+    ("matchday/1", "teamWinBonus", "3.0"),
+    ("matchday/1", "teamWinBonusStored", "30000"),
+    ("matchday/1", "doubletBonusStored", "20000"),
+    ("matchday/1", "matchdayPointsStored", "504640"),
+];
+
+/// The rules the scoring case documents as firing, in order: the year's opening
+/// week does not reach this matchday, because the calendar holds an earlier date
+/// inside the same year.
+const SCORING_FIRED_RULES: [&str; 30] = [
+    "scoring.matchday.adjustedOpponentRating",
+    "scoring.matchday.unadjustedOpponentRating",
+    "scoring.matchday.ratingMultiplier",
+    "scoring.matchday.floorMultiplier",
+    "scoring.matchday.basePointsB2Win",
+    "scoring.matchday.basePointsB2Loss",
+    "scoring.matchday.basePointsC1Win",
+    "scoring.matchday.basePointsC1Loss",
+    "scoring.matchday.basePointsC2Win",
+    "scoring.matchday.basePointsC2Loss",
+    "scoring.matchday.basePointsD1Win",
+    "scoring.matchday.basePointsD1Loss",
+    "scoring.matchday.basePointsD2Win",
+    "scoring.matchday.basePointsD2Loss",
+    "scoring.matchday.awayMultiplier",
+    "scoring.matchday.homeMultiplier",
+    "scoring.matchday.comebackMultiplier",
+    "scoring.matchday.quietComebackMultiplier",
+    "scoring.matchday.deciderMultiplier",
+    "scoring.matchday.quietDeciderMultiplier",
+    "scoring.matchday.singlesPoints",
+    "scoring.matchday.doublesPoints",
+    "scoring.matchday.pointsStored",
+    "scoring.matchday.teamWinBonus",
+    "scoring.matchday.noTeamWinBonus",
+    "scoring.matchday.teamWinBonusStored",
+    "scoring.matchday.doubletBonus",
+    "scoring.matchday.doubletBonusStored",
+    "scoring.matchday.matchdayPoints",
+    "scoring.matchday.matchdayPointsStored",
+];
+
 #[test]
-fn the_scoring_case_derives_its_adjusted_ratings() {
+fn the_scoring_case_derives_its_score_facts() {
     let derived = derived_of("scoring.matchday");
-    assert_eq!(derived.len(), 6, "{derived:?}");
+    assert_eq!(derived.len(), 40, "{derived:?}");
     for appearance in ["appearance/1", "appearance/2"] {
         assert!(
             derives(&derived, appearance, "opponentRatingAdjusted"),
@@ -105,29 +166,16 @@ fn the_scoring_case_derives_its_adjusted_ratings() {
         assert!(derives(&derived, appearance, "ratingRatio"), "{appearance}");
         assert!(derives(&derived, appearance, "multiplier"), "{appearance}");
     }
-    for expected in [
-        ("appearance/1", "opponentRatingAdjusted", "4425"),
-        ("appearance/1", "ratingRatio", "0.8875"),
-        ("appearance/1", "multiplier", "1.0"),
-        ("appearance/2", "opponentRatingAdjusted", "5200"),
-        ("appearance/2", "ratingRatio", "2.825"),
-        ("appearance/2", "multiplier", "2.825"),
-    ] {
+    for expected in SCORED_FACTS {
         assert!(derives_value(&derived, expected), "{expected:?}");
     }
+    assert!(!derives(&derived, "matchday/1", "excluded"));
 }
 
 #[test]
 fn the_scoring_case_fires_every_rule_it_decides() {
     let evaluation = evaluate("scoring.matchday");
-    assert_eq!(
-        rules_of_evaluation(&evaluation),
-        vec![
-            "scoring.matchday.adjustedOpponentRating",
-            "scoring.matchday.unadjustedOpponentRating",
-            "scoring.matchday.ratingMultiplier",
-        ]
-    );
+    assert_eq!(rules_of_evaluation(&evaluation), SCORING_FIRED_RULES);
     assert!(evaluation.violations().is_empty());
     assert!(matches!(evaluation.verdict, Verdict::Checked { .. }));
 }

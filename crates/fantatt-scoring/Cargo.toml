@@ -11,6 +11,8 @@ serde.workspace = true
 time.workspace = true
 
 [dev-dependencies]
+fantatt-reasoning = { path = "../fantatt-reasoning" }
+fantatt-rules = { path = "../fantatt-rules" }
 proptest.workspace = true
 serde_json.workspace = true
 
