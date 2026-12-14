@@ -8,8 +8,8 @@ Status: active | Refines: [05-scoring-spec.md](05-scoring-spec.md) | Audience: d
 matchday. It is pure arithmetic over the facts the discovery read surface serves:
 no I/O, no clock, no database, no network. It is the single implementation of the
 scoring specification, and the reference the reasoning bundle's scoring rules
-must agree with when the parity suite (G2.2) runs the same inputs through both
-engines.
+agree with: the parity suite runs the same inputs through both engines and
+asserts they store the same four-decimal values (docs/04-reasoning-rules.md §9.1).
 
 ## Interface
 
@@ -172,3 +172,15 @@ for the matchday date. Property tests use `proptest`.
   and asserts that the stored value and the display string never move with the
   appearance order, that storage keeps exactly four decimal places, that display
   keeps exactly one, and that no score leaves the finite range.
+- Parity with the rule bundle: `tests/parity.rs` converts the golden cases the
+  golden directory carries and the matchdays proptest generates into the
+  open-world Turtle document the `scoring.matchday` entry point reads, decides
+  each through the rules, re-checks the certificate of each derivation, and
+  asserts the two engines store the same four-decimal values. Per appearance the
+  stored points match exactly, because one appearance is one arithmetic step;
+  the summed matchday total is compared with a tolerance of one ten-thousandth,
+  because the rules sum appearance points as exact decimals while this engine
+  accumulates f64, and a total landing exactly on a half-way ten-thousandth is
+  the same real number accumulated in a different order. The exclusion the rules
+  derive matches the week-one verdict and the contributing points follow it
+  (docs/04-reasoning-rules.md §9.1).

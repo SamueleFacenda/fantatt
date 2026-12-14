@@ -190,16 +190,16 @@ unrepresentable rather than validated.
 ```n3
 r:adjustedOpponentRating a r:Rule ;
   r:when {
-    ?app tt:opponent ?opp .
-    ?opp tt:gender tt:Female .
+    ?app tt:player ?player ; tt:opponent ?opp .
     ?player tt:gender tt:Male .
+    ?opp tt:gender tt:Female .
     ?opp tt:rating ?base .
   } ;
   r:assert { ?app tt:opponentRatingAdjusted (base * 0.75) } .
 
 r:unadjustedOpponentRating a r:Rule ;
   r:when {
-    ?app tt:opponent ?opp .
+    ?app tt:player ?player ; tt:opponent ?opp .
     { FILTER NOT EXISTS { ?player tt:gender tt:Male . ?opp tt:gender tt:Female . } }
     ?opp tt:rating ?base .
   } ;
@@ -228,7 +228,103 @@ the opponent female, per the spec's example (`4425 = 5900 * 0.75`). Both genders
 must be stated: an unstated gender on either side resolves to the unadjusted
 branch, which is what the `FILTER NOT EXISTS` guard of `r:unadjustedOpponentRating`
 decides. The reverse case (female player vs male opponent) is not adjusted, per the
-spec text.
+spec text. The player joins through the appearance (`tt:player`) in both branches,
+so the pair the rule decides is the appearance's own pair rather than any pairing
+the document carries.
+
+### 4.6 Matchday scoring (§3–§6 of the scoring spec)
+
+`scoring.matchday` scores one player's matchday end to end. It reads an
+open-world document — an appearance carries what the source states and nothing
+more — and derives the facts `queries/matchday-breakdown.rq` reports:
+
+| Rule | Derives |
+| --- | --- |
+| `r:adjustedOpponentRating`, `r:unadjustedOpponentRating`, `r:ratingMultiplier` | `tt:opponentRatingAdjusted`, `tt:ratingRatio`, `r:multiplier` (§4.4–§4.5) |
+| `r:floorMultiplier` | the floor `r:multiplier` for a singles appearance whose source names no opponent rating |
+| `r:basePointsB2Win` … `r:basePointsD2Loss` | `r:basePoints`, ten rules — one per band and outcome, the tier read from the appearance's competition |
+| `r:awayMultiplier` / `r:homeMultiplier`, `r:comebackMultiplier` / `r:quietComebackMultiplier`, `r:deciderMultiplier` / `r:quietDeciderMultiplier` | the contextual `r:awayMultiplier`, `r:comebackMultiplier`, `r:deciderMultiplier`, each a positive rule and a default rule guarded by `FILTER NOT EXISTS` |
+| `r:singlesPoints`, `r:doublesPoints` | `r:points`, the composed appearance points |
+| `r:pointsStored` | `r:pointsStored`, the four-decimal storage value |
+| `r:teamWinBonus` / `r:noTeamWinBonus`, `r:teamWinBonusStored` | the team victory bonus for the matchday |
+| `r:doubletBonus`, `r:doubletBonusStored` | the individual doublet bonus |
+| `r:matchdayPoints`, `r:matchdayPointsStored` | the summed matchday points and their stored value |
+| `r:yearOpeningMatchday` | `r:excluded true` on the year's opening matchday |
+
+The tier joins through the appearance — `?app tt:inCompetition/tt:divisionTier
+?tier` — because the competition an appearance was contested in is a property of
+that appearance, and the shapes stay open on which properties a node carries. The
+multipliers compose in the order the spec spells them, one infix assignment per
+step, so a chained rule holds the same value the engine's f64 chain holds:
+
+```n3
+r:singlesPoints a rule:Rule ;
+  r:when {
+    ?app tt:played true ; tt:appearanceKind tt:Singles ;
+         r:basePoints ?base ; r:awayMultiplier ?away ; r:multiplier ?rating ;
+         r:comebackMultiplier ?comeback ; r:deciderMultiplier ?decider .
+    ?base * ?away = (step1) .
+    ?step1 * ?rating = (step2) .
+    ?step2 * ?comeback = (step3) .
+    ?step3 * ?decider = (points) .
+  } ;
+  r:assert { ?app r:points ?points } .
+```
+
+Storage rounds where the spec rounds it — the scaled value through
+`math:rounded`, which breaks a half away from zero exactly where a non-negative
+score is stored:
+
+```n3
+r:pointsStored a rule:Rule ;
+  r:when {
+    ?app r:points ?points .
+    ?points * 10000 = (scaled) .
+    ?scaled math:rounded ?stored .
+  } ;
+  r:assert { ?app r:pointsStored ?stored } .
+```
+
+The bonuses aggregate. The doublet counts the singles wins of the matchday and
+expresses the threshold in the `SELECT` itself, so one rule derives the value
+every player carries — including the zero a matchday without a doublet reports:
+
+```n3
+r:doubletBonus a rule:Rule ;
+  r:when {
+    { SELECT ?md (COUNT(DISTINCT ?win) AS ?n) (IF(COUNT(DISTINCT ?win) = 2, 2.0, 0.0) AS ?bonus) WHERE {
+        ?md a tt:Matchday .
+        OPTIONAL { ?win tt:matchday ?md ; tt:appearanceKind tt:Singles ;
+                   tt:outcome tt:Win ; tt:played true . }
+      } GROUP BY ?md }
+  } ;
+  r:assert { ?md r:doubletBonus ?bonus } .
+```
+
+The matchday points sum with `COALESCE(SUM(?points), 0)`, because a SPARQL
+aggregate over a matchday whose appearances scored nothing answers an unbound
+`SUM` where the engine reports zero. The team victory flag sits on the typed
+matchday node and every aggregate keys off that node, so a matchday the player
+contested nothing in still scores its bonuses.
+
+The year's opening week reaches for a fact a pattern cannot name: "no earlier
+date inside the same calendar year". The rule therefore authors its whole
+question as a SPARQL `SELECT`, where `FILTER NOT EXISTS` and `YEAR()` are
+available, and the earlier dates of the calendar arrive as untyped dated nodes:
+
+```n3
+r:yearOpeningMatchday a rule:Rule ;
+  r:when {
+    { SELECT ?md WHERE {
+        ?md a tt:Matchday ; tt:scheduledDate ?day .
+        FILTER NOT EXISTS {
+          ?earlier tt:scheduledDate ?before .
+          FILTER(?before < ?day && YEAR(?before) = YEAR(?day))
+        }
+      } }
+  } ;
+  r:assert { ?md r:excluded true } .
+```
 
 ## 5. Auction rules (strict concurrency)
 
@@ -355,3 +451,29 @@ aggregation — a matchday score into a month total into a season total — sett
 in one evaluation. The engine hands the certificate back untouched so a
 separate process can re-check it, and the verdict, the rules that fired, and the
 violations travel with it as the rule traces §8 reports.
+
+### 9.1 Scoring parity: the rules and the engine agree
+
+An entry point that computes rather than validates is only trustworthy when a
+second implementation decides the same values, so `scoring.matchday` is decided
+against the Rust engine of `fantatt-scoring` on identical inputs
+(docs/23-scoring-engine.md §Tests). The suite at
+`crates/fantatt-scoring/tests/parity.rs` converts each case to the open-world
+Turtle document the rules read, decides it through the entry point, re-checks the
+certificate of each derivation, and asserts:
+
+- every appearance's `r:pointsStored` equals the engine's stored points for the
+  same appearance, exactly — one appearance is one arithmetic step, so the two
+  hold the same value;
+- the bonuses and the matchday's stored points equal the engine's, with a
+  tolerance of one ten-thousandth on the summed total, because the rules sum
+  appearance points as exact decimals while the engine accumulates f64: a
+  matchday total landing exactly on a half-way ten-thousandth is the same real
+  number accumulated in a different order, and a one-unit difference never
+  moves a displayed tenth;
+- the exclusion the rules derive equals the engine's week-one verdict, and the
+  points a matchday contributes follow it.
+
+The golden set covers every recorded boundary case and the generated set covers
+the combinations a case does not name — unstated ratings, unstated genders, and
+a matchday nothing was contested in.
