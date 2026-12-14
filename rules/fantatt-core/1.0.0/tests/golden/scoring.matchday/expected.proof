@@ -1,11 +1,39 @@
-# why: one appearance against a female opponent keeps the rating floor and one
-# against a male opponent lifts its multiplier, so the matchday's adjusted
-# ratings and rating multipliers are the six facts below
-# (docs/05-scoring-spec.md §2.1 and §2.2). No check fails, so the case decides
-# checked (docs/04-reasoning-rules.md §9).
+# why: the matchday scores two singles wins, one doubles win, and carries the
+# team win and the individual doublet, so the base points, every contextual
+# multiplier, the appearance points, and the stored matchday facts below are
+# the rules' derivation (docs/05-scoring-spec.md §3–§6). The season's calendar
+# holds an earlier 2026 date, so no week-one exclusion fires and the case
+# decides checked (docs/04-reasoning-rules.md §9).
 verdict: checked
 rules-fired:
   - scoring.matchday.adjustedOpponentRating
   - scoring.matchday.unadjustedOpponentRating
   - scoring.matchday.ratingMultiplier
+  - scoring.matchday.floorMultiplier
+  - scoring.matchday.basePointsB2Win
+  - scoring.matchday.basePointsB2Loss
+  - scoring.matchday.basePointsC1Win
+  - scoring.matchday.basePointsC1Loss
+  - scoring.matchday.basePointsC2Win
+  - scoring.matchday.basePointsC2Loss
+  - scoring.matchday.basePointsD1Win
+  - scoring.matchday.basePointsD1Loss
+  - scoring.matchday.basePointsD2Win
+  - scoring.matchday.basePointsD2Loss
+  - scoring.matchday.awayMultiplier
+  - scoring.matchday.homeMultiplier
+  - scoring.matchday.comebackMultiplier
+  - scoring.matchday.quietComebackMultiplier
+  - scoring.matchday.deciderMultiplier
+  - scoring.matchday.quietDeciderMultiplier
+  - scoring.matchday.singlesPoints
+  - scoring.matchday.doublesPoints
+  - scoring.matchday.pointsStored
+  - scoring.matchday.teamWinBonus
+  - scoring.matchday.noTeamWinBonus
+  - scoring.matchday.teamWinBonusStored
+  - scoring.matchday.doubletBonus
+  - scoring.matchday.doubletBonusStored
+  - scoring.matchday.matchdayPoints
+  - scoring.matchday.matchdayPointsStored
 violations: []

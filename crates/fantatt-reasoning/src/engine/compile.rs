@@ -864,6 +864,45 @@ r:squadSize a rule:Rule ;
   r:violation r:E_RosterSize .
 "#;
 
+    const STORAGE: &str = r#"@prefix tt: <https://fantatt.org/ontology/tt#> .
+@prefix r:  <https://fantatt.org/rules/scoring/1.0.0#> .
+@prefix rule: <https://fantatt.org/rules/> .
+
+r:pointsStored a rule:Rule ;
+  r:when {
+    ?app r:points ?points .
+    ?points * 10000 = (scaled) .
+    ?scaled math:rounded ?stored .
+  } ;
+  r:assert { ?app r:pointsStored ?stored } .
+
+r:noTeamWinBonus a rule:Rule ;
+  r:when {
+    ?md a tt:Matchday .
+    { FILTER NOT EXISTS { ?md tt:isTeamWin true } }
+  } ;
+  r:assert { ?md r:teamWinBonus 0.0 } .
+
+r:matchdayPoints a rule:Rule ;
+  r:when {
+    { SELECT ?md (COALESCE(SUM(?points), 0) AS ?total) WHERE {
+        ?md a tt:Matchday .
+        OPTIONAL { ?app tt:matchday ?md . ?app r:points ?points }
+      } GROUP BY ?md }
+  } ;
+  r:assert { ?md r:matchdayPoints ?total } .
+
+r:doubletBonus a rule:Rule ;
+  r:when {
+    { SELECT ?md (COUNT(DISTINCT ?win) AS ?n) (IF(COUNT(DISTINCT ?win) = 2, 2.0, 0.0) AS ?bonus) WHERE {
+        ?md a tt:Matchday .
+        OPTIONAL { ?win tt:matchday ?md ; tt:appearanceKind tt:Singles ;
+                   tt:outcome tt:Win ; tt:played true . }
+      } GROUP BY ?md }
+  } ;
+  r:assert { ?md r:doubletBonus ?bonus } .
+"#;
+
     fn rules(text: &str) -> Vec<String> {
         let book = super::super::book::read_book("case", text).expect("book");
         let program = Program::compile(&book, "").expect("program");
@@ -927,6 +966,45 @@ r:squadSize a rule:Rule ;
         assert_eq!(
             rules[1],
             "{ ?row r:squadSizeSquad ?squad . ?row r:squadSizeN ?n . ?n math:notEqualTo 15 } => { ?squad r:violation [ r:code r:E_RosterSize ; r:rule \"case.squadSize\" ] } ."
+        );
+    }
+
+    #[test]
+    fn a_rounding_assignment_scales_and_rounds_in_the_premise() {
+        let rules = rules(STORAGE);
+        assert_eq!(
+            rules[0],
+            "{ ?app r:points ?points . (?points 10000) math:product ?scaled . ?scaled math:rounded ?stored } => { ?app r:pointsStored ?stored } ."
+        );
+    }
+
+    #[test]
+    fn a_default_rule_guards_on_the_absent_fact_without_a_violation() {
+        let rules = rules(STORAGE);
+        let default = &rules[1];
+        assert!(default.contains("log:notIncludes"), "{default}");
+        assert!(
+            default.ends_with("=> { ?md r:teamWinBonus 0.0 } ."),
+            "{default}"
+        );
+        assert_eq!(rules.len(), 4, "{rules:#?}");
+    }
+
+    #[test]
+    fn an_aggregate_sum_reads_its_rows_as_evidence() {
+        let rules = rules(STORAGE);
+        assert_eq!(
+            rules[2],
+            "{ ?row r:matchdayPointsMd ?md . ?row r:matchdayPointsTotal ?total } => { ?md r:matchdayPoints ?total } ."
+        );
+    }
+
+    #[test]
+    fn a_bridged_expression_binds_the_value_the_rule_asserts() {
+        let rules = rules(STORAGE);
+        assert_eq!(
+            rules[3],
+            "{ ?row r:doubletBonusMd ?md . ?row r:doubletBonusBonus ?bonus } => { ?md r:doubletBonus ?bonus } ."
         );
     }
 

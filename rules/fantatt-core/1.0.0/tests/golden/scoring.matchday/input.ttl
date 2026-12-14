@@ -1,16 +1,53 @@
-# why: two singles appearances, one against a female opponent inside the rating
-# adjustment rule and one without it, so both branches of the multiplier chain
-# are covered (docs/05-scoring-spec.md §2.1 and §2.2).
+# why: one matchday with a singles win against a female opponent inside the
+# rating adjustment, a singles win the ratio lifts, a lost singles appearance
+# that keeps its base loss points and drops the comeback factor, and a doubles
+# win: the base points, every contextual multiplier, both bonuses, and the
+# stored four-decimal facts of docs/05-scoring-spec.md §3–§6.
 @prefix tt: <https://fantatt.org/ontology/tt#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://fantatt.org/data/player/8f2a> a tt:Player ; tt:gender tt:Male ; tt:rating 4070 .
 <https://fantatt.org/data/player/k0z1> a tt:Player ; tt:gender tt:Female ; tt:rating 5900 .
-<https://fantatt.org/data/player/q7w2> a tt:Player ; tt:gender tt:Male ; tt:rating 4070 .
-<https://fantatt.org/data/player/m4x9> a tt:Player ; tt:gender tt:Male ; tt:rating 5200 .
+<https://fantatt.org/data/player/m4x9> a tt:Player ; tt:gender tt:Male ; tt:rating 4847 .
+<https://fantatt.org/data/player/q7w2> a tt:Player ; tt:gender tt:Male ; tt:rating 4000 .
 
-<https://fantatt.org/data/appearance/1> a tt:PlayerAppearance ; tt:appearanceKind tt:Singles ;
-  tt:player <https://fantatt.org/data/player/8f2a> ; tt:opponent <https://fantatt.org/data/player/k0z1> ;
-  tt:setsWon 3 ; tt:setsLost 2 ; tt:isAway true .
-<https://fantatt.org/data/appearance/2> a tt:PlayerAppearance ; tt:appearanceKind tt:Singles ;
-  tt:player <https://fantatt.org/data/player/q7w2> ; tt:opponent <https://fantatt.org/data/player/m4x9> ;
-  tt:setsWon 2 ; tt:setsLost 3 ; tt:isAway false .
+<https://fantatt.org/data/competition/d1> a tt:Competition ; tt:divisionTier tt:D1 .
+<https://fantatt.org/data/competition/c2> a tt:Competition ; tt:divisionTier tt:C2 .
+<https://fantatt.org/data/competition/b2> a tt:Competition ; tt:divisionTier tt:B2 .
+
+<https://fantatt.org/data/matchday/1> a tt:Matchday ; tt:number 1 ;
+  tt:scheduledDate "2026-09-26"^^xsd:date ; tt:isTeamWin true .
+<https://fantatt.org/data/matchday/2> tt:scheduledDate "2026-01-10"^^xsd:date .
+
+<https://fantatt.org/data/appearance/1> a tt:PlayerAppearance ;
+  tt:player <https://fantatt.org/data/player/8f2a> ;
+  tt:opponent <https://fantatt.org/data/player/k0z1> ;
+  tt:matchday <https://fantatt.org/data/matchday/1> ;
+  tt:inCompetition <https://fantatt.org/data/competition/d1> ;
+  tt:appearanceKind tt:Singles ; tt:played true ; tt:outcome tt:Win ;
+  tt:setsWon 3 ; tt:setsLost 1 ; tt:isAway true ; tt:isComeback true ;
+  tt:isDecider true .
+<https://fantatt.org/data/appearance/2> a tt:PlayerAppearance ;
+  tt:player <https://fantatt.org/data/player/8f2a> ;
+  tt:opponent <https://fantatt.org/data/player/m4x9> ;
+  tt:matchday <https://fantatt.org/data/matchday/1> ;
+  tt:inCompetition <https://fantatt.org/data/competition/d1> ;
+  tt:appearanceKind tt:Singles ; tt:played true ; tt:outcome tt:Win ;
+  tt:setsWon 3 ; tt:setsLost 2 ; tt:isAway false ; tt:isComeback false ;
+  tt:isDecider false .
+<https://fantatt.org/data/appearance/3> a tt:PlayerAppearance ;
+  tt:player <https://fantatt.org/data/player/8f2a> ;
+  tt:opponent <https://fantatt.org/data/player/q7w2> ;
+  tt:matchday <https://fantatt.org/data/matchday/1> ;
+  tt:inCompetition <https://fantatt.org/data/competition/c2> ;
+  tt:appearanceKind tt:Singles ; tt:played true ; tt:outcome tt:Loss ;
+  tt:setsWon 1 ; tt:setsLost 3 ; tt:isAway false ; tt:isComeback true ;
+  tt:isDecider true .
+<https://fantatt.org/data/appearance/4> a tt:PlayerAppearance ;
+  tt:player <https://fantatt.org/data/player/8f2a> ;
+  tt:opponent <https://fantatt.org/data/player/q7w2> ;
+  tt:matchday <https://fantatt.org/data/matchday/1> ;
+  tt:inCompetition <https://fantatt.org/data/competition/b2> ;
+  tt:appearanceKind tt:Doubles ; tt:played true ; tt:outcome tt:Win ;
+  tt:setsWon 3 ; tt:setsLost 1 ; tt:isAway true ; tt:isComeback true ;
+  tt:isDecider true .

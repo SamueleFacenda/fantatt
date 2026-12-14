@@ -1,11 +1,24 @@
-# why: 5900 * 0.75 = 4425 and (4425 - 4070) / 400 = 0.8875, so the first
-# appearance keeps the floor multiplier; the second appearance faces a male
-# opponent, keeps 5200 unadjusted, and its ratio of 2.825 lifts the multiplier
-# (docs/05-scoring-spec.md §2.1 and §2.2).
+# why: the female opponent's rating adjusts to 4425 and its ratio of 0.8875
+# keeps the floor, so the away comeback decider win scores 16.224; the lifted
+# ratio of 1.9425 scores 15.54; the lost appearance keeps its two base loss
+# points and drops the comeback factor; the doubles win halves its away
+# comeback base of 15 (docs/05-scoring-spec.md §3–§6).
 @prefix tt: <https://fantatt.org/ontology/tt#> .
 @prefix r:  <https://fantatt.org/rules/scoring/1.0.0#> .
 
 <https://fantatt.org/data/appearance/1> tt:opponentRatingAdjusted 4425 ; tt:ratingRatio 0.8875 ;
-  r:multiplier 1.0 .
-<https://fantatt.org/data/appearance/2> tt:opponentRatingAdjusted 5200 ; tt:ratingRatio 2.825 ;
-  r:multiplier 2.825 .
+  r:multiplier 1.0 ; r:basePoints 8 ; r:awayMultiplier 1.2 ; r:comebackMultiplier 1.3 ;
+  r:deciderMultiplier 1.3 ; r:points 16.224 ; r:pointsStored 162240 .
+<https://fantatt.org/data/appearance/2> tt:opponentRatingAdjusted 4847 ; tt:ratingRatio 1.9425 ;
+  r:multiplier 1.9425 ; r:basePoints 8 ; r:awayMultiplier 1.0 ; r:comebackMultiplier 1.0 ;
+  r:deciderMultiplier 1.0 ; r:points 15.54 ; r:pointsStored 155400 .
+<https://fantatt.org/data/appearance/3> tt:opponentRatingAdjusted 4000 ; tt:ratingRatio -0.175 ;
+  r:multiplier 1.0 ; r:basePoints 2 ; r:awayMultiplier 1.0 ; r:comebackMultiplier 1.0 ;
+  r:deciderMultiplier 1.0 ; r:points 2 ; r:pointsStored 20000 .
+<https://fantatt.org/data/appearance/4> tt:opponentRatingAdjusted 4000 ;
+  r:basePoints 15 ; r:awayMultiplier 1.2 ; r:comebackMultiplier 1.3 ;
+  r:deciderMultiplier 1.0 ; r:points 11.700000000000001 ; r:pointsStored 117000 .
+
+<https://fantatt.org/data/matchday/1> r:teamWinBonus 3.0 ; r:teamWinBonusStored 30000 ;
+  r:doubletBonus 2.0 ; r:doubletBonusStored 20000 ; r:matchdayPoints 45.464000000000001 ;
+  r:matchdayPointsStored 504640 .
