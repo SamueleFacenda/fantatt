@@ -1,16 +1,10 @@
 use serde::{Deserialize, Serialize};
 use time::Date;
 
+use crate::authz::Role;
 use crate::error::DomainError;
 use crate::ids::Identifier;
 use crate::money::Money;
-
-/// What a member may do inside a league.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-pub enum MembershipRole {
-    Owner,
-    Manager,
-}
 
 /// Lifecycle of a membership.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -25,19 +19,19 @@ pub enum MembershipState {
 pub struct Membership {
     league_id: Identifier,
     manager_id: Identifier,
-    role: MembershipRole,
+    role: Role,
     joined_at: Date,
     remaining_budget: Money,
     state: MembershipState,
 }
 
 impl Membership {
-    /// The league creator's membership.
+    /// The league creator's membership, which carries the league admin role.
     pub fn owner(league_id: Identifier, manager_id: Identifier, starting_budget: Money) -> Self {
         Self {
             league_id,
             manager_id,
-            role: MembershipRole::Owner,
+            role: Role::LeagueAdmin,
             joined_at: Membership::epoch(),
             remaining_budget: starting_budget,
             state: MembershipState::Active,
@@ -49,11 +43,16 @@ impl Membership {
         Self {
             league_id,
             manager_id,
-            role: MembershipRole::Manager,
+            role: Role::Manager,
             joined_at: Membership::epoch(),
             remaining_budget: starting_budget,
             state: MembershipState::Active,
         }
+    }
+
+    /// Moves a member to another role inside the same league.
+    pub fn set_role(&mut self, role: Role) {
+        self.role = role;
     }
 
     fn epoch() -> Date {
@@ -68,7 +67,7 @@ impl Membership {
         &self.manager_id
     }
 
-    pub fn role(&self) -> MembershipRole {
+    pub fn role(&self) -> Role {
         self.role
     }
 
@@ -148,8 +147,17 @@ mod tests {
     #[test]
     fn owner_membership_starts_with_the_full_budget() {
         let membership = membership();
-        assert_eq!(membership.role(), MembershipRole::Owner);
+        assert_eq!(membership.role(), Role::LeagueAdmin);
         assert_eq!(membership.remaining_budget(), &money(1000));
+    }
+
+    #[test]
+    fn a_role_change_moves_the_member() {
+        let mut membership = membership();
+        membership.set_role(Role::Manager);
+        assert_eq!(membership.role(), Role::Manager);
+        membership.set_role(Role::Collaborator);
+        assert_eq!(membership.role(), Role::Collaborator);
     }
 
     #[test]
@@ -159,7 +167,7 @@ mod tests {
             id(DomainPrefix::User, 'C'),
             money(500),
         );
-        assert_eq!(membership.role(), MembershipRole::Manager);
+        assert_eq!(membership.role(), Role::Manager);
         assert_eq!(membership.state(), MembershipState::Active);
         assert_eq!(membership.league_id(), &id(DomainPrefix::League, 'A'));
         assert_eq!(membership.manager_id(), &id(DomainPrefix::User, 'C'));
