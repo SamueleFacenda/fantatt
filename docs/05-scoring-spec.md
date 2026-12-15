@@ -158,10 +158,13 @@ directly. Inputs:
 | Depth | quality of bench alternatives at the same tier | few alternatives → expensive |
 | League scarcity | players at that tier owned by rivals (exclusive mode) | scarce → expensive |
 
-Normalisation to the league's starting budget is configurable per league so a
-budget of 1000 and a budget of 10000 both produce meaningful prices. The formula
-lives in a versioned rule bundle too, so a cost-model change is explicit and
-re-derivable.
+Normalisation to the league's starting budget is per league, so a budget of 1000
+and a budget of 10000 both produce meaningful prices. The formula — the
+sub-index functions, the weights, the composite, the rounding, and a worked
+example — is the cost index specification of docs/24-cost-index.md, and it lives
+in the `cost.index` entry point of the `fantatt-core` bundle, so a cost-model
+change addresses a new ruleset version and every published price names the rules
+that produced it.
 
 ## 11. Standings
 

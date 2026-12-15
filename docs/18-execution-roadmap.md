@@ -228,7 +228,7 @@ Follow-up goals SA-1 filed, with detail in [audits/SA-1.md](audits/SA-1.md):
 ### G2.3 — Cost index
 
 - **Outcome**: a versioned, reproducible salary estimate exists for every player in every league.
-- **Build**: cost index computation over the nine inputs (rating, tier, form, difficulty, schedule, availability, depth, league scarcity) normalized to the league budget, emitted as a versioned rule bundle entrypoint; recompute job in `fantatt-jobs`.
+- **Build**: cost index computation over the eight inputs (rating, tier, form, difficulty, schedule, availability, depth, league scarcity) normalized to the league budget, emitted as a versioned rule bundle entrypoint; recompute job in `fantatt-jobs`.
 - **Verify**: golden tests on fixture inputs; determinism (same inputs → identical 4-decimal costs); recompute job idempotence test; rulesetVersion recorded with every published index.
 - **Depends**: G2.1, G1.10
 
@@ -538,4 +538,5 @@ Each risk in 17-risks.md maps to goals that retire it, and is re-checked at each
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-15 | G2.3 wording corrected to the eight inputs docs/05-scoring-spec.md §10 defines; the formula the goal builds is documented in docs/24-cost-index.md | The goal card said "nine inputs" while the spec table and the parenthetical list both name eight; the spec is authoritative and the correction is recorded here rather than silently editing the goal |
 | 2026-11-11 | Roadmap created: docs/16-roadmap.md phases decomposed into 54 atomic goals (G0.1–G5.8) plus three security and three quality audits; auction mode moved from Phase 3 to a deferred Phase 5 epic | Client instruction: exclusive ownership mode is low priority to be built later, while its technical requirements stay unchanged |
