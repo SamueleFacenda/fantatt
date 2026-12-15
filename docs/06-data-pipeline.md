@@ -282,6 +282,7 @@ standings. Each derivation is a named-graph commit (see `04-reasoning-rules.md`)
 | Tabellone fetch | 10 min | Only for tournaments in progress |
 | Classifica import | Daily | Ratings change slowly |
 | Player reconcile | On demand + daily | Review queue |
+| Cost recompute | On demand | Republishes one league's cost index from the read model; idempotent (docs/24-cost-index.md §7) |
 | Full backfill | Manual | Admin-triggered, rate-limited |
 
 `tokio-cron-scheduler` (0.15.1) drives cadence. Job state lives in Postgres so a
