@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO fantatt.slots (slot_id, squad_id, tier, position, is_bench, player_id) VALUES ($1, $2, $3, 0, false, (SELECT player_id FROM fantatt.players WHERE full_name = $4))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c4a3fa46aa18598ae1297081ac9e86028d609a4b6cbfb5bb43488629c7ed98da"
+}

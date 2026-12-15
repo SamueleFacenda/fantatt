@@ -51,7 +51,7 @@ rules/<rulesetName>/<semver>/
 # manifest.toml
 name = "fantatt-core"
 version = "1.4.0"
-entrypoints = ["roster.validate", "scoring.matchday", "auction.bid", "settle.standings"]
+entrypoints = ["roster.validate", "scoring.matchday", "cost.index", "auction.bid", "settle.standings"]
 artifacts = ["shapes"]
 requires = ["tt-ontology@1.0.0"]
 evidence = { source = "git", commit = "…", spec = "docs/05-scoring-spec.md §3" }
@@ -325,6 +325,67 @@ r:yearOpeningMatchday a rule:Rule ;
   } ;
   r:assert { ?md r:excluded true } .
 ```
+
+### 4.7 Player cost index
+
+`cost.index` prices one player inside one league. It reads the facts the
+recompute job assembles — the rating, the active tier, the window aggregates,
+the pool counts, and the bounds the document carries — and derives the facts of
+docs/24-cost-index.md:
+
+| Rule | Derives |
+| --- | --- |
+| `r:ratingIndex` | the rating sub-index, the rating band the bounds name |
+| `r:tierIndex` | the tier sub-index, the tier read through `tt:playsIn/tt:divisionTier/tt:tierOrder` |
+| `r:difficultyIndex` | the difficulty sub-index, inverted so harder opposition prices cheaper |
+| `r:scheduleIndex` | the schedule sub-index, from the average opponent tier order |
+| `r:depthIndex` | the depth sub-index, inverted so a thin bench prices dear |
+| `r:scarcityIndex` | the scarcity sub-index, the rival-owned share of the ceiling |
+| `r:compositeCost` | the weighted composite, the price, and the four-decimal stored cost |
+
+The bounds are document facts (`r:ratingFloor`, `r:ratingCeiling`, `r:tierFloor`,
+`r:tierCeiling`, `r:alternativesCeiling`, `r:rivalsCeiling`), so a changed bound
+is a changed document. The weights and the composition are the rules' own
+constants. Each sub-index is one subtraction and one division over the bounds,
+and the composite chains one infix assignment per step — the weights, the sum,
+the price, and the scaled value rounded through `math:rounded` at storage:
+
+```n3
+r:compositeCost a rule:Rule ;
+  r:when {
+    ?p r:pricedIn ?league ; r:ratingIndex ?ratingIndex ; r:tierIndex ?tierIndex ;
+       r:recentWinRate ?winRate ; r:difficultyIndex ?difficultyIndex ;
+       r:scheduleIndex ?scheduleIndex ; r:availability ?availability ;
+       r:depthIndex ?depthIndex ; r:scarcityIndex ?scarcityIndex .
+    ?league tt:startingBudget ?budget .
+    ?ratingIndex * 0.25 = (w1) .
+    ?tierIndex * 0.15 = (w2) .
+    ?winRate * 0.10 = (w3) .
+    ?difficultyIndex * 0.10 = (w4) .
+    ?scheduleIndex * 0.05 = (w5) .
+    ?availability * 0.10 = (w6) .
+    ?depthIndex * 0.10 = (w7) .
+    ?scarcityIndex * 0.15 = (w8) .
+    ?w1 + ?w2 = (s1) .
+    ?s1 + ?w3 = (s2) .
+    ?s2 + ?w4 = (s3) .
+    ?s3 + ?w5 = (s4) .
+    ?s4 + ?w6 = (s5) .
+    ?s5 + ?w7 = (s6) .
+    ?s6 + ?w8 = (composite) .
+    ?composite * ?budget = (cost) .
+    ?cost * 10000 = (scaled) .
+    ?scaled math:rounded ?stored .
+  } ;
+  r:assert { ?p r:composite ?composite ; r:cost ?cost ; r:costStored ?stored } .
+```
+
+An inverted sub-index subtracts inside the bounds rather than negating after:
+`(tierCeiling - order) / (tierCeiling - tierFloor)`. The valuation carries no
+check and reports no violation — a cost index derives, it does not validate —
+and the derivation is pure, so the recompute job republishes the same stored
+value from the same inputs and names the ruleset version of every published row
+(docs/24-cost-index.md §6 and §7).
 
 ## 5. Auction rules (strict concurrency)
 

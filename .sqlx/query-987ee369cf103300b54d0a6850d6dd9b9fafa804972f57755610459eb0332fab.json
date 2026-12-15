@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT budget_minor, ownership_mode\n         FROM fantatt.leagues\n         WHERE league_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "budget_minor",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "budget_minor"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "ownership_mode",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "ownership_mode"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "987ee369cf103300b54d0a6850d6dd9b9fafa804972f57755610459eb0332fab"
+}

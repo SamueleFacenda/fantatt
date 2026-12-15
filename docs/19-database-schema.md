@@ -51,6 +51,7 @@ tests need no service, container, or network port.
 | Identity | `players`, `player_ratings`, `identity_aliases`, `identity_ambiguity_queue` | Ratings are bitemporal; ambiguous identities are queued, never auto-merged. `players.gender` is nullable: a FITET surface states a gender only where a ranking section or an athlete sheet does, so the reconciliation path (which creates players from classification entries that always carry SESSO) keeps the value while the fixture seed carries the stated absence |
 | Competitions | `teams`, `competitions`, `matchdays`, `ties`, `appearances` | `appearances` is the input surface of the scoring engine (INV-13) |
 | Leagues | `leagues`, `memberships`, `squads`, `slots`, `submissions` | `submissions` stores the rule trace and proof reference of each commit |
+| Derived | `cost_index` | One published price per player per league; each row names the ruleset version and the derivation commit that produced it (G2.3) |
 | Auctions | `lots`, `offers`, `bids` | Placeholders until G5.2 refines the aggregates |
 | Tournaments | `tournaments`, `predictions` | Bracket shape lives in `tournaments.bracket` (G1.11 fills it) |
 | Ingest | `ingest_ledger`, `ingest_jobs`, `quarantine` | Ledger is keyed by `(source, source_id, content_hash)`; documents that violate SHACL shapes are parked, never repaired |

@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO fantatt.cost_index (cost_id, player_id, league_id, cost_stored, ruleset_version, derivation_commit) VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT (player_id, league_id) DO UPDATE SET cost_stored = EXCLUDED.cost_stored, ruleset_version = EXCLUDED.ruleset_version, derivation_commit = EXCLUDED.derivation_commit, computed_at = now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Int8",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f8e5fba6e5c8cdf4cbf5d8b8058b1c18d914442ef4a83e274551a8e259312100"
+}

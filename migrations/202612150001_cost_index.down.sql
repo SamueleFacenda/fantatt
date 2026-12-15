@@ -1,0 +1,1 @@
+DROP TABLE fantatt.cost_index;

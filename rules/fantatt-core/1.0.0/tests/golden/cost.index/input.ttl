@@ -1,0 +1,25 @@
+# why: one player priced inside one league: a C1 player rated 4070 whose window
+# holds three won of five played appearances, an average opponent rating of
+# 4070 and an average opponent tier order of 2.2, four of five scheduled
+# appearances played, four pool alternatives at the tier, two rival-owned
+# players, and a starting budget of 10000 (docs/24-cost-index.md §5).
+@prefix tt: <https://fantatt.org/ontology/tt#> .
+@prefix r:  <https://fantatt.org/rules/cost/1.0.0#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fantatt.org/data/league/g1> a tt:League ; tt:startingBudget 10000 .
+
+<https://fantatt.org/data/competition/c1> a tt:Competition ; tt:divisionTier tt:C1 .
+tt:C1 tt:tierOrder 2 .
+
+<https://fantatt.org/data/cost/bounds> a r:CostBounds ;
+  r:ratingFloor 1000 ; r:ratingCeiling 5000 ;
+  r:tierFloor 1 ; r:tierCeiling 5 ;
+  r:alternativesCeiling 10 ; r:rivalsCeiling 10 .
+
+<https://fantatt.org/data/player/cst1> a tt:Player ; tt:rating 4070 ;
+  tt:playsIn <https://fantatt.org/data/competition/c1> ;
+  r:recentWinRate 0.6 ; r:averageOpponentRating 4070 ;
+  r:averageOpponentTierOrder 2.2 ; r:availability 0.8 ;
+  r:sameTierAlternatives 4 ; r:ownedRivalsAtTier 2 ;
+  r:pricedIn <https://fantatt.org/data/league/g1> .

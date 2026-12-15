@@ -1,0 +1,12 @@
+# why: the C1 player rated 4070: the rating, tier, difficulty, schedule, depth,
+# and scarcity sub-indices compose to the composite 0.572625, which prices the
+# player at 5726.25 of the 10000 budget, stored as 57262500 ten-thousandths
+# (docs/24-cost-index.md §5).
+@prefix tt: <https://fantatt.org/ontology/tt#> .
+@prefix r:  <https://fantatt.org/rules/cost/1.0.0#> .
+
+<https://fantatt.org/data/player/cst1> r:ratingIndex 0.7675 ; r:tierIndex 0.75 ;
+  r:difficultyIndex 0.2325 ; r:scheduleIndex 0.30000000000000004 ;
+  r:depthIndex 0.6 ; r:scarcityIndex 0.2 ;
+  r:composite 0.5726249999999999 ; r:cost 5726.249999999999 ;
+  r:costStored 57262500 .

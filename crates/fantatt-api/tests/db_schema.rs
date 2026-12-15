@@ -4,11 +4,12 @@ use fantatt_test_support::TestDatabase;
 
 const ULID_ALPHABET: &[u8] = b"0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
-const EXPECTED_TABLES: [&str; 29] = [
+const EXPECTED_TABLES: [&str; 30] = [
     "fantatt.appearances",
     "fantatt.audit_log",
     "fantatt.bids",
     "fantatt.competitions",
+    "fantatt.cost_index",
     "fantatt.credentials",
     "fantatt.identity_aliases",
     "fantatt.identity_ambiguity_queue",
@@ -286,7 +287,7 @@ async fn migrate_revert_migrate_round_trip() {
     fantatt_test_support::migrate(database.pool())
         .await
         .expect("re-apply all migrations");
-    assert_version_count(database.pool(), 5).await;
+    assert_version_count(database.pool(), 6).await;
 }
 
 #[tokio::test]
