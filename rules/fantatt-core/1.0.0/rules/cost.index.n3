@@ -1,0 +1,109 @@
+# Player cost index (docs/04-reasoning-rules.md §4.7, the cost model of
+# docs/24-cost-index.md): each input maps to a unit sub-index over the bounds
+# the document carries, the weights compose the sub-indices into the composite,
+# and the league's starting budget prices the player, stored at the four
+# decimals of docs/05-scoring-spec.md §9.
+@prefix tt: <https://fantatt.org/ontology/tt#> .
+@prefix r:  <https://fantatt.org/rules/cost/1.0.0#> .
+@prefix rule: <https://fantatt.org/rules/> .
+
+# the rating band: the player's rating between the floor and the ceiling the
+# document names
+r:ratingIndex a rule:Rule ;
+  r:when {
+    ?bounds a r:CostBounds ; r:ratingFloor ?floor ; r:ratingCeiling ?ceiling .
+    ?p tt:rating ?rating .
+    ?rating - ?floor = (head) .
+    ?ceiling - ?floor = (span) .
+    ?head / ?span = (index) .
+  } ;
+  r:assert { ?p r:ratingIndex ?index } .
+
+# the tier band: the player's active competition between the highest tier (B2,
+# order 1) and the lowest (D2, order 5), so a higher tier prices dear
+r:tierIndex a rule:Rule ;
+  r:when {
+    ?bounds a r:CostBounds ; r:tierFloor ?floor ; r:tierCeiling ?ceiling .
+    ?p tt:playsIn/tt:divisionTier/tt:tierOrder ?order .
+    ?ceiling - ?order = (head) .
+    ?ceiling - ?floor = (span) .
+    ?head / ?span = (index) .
+  } ;
+  r:assert { ?p r:tierIndex ?index } .
+
+# the difficulty band: the average opponent rating inverted, so harder
+# opposition prices cheaper
+r:difficultyIndex a rule:Rule ;
+  r:when {
+    ?bounds a r:CostBounds ; r:ratingFloor ?floor ; r:ratingCeiling ?ceiling .
+    ?p r:averageOpponentRating ?average .
+    ?ceiling - ?average = (head) .
+    ?ceiling - ?floor = (span) .
+    ?head / ?span = (index) .
+  } ;
+  r:assert { ?p r:difficultyIndex ?index } .
+
+# the schedule band: the average opponent tier order direct, so a tougher
+# weekly matchup prices cheaper
+r:scheduleIndex a rule:Rule ;
+  r:when {
+    ?bounds a r:CostBounds ; r:tierFloor ?floor ; r:tierCeiling ?ceiling .
+    ?p r:averageOpponentTierOrder ?average .
+    ?average - ?floor = (head) .
+    ?ceiling - ?floor = (span) .
+    ?head / ?span = (index) .
+  } ;
+  r:assert { ?p r:scheduleIndex ?index } .
+
+# the depth band: the alternatives at the player's tier inverted, so a thin
+# bench prices dear
+r:depthIndex a rule:Rule ;
+  r:when {
+    ?bounds a r:CostBounds ; r:alternativesCeiling ?ceiling .
+    ?p r:sameTierAlternatives ?alternatives .
+    ?ceiling - ?alternatives = (head) .
+    ?head / ?ceiling = (index) .
+  } ;
+  r:assert { ?p r:depthIndex ?index } .
+
+# the scarcity band: the rivals owning players at the tier, a share of the
+# ceiling
+r:scarcityIndex a rule:Rule ;
+  r:when {
+    ?bounds a r:CostBounds ; r:rivalsCeiling ?ceiling .
+    ?p r:ownedRivalsAtTier ?rivals .
+    ?rivals / ?ceiling = (index) .
+  } ;
+  r:assert { ?p r:scarcityIndex ?index } .
+
+# the composite and the price (docs/24-cost-index.md §3.2 and §3.3): the
+# weights sum to one, the price is the budget share the composite names, and
+# the scaled value rounds through math:rounded, which breaks a half away from
+# zero exactly where a non-negative cost is stored
+r:compositeCost a rule:Rule ;
+  r:when {
+    ?p r:pricedIn ?league ; r:ratingIndex ?ratingIndex ; r:tierIndex ?tierIndex ;
+       r:recentWinRate ?winRate ; r:difficultyIndex ?difficultyIndex ;
+       r:scheduleIndex ?scheduleIndex ; r:availability ?availability ;
+       r:depthIndex ?depthIndex ; r:scarcityIndex ?scarcityIndex .
+    ?league tt:startingBudget ?budget .
+    ?ratingIndex * 0.25 = (w1) .
+    ?tierIndex * 0.15 = (w2) .
+    ?winRate * 0.10 = (w3) .
+    ?difficultyIndex * 0.10 = (w4) .
+    ?scheduleIndex * 0.05 = (w5) .
+    ?availability * 0.10 = (w6) .
+    ?depthIndex * 0.10 = (w7) .
+    ?scarcityIndex * 0.15 = (w8) .
+    ?w1 + ?w2 = (s1) .
+    ?s1 + ?w3 = (s2) .
+    ?s2 + ?w4 = (s3) .
+    ?s3 + ?w5 = (s4) .
+    ?s4 + ?w6 = (s5) .
+    ?s5 + ?w7 = (s6) .
+    ?s6 + ?w8 = (composite) .
+    ?composite * ?budget = (cost) .
+    ?cost * 10000 = (scaled) .
+    ?scaled math:rounded ?stored .
+  } ;
+  r:assert { ?p r:composite ?composite ; r:cost ?cost ; r:costStored ?stored } .

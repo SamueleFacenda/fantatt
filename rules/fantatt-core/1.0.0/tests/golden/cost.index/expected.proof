@@ -1,0 +1,13 @@
+# why: every input the document states holds, so all seven rules fire — the six
+# sub-index rules and the composite the price is stored from — and the case
+# decides checked (docs/04-reasoning-rules.md §9).
+verdict: checked
+rules-fired:
+  - cost.index.ratingIndex
+  - cost.index.tierIndex
+  - cost.index.difficultyIndex
+  - cost.index.scheduleIndex
+  - cost.index.depthIndex
+  - cost.index.scarcityIndex
+  - cost.index.compositeCost
+violations: []

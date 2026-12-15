@@ -2,7 +2,7 @@
 # standings settlement (docs/04-reasoning-rules.md §4 and §5).
 name = "fantatt-core"
 version = "1.0.0"
-entrypoints = ["roster.validate", "scoring.matchday", "auction.bid", "settle.standings"]
+entrypoints = ["roster.validate", "scoring.matchday", "cost.index", "auction.bid", "settle.standings"]
 
 # The shared ontology revision this bundle was written against: the engine
 # refuses to run it against a revision whose vocabulary moved under it. The
