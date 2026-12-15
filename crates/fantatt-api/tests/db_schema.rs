@@ -1,10 +1,10 @@
-//! Schema-level conformance tests for the G0.5 migrations.
+//! Schema-level conformance tests for the fantatt migrations.
 
 use fantatt_test_support::TestDatabase;
 
 const ULID_ALPHABET: &[u8] = b"0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
-const EXPECTED_TABLES: [&str; 30] = [
+const EXPECTED_TABLES: [&str; 31] = [
     "fantatt.appearances",
     "fantatt.audit_log",
     "fantatt.bids",
@@ -16,6 +16,7 @@ const EXPECTED_TABLES: [&str; 30] = [
     "fantatt.ingest_jobs",
     "fantatt.ingest_ledger",
     "fantatt.invitations",
+    "fantatt.join_requests",
     "fantatt.leagues",
     "fantatt.lots",
     "fantatt.matchdays",
@@ -190,6 +191,27 @@ impl<'a> Fixture<'a> {
         id
     }
 
+    async fn join_request(
+        &mut self,
+        league: &str,
+        manager: &str,
+        state: &str,
+    ) -> Result<u64, sqlx::Error> {
+        let id = self.bare_ulid();
+        sqlx::query(
+            "INSERT INTO fantatt.join_requests
+             (request_id, league_id, user_id, requested_role, state)
+             VALUES ($1, $2, $3, 'MANAGER', $4)",
+        )
+        .bind(&id)
+        .bind(league)
+        .bind(manager)
+        .bind(state)
+        .execute(self.pool)
+        .await
+        .map(|result| result.rows_affected())
+    }
+
     async fn slot(&mut self, squad: &str, player: &str) -> Result<u64, sqlx::Error> {
         let id = self.bare_ulid();
         sqlx::query(
@@ -287,7 +309,7 @@ async fn migrate_revert_migrate_round_trip() {
     fantatt_test_support::migrate(database.pool())
         .await
         .expect("re-apply all migrations");
-    assert_version_count(database.pool(), 6).await;
+    assert_version_count(database.pool(), 8).await;
 }
 
 #[tokio::test]
@@ -312,6 +334,28 @@ async fn expected_tables_exist() {
         .collect();
     expected.sort();
     assert_eq!(found, expected);
+}
+
+#[tokio::test]
+async fn one_pending_join_request_per_manager() {
+    let database = TestDatabase::new().await.expect("ephemeral database");
+    let mut fixture = Fixture::new(database.pool());
+    let owner = fixture.user("organizer@example.com").await;
+    let stranger = fixture.user("stranger@example.com").await;
+    let league = fixture.league(league_plan(&owner, "SHARED", 1000)).await;
+    fixture
+        .join_request(&league, &stranger, "PENDING")
+        .await
+        .expect("first request accepted");
+    let error = fixture
+        .join_request(&league, &stranger, "PENDING")
+        .await
+        .expect_err("a second pending request dedupes");
+    assert!(is_unique_violation(&error), "{error}");
+    fixture
+        .join_request(&league, &stranger, "REJECTED")
+        .await
+        .expect("an answered request leaves the key free");
 }
 
 #[tokio::test]
