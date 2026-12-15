@@ -1,4 +1,5 @@
 use thiserror::Error;
+use time::OffsetDateTime;
 
 use crate::division::DivisionTier;
 use crate::ids::Identifier;
@@ -91,6 +92,27 @@ pub enum DomainError {
 
     #[error("appearance {appearance} does not describe a valid singles or doubles match")]
     InvalidAppearance { appearance: Identifier },
+
+    #[error("league setting {setting} holds the invalid value {value}")]
+    InvalidLeagueSetting {
+        setting: &'static str,
+        value: String,
+    },
+
+    #[error("email {email} is not a valid address")]
+    InvalidEmail { email: String },
+
+    #[error("role {role} cannot be granted by an invitation or a join request")]
+    RoleNotGrantable { role: &'static str },
+
+    #[error("the invitation expired at {expires_at}")]
+    InvitationExpired { expires_at: OffsetDateTime },
+
+    #[error("the invitation is {state} and accepts nothing further")]
+    InvitationClosed { state: &'static str },
+
+    #[error("the join request is {state} and answers nothing further")]
+    JoinRequestClosed { state: &'static str },
 }
 
 impl DomainError {
@@ -113,8 +135,23 @@ impl DomainError {
             Self::ScoreWithoutDerivation { .. } => "SCORE_WITHOUT_DERIVATION",
             Self::RuleVersionMissing { .. } => "RULE_VERSION_MISSING",
             Self::PurgeWindowExceeded { .. } => "PURGE_WINDOW_EXCEEDED",
-            Self::MembershipNotActive { .. } => "MEMBERSHIP_NOT_ACTIVE",
             Self::InvalidAppearance { .. } => "INVALID_APPEARANCE",
+            _ => self.access_code(),
+        }
+    }
+
+    /// why: the membership and access codes stay apart so each lookup stays
+    /// short enough to read at a glance.
+    fn access_code(&self) -> &'static str {
+        match self {
+            Self::MembershipNotActive { .. } => "MEMBERSHIP_NOT_ACTIVE",
+            Self::InvalidLeagueSetting { .. } => "INVALID_LEAGUE_SETTING",
+            Self::InvalidEmail { .. } => "INVALID_EMAIL",
+            Self::RoleNotGrantable { .. } => "ROLE_NOT_GRANTABLE",
+            Self::InvitationExpired { .. } => "INVITATION_EXPIRED",
+            Self::InvitationClosed { .. } => "INVITATION_CLOSED",
+            Self::JoinRequestClosed { .. } => "JOIN_REQUEST_CLOSED",
+            _ => "UNSPECIFIED",
         }
     }
 }
@@ -262,6 +299,49 @@ mod tests {
                 days_retained: 31,
             },
             "PURGE_WINDOW_EXCEEDED",
+        );
+    }
+
+    #[test]
+    fn league_setting_codes() {
+        assert_eq!(
+            DomainError::InvalidLeagueSetting {
+                setting: "resellDayOfMonth",
+                value: "31".to_owned(),
+            }
+            .code(),
+            "INVALID_LEAGUE_SETTING"
+        );
+    }
+
+    #[test]
+    fn invitation_codes() {
+        let now = OffsetDateTime::from_unix_timestamp(1_800_000_000).expect("instant");
+        assert_code(
+            DomainError::RoleNotGrantable { role: "SUPERADMIN" },
+            "ROLE_NOT_GRANTABLE",
+        );
+        assert_code(
+            DomainError::InvitationExpired { expires_at: now },
+            "INVITATION_EXPIRED",
+        );
+        assert_code(
+            DomainError::InvitationClosed { state: "REVOKED" },
+            "INVITATION_CLOSED",
+        );
+    }
+
+    #[test]
+    fn email_and_join_request_codes() {
+        assert_code(
+            DomainError::InvalidEmail {
+                email: "nope".to_owned(),
+            },
+            "INVALID_EMAIL",
+        );
+        assert_code(
+            DomainError::JoinRequestClosed { state: "REJECTED" },
+            "JOIN_REQUEST_CLOSED",
         );
     }
 

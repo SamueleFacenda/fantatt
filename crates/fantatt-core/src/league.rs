@@ -18,6 +18,30 @@ pub enum OwnershipMode {
     Shared,
 }
 
+/// When a monthly roster locks for a manager.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub enum RosterLockMode {
+    /// A roster locks the moment it is submitted, or at the deadline.
+    SubmitOrDeadline,
+    /// A roster locks at the deadline hour, never on submission.
+    DeadlineOnly,
+}
+
+/// How a bench player replaces a starter.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub enum BenchSubstitution {
+    /// The engine substitutes without asking the manager.
+    Automatic,
+    /// The manager picks the substitute.
+    Manual,
+}
+
+/// The wire spellings of the settings enumerations, lowercase on the wire.
+pub const ROSTER_LOCK_SUBMIT_OR_DEADLINE: &str = "submit-or-deadline";
+pub const ROSTER_LOCK_DEADLINE_ONLY: &str = "deadline-only";
+pub const BENCH_AUTOMATIC: &str = "automatic";
+pub const BENCH_MANUAL: &str = "manual";
+
 /// Lifecycle of a league.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub enum LeagueState {
@@ -49,6 +73,27 @@ impl fmt::Display for LeagueState {
 pub struct LeagueTransitionError {
     pub from: LeagueState,
     pub to: LeagueState,
+}
+
+/// The transitions any league may take: forward only, never skipping the
+/// auction an exclusive league runs and never archiving mid-season.
+pub fn transition_allowed(mode: OwnershipMode, from: LeagueState, to: LeagueState) -> bool {
+    let forward = matches!(
+        (from, to),
+        (LeagueState::Draft, LeagueState::Open)
+            | (LeagueState::Open, LeagueState::Auction)
+            | (LeagueState::Open, LeagueState::Rostering)
+            | (LeagueState::Auction, LeagueState::Rostering)
+            | (LeagueState::Rostering, LeagueState::Active)
+            | (LeagueState::Active, LeagueState::Archived)
+    );
+    // why: a shared league never auctions, and an exclusive one never rosters
+    // before its auction did.
+    forward
+        && !(to == LeagueState::Auction && mode == OwnershipMode::Shared)
+        && !(to == LeagueState::Rostering
+            && from == LeagueState::Open
+            && mode == OwnershipMode::Exclusive)
 }
 
 /// The league and its owner, plus the season it belongs to.
@@ -124,6 +169,102 @@ impl RosterRules {
     }
 }
 
+/// The raw settings values a caller submits for a league.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LeagueSettingsSpec {
+    pub resell_day_of_month: u8,
+    pub roster_lock_mode: RosterLockMode,
+    pub lock_deadline_hour: u8,
+    pub allow_week_one: bool,
+    pub bench_substitution: BenchSubstitution,
+}
+
+/// The runtime configuration a league carries alongside its rules.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LeagueSettings {
+    resell_day_of_month: u8,
+    roster_lock_mode: RosterLockMode,
+    lock_deadline_hour: u8,
+    allow_week_one: bool,
+    bench_substitution: BenchSubstitution,
+}
+
+impl LeagueSettings {
+    /// Validates the submitted values before the league adopts them.
+    pub fn new(spec: LeagueSettingsSpec) -> Result<Self, DomainError> {
+        let settings = Self {
+            resell_day_of_month: spec.resell_day_of_month,
+            roster_lock_mode: spec.roster_lock_mode,
+            lock_deadline_hour: spec.lock_deadline_hour,
+            allow_week_one: spec.allow_week_one,
+            bench_substitution: spec.bench_substitution,
+        };
+        settings.validate()?;
+        Ok(settings)
+    }
+
+    /// why: a day outside 1..=28 and an hour outside 0..=23 would roll the
+    /// resell window into a month that does not contain it.
+    pub fn validate(&self) -> Result<(), DomainError> {
+        day_in_range(self.resell_day_of_month)?;
+        hour_in_range(self.lock_deadline_hour)
+    }
+
+    pub fn resell_day_of_month(&self) -> u8 {
+        self.resell_day_of_month
+    }
+
+    pub fn roster_lock_mode(&self) -> RosterLockMode {
+        self.roster_lock_mode
+    }
+
+    pub fn lock_deadline_hour(&self) -> u8 {
+        self.lock_deadline_hour
+    }
+
+    pub fn allow_week_one(&self) -> bool {
+        self.allow_week_one
+    }
+
+    pub fn bench_substitution(&self) -> BenchSubstitution {
+        self.bench_substitution
+    }
+}
+
+impl Default for LeagueSettings {
+    fn default() -> Self {
+        Self {
+            resell_day_of_month: 15,
+            roster_lock_mode: RosterLockMode::SubmitOrDeadline,
+            lock_deadline_hour: 22,
+            allow_week_one: false,
+            bench_substitution: BenchSubstitution::Automatic,
+        }
+    }
+}
+
+fn day_in_range(day: u8) -> Result<(), DomainError> {
+    if (1..=28).contains(&day) {
+        Ok(())
+    } else {
+        Err(DomainError::InvalidLeagueSetting {
+            setting: "resellDayOfMonth",
+            value: day.to_string(),
+        })
+    }
+}
+
+fn hour_in_range(hour: u8) -> Result<(), DomainError> {
+    if hour <= 23 {
+        Ok(())
+    } else {
+        Err(DomainError::InvalidLeagueSetting {
+            setting: "lockDeadlineHour",
+            value: hour.to_string(),
+        })
+    }
+}
+
 /// Money and ownership rules of a league.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LeagueRules {
@@ -151,6 +292,7 @@ pub struct League {
     naming: LeagueNaming,
     rules: LeagueRules,
     competitions: Vec<Identifier>,
+    settings: LeagueSettings,
     state: LeagueState,
     claims: HashSet<(MonthYear, Identifier)>,
 }
@@ -164,6 +306,7 @@ impl League {
             naming: spec.naming,
             rules: spec.rules,
             competitions: Vec::new(),
+            settings: LeagueSettings::default(),
             state: LeagueState::Draft,
             claims: HashSet::new(),
         }
@@ -187,6 +330,32 @@ impl League {
 
     pub fn starting_budget(&self) -> &Money {
         &self.rules.starting_budget
+    }
+
+    pub fn season_year(&self) -> i32 {
+        self.season_year
+    }
+
+    pub fn name(&self) -> &str {
+        &self.naming.name
+    }
+
+    pub fn slug(&self) -> &str {
+        &self.naming.slug
+    }
+
+    pub fn competitions(&self) -> &[Identifier] {
+        &self.competitions
+    }
+
+    pub fn settings(&self) -> &LeagueSettings {
+        &self.settings
+    }
+
+    /// Replaces the runtime configuration, rejecting out-of-range values.
+    pub fn configure_settings(&mut self, spec: LeagueSettingsSpec) -> Result<(), DomainError> {
+        self.settings = LeagueSettings::new(spec)?;
+        Ok(())
     }
 
     pub fn add_competition(&mut self, competition: Identifier) {
@@ -222,23 +391,15 @@ impl League {
     }
 
     fn transition(&mut self, to: LeagueState) -> Result<(), LeagueTransitionError> {
-        let allowed = matches!(
-            (self.state, to),
-            (LeagueState::Draft, LeagueState::Open)
-                | (LeagueState::Open, LeagueState::Auction)
-                | (LeagueState::Open, LeagueState::Rostering)
-                | (LeagueState::Auction, LeagueState::Rostering)
-                | (LeagueState::Rostering, LeagueState::Active)
-                | (LeagueState::Active, LeagueState::Archived)
-        );
-        if !allowed {
-            return Err(LeagueTransitionError {
+        if transition_allowed(self.rules.ownership_mode, self.state, to) {
+            self.state = to;
+            Ok(())
+        } else {
+            Err(LeagueTransitionError {
                 from: self.state,
                 to,
-            });
+            })
         }
-        self.state = to;
-        Ok(())
     }
 
     pub fn open(&mut self) -> Result<(), LeagueTransitionError> {
@@ -246,23 +407,10 @@ impl League {
     }
 
     pub fn start_auction(&mut self) -> Result<(), LeagueTransitionError> {
-        if self.rules.ownership_mode == OwnershipMode::Shared {
-            return Err(LeagueTransitionError {
-                from: self.state,
-                to: LeagueState::Auction,
-            });
-        }
         self.transition(LeagueState::Auction)
     }
 
     pub fn start_rostering(&mut self) -> Result<(), LeagueTransitionError> {
-        if self.rules.ownership_mode == OwnershipMode::Exclusive && self.state == LeagueState::Open
-        {
-            return Err(LeagueTransitionError {
-                from: self.state,
-                to: LeagueState::Rostering,
-            });
-        }
         self.transition(LeagueState::Rostering)
     }
 
@@ -272,6 +420,27 @@ impl League {
 
     pub fn archive(&mut self) -> Result<(), LeagueTransitionError> {
         self.transition(LeagueState::Archived)
+    }
+
+    /// Moves the league to any forward state, applying the same rules the
+    /// named transitions apply.
+    pub fn move_to(&mut self, to: LeagueState) -> Result<(), LeagueTransitionError> {
+        match to {
+            LeagueState::Draft => self.transition(LeagueState::Draft),
+            LeagueState::Open => self.open(),
+            LeagueState::Auction => self.start_auction(),
+            LeagueState::Rostering => self.start_rostering(),
+            LeagueState::Active => self.activate(),
+            LeagueState::Archived => self.archive(),
+        }
+    }
+
+    /// why: the API validates a requested transition before it persists one,
+    /// so the mode-specific guards stay in the named transitions and the check
+    /// asks a clone instead of restating the table.
+    pub fn can_transition(&self, to: LeagueState) -> bool {
+        let mut probe = self.clone();
+        probe.move_to(to).is_ok()
     }
 }
 
@@ -330,6 +499,16 @@ mod tests {
         League::new(spec)
     }
 
+    fn settings() -> LeagueSettingsSpec {
+        LeagueSettingsSpec {
+            resell_day_of_month: 7,
+            roster_lock_mode: RosterLockMode::SubmitOrDeadline,
+            lock_deadline_hour: 20,
+            allow_week_one: false,
+            bench_substitution: BenchSubstitution::Automatic,
+        }
+    }
+
     fn month() -> MonthYear {
         MonthYear::new(2026, 11).expect("valid month")
     }
@@ -379,6 +558,36 @@ mod tests {
     }
 
     #[test]
+    fn the_transition_table_matches_the_named_transitions() {
+        let states = every_state();
+        for mode in [OwnershipMode::Exclusive, OwnershipMode::Shared] {
+            for from in states {
+                for to in states {
+                    let mut league = league(mode);
+                    league.state = from;
+                    let named = league.move_to(to).is_ok();
+                    assert_eq!(
+                        transition_allowed(mode, from, to),
+                        named,
+                        "{mode:?} {from} -> {to}"
+                    );
+                }
+            }
+        }
+    }
+
+    fn every_state() -> [LeagueState; 6] {
+        [
+            LeagueState::Draft,
+            LeagueState::Open,
+            LeagueState::Auction,
+            LeagueState::Rostering,
+            LeagueState::Active,
+            LeagueState::Archived,
+        ]
+    }
+
+    #[test]
     fn lifecycle_moves_forward_only() {
         let mut exclusive = league(OwnershipMode::Exclusive);
         exclusive.open().expect("open");
@@ -394,6 +603,81 @@ mod tests {
             "shared leagues skip the auction"
         );
         shared.start_rostering().expect("roster");
+    }
+
+    #[test]
+    fn settings_default_to_the_documented_values() {
+        let settings = LeagueSettings::default();
+        assert_eq!(settings.resell_day_of_month(), 15);
+        assert_eq!(settings.lock_deadline_hour(), 22);
+        assert_eq!(
+            settings.roster_lock_mode(),
+            RosterLockMode::SubmitOrDeadline
+        );
+        assert_eq!(settings.bench_substitution(), BenchSubstitution::Automatic);
+        assert!(!settings.allow_week_one());
+    }
+
+    #[test]
+    fn settings_reject_a_resell_day_outside_the_month() {
+        let mut spec = settings();
+        spec.resell_day_of_month = 31;
+        assert_eq!(
+            LeagueSettings::new(spec).map(|_| ()),
+            Err(DomainError::InvalidLeagueSetting {
+                setting: "resellDayOfMonth",
+                value: "31".to_owned(),
+            })
+        );
+    }
+
+    #[test]
+    fn settings_reject_a_lock_hour_outside_the_day() {
+        let mut spec = settings();
+        spec.lock_deadline_hour = 24;
+        assert_eq!(
+            LeagueSettings::new(spec).map(|_| ()),
+            Err(DomainError::InvalidLeagueSetting {
+                setting: "lockDeadlineHour",
+                value: "24".to_owned(),
+            })
+        );
+    }
+
+    #[test]
+    fn an_invalid_setting_leaves_the_league_untouched() {
+        let mut league = league(OwnershipMode::Exclusive);
+        let mut spec = settings();
+        spec.resell_day_of_month = 0;
+        assert_eq!(
+            league.configure_settings(spec),
+            Err(DomainError::InvalidLeagueSetting {
+                setting: "resellDayOfMonth",
+                value: "0".to_owned(),
+            })
+        );
+        assert_eq!(league.settings(), &LeagueSettings::default());
+        league
+            .configure_settings(settings())
+            .expect("valid settings");
+        assert_eq!(league.settings().resell_day_of_month(), 7);
+    }
+
+    #[test]
+    fn a_requested_transition_follows_the_named_one() {
+        let mut exclusive = league(OwnershipMode::Exclusive);
+        exclusive.open().expect("open");
+        assert!(exclusive.can_transition(LeagueState::Auction));
+        assert!(!exclusive.can_transition(LeagueState::Archived));
+        exclusive.move_to(LeagueState::Auction).expect("auction");
+        assert_eq!(exclusive.state(), LeagueState::Auction);
+        let mut shared = league(OwnershipMode::Shared);
+        shared.open().expect("open");
+        assert!(
+            !shared.can_transition(LeagueState::Auction),
+            "shared leagues skip the auction"
+        );
+        assert!(shared.can_transition(LeagueState::Rostering));
     }
 
     #[test]
