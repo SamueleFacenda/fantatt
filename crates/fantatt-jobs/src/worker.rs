@@ -1,8 +1,10 @@
 //! The worker: claim one job from the queue, run it, and record the outcome.
-//! Every job type is a page fetch through the same source the sweep walked,
-//! so a fetch job re-reads its page, archives it behind the client, and
-//! refreshes the ledger row (docs/06-data-pipeline.md §3.3).
+//! A fetch job re-reads its page through the same source the sweep walked,
+//! archives it behind the client, and refreshes the ledger row
+//! (docs/06-data-pipeline.md §3.3), and a recompute job republishes one
+//! league's cost index (docs/24-cost-index.md §7).
 
+use crate::cost;
 use crate::store::Record;
 use fantatt_ingest::archive::content_key;
 use fantatt_ingest::discover::{Page, PageReply, PageSource, SOURCE};
@@ -41,6 +43,9 @@ pub async fn drain_once(store: &Store, pages: &dyn PageSource) -> Result<bool, W
 }
 
 async fn run_job(store: &Store, pages: &dyn PageSource, job: &ClaimedJob) -> Outcome {
+    if job.job_type == cost::JOB_TYPE {
+        return recompute_cost(store, job).await;
+    }
     match fetch_page(store, pages, job).await {
         Ok(Ran::Fetched) => Outcome::Succeeded,
         Ok(Ran::Unchanged) => Outcome::Succeeded,
@@ -49,6 +54,32 @@ async fn run_job(store: &Store, pages: &dyn PageSource, job: &ClaimedJob) -> Out
         Err(WorkerError::Fetch(error)) => Outcome::Failed(error.to_string()),
         Err(WorkerError::Store(error)) => Outcome::Failed(error.to_string()),
     }
+}
+
+/// Recomputed and published one league's cost index, the league the payload
+/// names.
+async fn recompute_cost(store: &Store, job: &ClaimedJob) -> Outcome {
+    let Some(league_id) = league_of(job) else {
+        return Outcome::Failed("the job names no league".to_owned());
+    };
+    match cost::recompute(store.pool(), league_id).await {
+        Ok(report) => {
+            tracing::info!(
+                league_id,
+                published = report.published,
+                "the cost index republished"
+            );
+            Outcome::Succeeded
+        }
+        Err(error) => Outcome::Failed(error.to_string()),
+    }
+}
+
+/// The league one job's payload names.
+fn league_of(job: &ClaimedJob) -> Option<&str> {
+    job.payload
+        .get("league_id")
+        .and_then(|value| value.as_str())
 }
 
 async fn fetch_page(

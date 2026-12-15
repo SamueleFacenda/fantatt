@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT sl.tier AS \"tier!\", sl.player_id AS \"player_id!\" FROM fantatt.slots sl JOIN fantatt.squads sq ON sq.squad_id = sl.squad_id WHERE sq.league_id = $1 AND sl.player_id IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "tier!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.slots",
+            "name": "tier"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "player_id!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.slots",
+            "name": "player_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "e49b98cf49fbf66686b9317325eba606843f65616739c8baf162071303c8d719"
+}

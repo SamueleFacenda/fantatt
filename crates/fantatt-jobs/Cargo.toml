@@ -10,6 +10,9 @@ async-trait.workspace = true
 fantatt-config = { path = "../fantatt-config" }
 fantatt-core = { path = "../fantatt-core" }
 fantatt-ingest = { path = "../fantatt-ingest" }
+fantatt-reasoning = { path = "../fantatt-reasoning" }
+fantatt-rules = { path = "../fantatt-rules" }
+oxigraph.workspace = true
 rand.workspace = true
 serde.workspace = true
 serde_json.workspace = true

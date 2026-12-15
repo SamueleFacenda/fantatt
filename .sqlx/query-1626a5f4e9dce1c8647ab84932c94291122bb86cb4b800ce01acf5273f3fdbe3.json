@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT p.full_name, c.cost_stored, c.ruleset_version, c.derivation_commit FROM fantatt.cost_index c JOIN fantatt.players p ON p.player_id = c.player_id WHERE c.league_id = $1 ORDER BY p.full_name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "full_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.players",
+            "name": "full_name"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "cost_stored",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "fantatt.cost_index",
+            "name": "cost_stored"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "ruleset_version",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.cost_index",
+            "name": "ruleset_version"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "derivation_commit",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.cost_index",
+            "name": "derivation_commit"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "1626a5f4e9dce1c8647ab84932c94291122bb86cb4b800ce01acf5273f3fdbe3"
+}
