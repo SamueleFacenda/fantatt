@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE fantatt.invitations SET state = 'REVOKED', responded_at = now() WHERE invitation_id = $1 AND league_id = $2 AND state = 'PENDING'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0ec5167347162b4a7dd6d6df08b4bc572442c0a71798aa2ef33f95561e06329f"
+}

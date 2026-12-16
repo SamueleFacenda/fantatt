@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE fantatt.memberships SET state = 'REMOVED', updated_at = now() WHERE league_id = $1 AND user_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7b37433a945762713c9d769a7f24c01f313e5e6d7d74059acc426fad3bc6b49c"
+}

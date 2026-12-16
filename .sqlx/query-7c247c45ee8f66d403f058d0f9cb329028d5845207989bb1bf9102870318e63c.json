@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE fantatt.invitations SET state = 'ACCEPTED', responded_at = now() WHERE invitation_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7c247c45ee8f66d403f058d0f9cb329028d5845207989bb1bf9102870318e63c"
+}

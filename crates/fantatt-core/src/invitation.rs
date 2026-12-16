@@ -76,14 +76,13 @@ pub fn is_valid_email(email: &str) -> bool {
     !local.is_empty() && domain.contains('.') && !domain.starts_with('.')
 }
 
-/// Everything an invitation grants: the league, the address, the role, who
-/// invited, and when the link stops working.
+/// Everything an invitation grants: the league, the address, the role, and
+/// when the link stops working.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct InvitationGrant {
     pub league_id: Identifier,
     pub email: String,
     pub role: Role,
-    pub invited_by: Identifier,
     pub expires_at: OffsetDateTime,
 }
 
@@ -101,7 +100,6 @@ pub struct Invitation {
     league_id: Identifier,
     email: String,
     role: Role,
-    invited_by: Identifier,
     state: InvitationState,
     expires_at: OffsetDateTime,
 }
@@ -117,7 +115,6 @@ impl Invitation {
             league_id: grant.league_id,
             email: normalise_email(&grant.email),
             role: grant.role,
-            invited_by: grant.invited_by,
             state: InvitationState::Pending,
             expires_at: grant.expires_at,
         })
@@ -135,10 +132,6 @@ impl Invitation {
         self.role
     }
 
-    pub fn invited_by(&self) -> &Identifier {
-        &self.invited_by
-    }
-
     pub fn state(&self) -> InvitationState {
         self.state
     }
@@ -150,6 +143,12 @@ impl Invitation {
     /// true when the address the invitation is addressed to matches.
     pub fn is_for(&self, email: &str) -> bool {
         self.email == normalise_email(email)
+    }
+
+    /// Reads a stored invitation back with the state it already carries.
+    pub fn with_state(mut self, state: InvitationState) -> Self {
+        self.state = state;
+        self
     }
 
     /// why: an expired link stops answering the moment anyone reads it, so a
@@ -210,7 +209,6 @@ mod tests {
             league_id: id(DomainPrefix::League, 'A'),
             email: "Bendoni.Lorenzo@Example.org".to_owned(),
             role,
-            invited_by: id(DomainPrefix::User, 'B'),
             expires_at: now() + time::Duration::days(14),
         }
     }

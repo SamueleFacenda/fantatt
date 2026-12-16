@@ -84,6 +84,23 @@ impl<'a> Bidding<'a> {
     }
 }
 
+/// One join request to record.
+#[derive(Clone, Copy)]
+struct Request<'a> {
+    league: &'a str,
+    manager: &'a str,
+    state: &'a str,
+}
+
+/// Builds one request to record.
+fn ordered<'a>(league: &'a str, manager: &'a str, state: &'a str) -> Request<'a> {
+    Request {
+        league,
+        manager,
+        state,
+    }
+}
+
 /// An audit entry to append.
 struct AuditPlan<'a> {
     actor: &'a str,
@@ -191,12 +208,7 @@ impl<'a> Fixture<'a> {
         id
     }
 
-    async fn join_request(
-        &mut self,
-        league: &str,
-        manager: &str,
-        state: &str,
-    ) -> Result<u64, sqlx::Error> {
+    async fn join_request(&mut self, request: Request<'_>) -> Result<u64, sqlx::Error> {
         let id = self.bare_ulid();
         sqlx::query(
             "INSERT INTO fantatt.join_requests
@@ -204,9 +216,9 @@ impl<'a> Fixture<'a> {
              VALUES ($1, $2, $3, 'MANAGER', $4)",
         )
         .bind(&id)
-        .bind(league)
-        .bind(manager)
-        .bind(state)
+        .bind(request.league)
+        .bind(request.manager)
+        .bind(request.state)
         .execute(self.pool)
         .await
         .map(|result| result.rows_affected())
@@ -344,16 +356,16 @@ async fn one_pending_join_request_per_manager() {
     let stranger = fixture.user("stranger@example.com").await;
     let league = fixture.league(league_plan(&owner, "SHARED", 1000)).await;
     fixture
-        .join_request(&league, &stranger, "PENDING")
+        .join_request(ordered(&league, &stranger, "PENDING"))
         .await
         .expect("first request accepted");
     let error = fixture
-        .join_request(&league, &stranger, "PENDING")
+        .join_request(ordered(&league, &stranger, "PENDING"))
         .await
         .expect_err("a second pending request dedupes");
     assert!(is_unique_violation(&error), "{error}");
     fixture
-        .join_request(&league, &stranger, "REJECTED")
+        .join_request(ordered(&league, &stranger, "REJECTED"))
         .await
         .expect("an answered request leaves the key free");
 }

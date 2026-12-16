@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM fantatt.leagues WHERE league_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bc2e04b48fa921e0e3a514e4dc878e004d5eb99ae22b80ca2b35514d32a3c5e9"
+}

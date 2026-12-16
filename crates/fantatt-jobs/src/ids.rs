@@ -21,6 +21,12 @@ pub fn ulid() -> String {
     crockford(u128::from_be_bytes(bytes))
 }
 
+/// A fresh identifier under one of the schema's prefixes, the shape every
+/// prefixed column asserts.
+pub fn prefixed_id(prefix: &str) -> String {
+    format!("{prefix}_{}", ulid())
+}
+
 /// A stable prefixed id for one known entity: the same prefix and material
 /// always address the same row, so a re-run over the same source upserts one
 /// row instead of forking its history. why: a fresh ULID cannot be re-derived,

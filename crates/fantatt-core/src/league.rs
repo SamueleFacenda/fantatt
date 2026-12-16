@@ -20,6 +20,7 @@ pub enum OwnershipMode {
 
 /// When a monthly roster locks for a manager.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
 pub enum RosterLockMode {
     /// A roster locks the moment it is submitted, or at the deadline.
     SubmitOrDeadline,
@@ -29,18 +30,13 @@ pub enum RosterLockMode {
 
 /// How a bench player replaces a starter.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
 pub enum BenchSubstitution {
     /// The engine substitutes without asking the manager.
     Automatic,
     /// The manager picks the substitute.
     Manual,
 }
-
-/// The wire spellings of the settings enumerations, lowercase on the wire.
-pub const ROSTER_LOCK_SUBMIT_OR_DEADLINE: &str = "submit-or-deadline";
-pub const ROSTER_LOCK_DEADLINE_ONLY: &str = "deadline-only";
-pub const BENCH_AUTOMATIC: &str = "automatic";
-pub const BENCH_MANUAL: &str = "manual";
 
 /// Lifecycle of a league.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -53,17 +49,55 @@ pub enum LeagueState {
     Archived,
 }
 
+impl OwnershipMode {
+    /// Spelling stored in `fantatt.leagues.ownership_mode`.
+    pub fn as_db_str(self) -> &'static str {
+        match self {
+            Self::Exclusive => "EXCLUSIVE",
+            Self::Shared => "SHARED",
+        }
+    }
+
+    /// Parses a stored spelling back into an ownership mode.
+    pub fn from_db_str(text: &str) -> Option<Self> {
+        match text {
+            "EXCLUSIVE" => Some(Self::Exclusive),
+            "SHARED" => Some(Self::Shared),
+            _ => None,
+        }
+    }
+}
+
 impl fmt::Display for LeagueState {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let label = match self {
+        f.write_str(self.as_db_str())
+    }
+}
+
+impl LeagueState {
+    /// Spelling stored in `fantatt.leagues.state`.
+    pub fn as_db_str(self) -> &'static str {
+        match self {
             Self::Draft => "DRAFT",
             Self::Open => "OPEN",
             Self::Auction => "AUCTION",
             Self::Rostering => "ROSTERING",
             Self::Active => "ACTIVE",
             Self::Archived => "ARCHIVED",
-        };
-        f.write_str(label)
+        }
+    }
+
+    /// Parses a stored spelling back into a lifecycle state.
+    pub fn from_db_str(text: &str) -> Option<Self> {
+        match text {
+            "DRAFT" => Some(Self::Draft),
+            "OPEN" => Some(Self::Open),
+            "AUCTION" => Some(Self::Auction),
+            "ROSTERING" => Some(Self::Rostering),
+            "ACTIVE" => Some(Self::Active),
+            "ARCHIVED" => Some(Self::Archived),
+            _ => None,
+        }
     }
 }
 
@@ -555,6 +589,41 @@ mod tests {
         league
             .claim_player(player, month())
             .expect("claim again after release");
+    }
+
+    #[test]
+    fn league_states_round_trip_their_stored_spelling() {
+        for state in every_state() {
+            assert_eq!(LeagueState::from_db_str(state.as_db_str()), Some(state));
+            assert_eq!(state.to_string(), state.as_db_str());
+        }
+        assert_eq!(LeagueState::from_db_str("STARTED"), None);
+    }
+
+    #[test]
+    fn ownership_modes_round_trip_their_stored_spelling() {
+        for mode in [OwnershipMode::Exclusive, OwnershipMode::Shared] {
+            assert_eq!(OwnershipMode::from_db_str(mode.as_db_str()), Some(mode));
+        }
+        assert_eq!(OwnershipMode::from_db_str("FREE"), None);
+    }
+
+    #[test]
+    fn the_settings_enumerations_serialize_kebab_case() {
+        let spec = LeagueSettingsSpec {
+            resell_day_of_month: 7,
+            roster_lock_mode: RosterLockMode::DeadlineOnly,
+            lock_deadline_hour: 20,
+            allow_week_one: true,
+            bench_substitution: BenchSubstitution::Manual,
+        };
+        let document = serde_json::to_value(&spec).expect("settings serialize");
+        assert_eq!(document["roster_lock_mode"], "deadline-only");
+        assert_eq!(document["bench_substitution"], "manual");
+        let round_trip: LeagueSettingsSpec =
+            serde_json::from_value(document).expect("settings deserialize");
+        assert_eq!(round_trip.roster_lock_mode, RosterLockMode::DeadlineOnly);
+        assert_eq!(round_trip.bench_substitution, BenchSubstitution::Manual);
     }
 
     #[test]

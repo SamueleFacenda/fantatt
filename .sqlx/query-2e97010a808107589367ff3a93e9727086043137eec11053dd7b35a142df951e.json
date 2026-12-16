@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE fantatt.invitations SET state = 'EXPIRED', responded_at = now() WHERE invitation_id = $1 AND state = 'PENDING'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2e97010a808107589367ff3a93e9727086043137eec11053dd7b35a142df951e"
+}
