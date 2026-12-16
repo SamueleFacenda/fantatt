@@ -64,6 +64,9 @@ pub struct LeagueRow {
     pub budget_minor: i64,
     pub competitions: Vec<String>,
     pub settings: serde_json::Value,
+    /// why: the column is nullable in the database, so a row that never
+    /// carried one reads back as the documented default.
+    pub resell_day_of_month: Option<i32>,
 }
 
 /// One league in a list.
@@ -90,6 +93,11 @@ impl LeagueRow {
     pub fn state(&self) -> LeagueState {
         LeagueState::from_db_str(&self.state).unwrap_or(LeagueState::Draft)
     }
+
+    /// The resell day the stored column carries.
+    pub fn resell_day_of_month(&self) -> u8 {
+        self.resell_day_of_month.unwrap_or(15).clamp(1, 28) as u8
+    }
 }
 
 /// Creates one league with its owner membership, in one transaction.
@@ -107,7 +115,7 @@ pub async fn create(pool: &PgPool, league: NewLeague<'_>) -> Result<String, Leag
 
 /// Reads one league by id.
 pub async fn read(pool: &PgPool, league_id: &str) -> Result<Option<LeagueRow>, LeagueError> {
-    let row = sqlx::query_as!(LeagueRow, "SELECT league_id, name, slug, owner_id, season_year, ownership_mode, state, budget_currency::text AS \"budget_currency!\", budget_minor, competitions, settings FROM fantatt.leagues WHERE league_id = $1", league_id)
+    let row = sqlx::query_as!(LeagueRow, "SELECT league_id, name, slug, owner_id, season_year, ownership_mode, state, budget_currency::text AS \"budget_currency!\", budget_minor, competitions, settings, resell_day_of_month FROM fantatt.leagues WHERE league_id = $1", league_id)
         .fetch_optional(pool)
         .await?;
     Ok(row)
@@ -145,7 +153,7 @@ pub async fn update(
     LeagueSettings::new(update.settings.clone())?;
     check_competitions(pool, update.competitions).await?;
     let mut transaction = pool.begin().await?;
-    let updated = sqlx::query_as!(LeagueRow, "UPDATE fantatt.leagues SET name = $2, slug = $3, season_year = $4, competitions = $5, settings = $6, resell_day_of_month = $7, updated_at = now() WHERE league_id = $1 RETURNING league_id, name, slug, owner_id, season_year, ownership_mode, state, budget_currency::text AS \"budget_currency!\", budget_minor, competitions, settings", league_id, update.name, update.slug, update.season_year, update.competitions, settings_document(&update.settings), update.settings.resell_day_of_month as i32)
+    let updated = sqlx::query_as!(LeagueRow, "UPDATE fantatt.leagues SET name = $2, slug = $3, season_year = $4, competitions = $5, settings = $6, resell_day_of_month = $7, updated_at = now() WHERE league_id = $1 RETURNING league_id, name, slug, owner_id, season_year, ownership_mode, state, budget_currency::text AS \"budget_currency!\", budget_minor, competitions, settings, resell_day_of_month", league_id, update.name, update.slug, update.season_year, update.competitions, settings_document(&update.settings), update.settings.resell_day_of_month as i32)
         .fetch_optional(&mut *transaction)
         .await
         .map_err(|error| slug_error(error, update.slug))?
@@ -162,7 +170,7 @@ pub async fn change_state(
 ) -> Result<LeagueRow, LeagueError> {
     let (from, target) = requested_transition(pool, transition).await?;
     let mut transaction = pool.begin().await?;
-    let updated = sqlx::query_as!(LeagueRow, "UPDATE fantatt.leagues SET state = $2, updated_at = now() WHERE league_id = $1 RETURNING league_id, name, slug, owner_id, season_year, ownership_mode, state, budget_currency::text AS \"budget_currency!\", budget_minor, competitions, settings", transition.league_id, target.to_string())
+    let updated = sqlx::query_as!(LeagueRow, "UPDATE fantatt.leagues SET state = $2, updated_at = now() WHERE league_id = $1 RETURNING league_id, name, slug, owner_id, season_year, ownership_mode, state, budget_currency::text AS \"budget_currency!\", budget_minor, competitions, settings, resell_day_of_month", transition.league_id, target.to_string())
         .fetch_optional(&mut *transaction)
         .await?
         .ok_or(LeagueError::LeagueNotFound)?;

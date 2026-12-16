@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "UPDATE fantatt.leagues SET state = $2, updated_at = now() WHERE league_id = $1 RETURNING league_id, name, slug, owner_id, season_year, ownership_mode, state, budget_currency::text AS \"budget_currency!\", budget_minor, competitions, settings",
+  "query": "UPDATE fantatt.leagues SET name = $2, slug = $3, season_year = $4, competitions = $5, settings = $6, resell_day_of_month = $7, updated_at = now() WHERE league_id = $1 RETURNING league_id, name, slug, owner_id, season_year, ownership_mode, state, budget_currency::text AS \"budget_currency!\", budget_minor, competitions, settings, resell_day_of_month",
   "describe": {
     "columns": [
       {
@@ -118,12 +118,28 @@
             "name": "settings"
           }
         }
+      },
+      {
+        "ordinal": 11,
+        "name": "resell_day_of_month",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "resell_day_of_month"
+          }
+        }
       }
     ],
     "parameters": {
       "Left": [
         "Text",
-        "Text"
+        "Text",
+        "Text",
+        "Int4",
+        "TextArray",
+        "Jsonb",
+        "Int4"
       ]
     },
     "nullable": [
@@ -137,8 +153,9 @@
       null,
       false,
       false,
-      false
+      false,
+      true
     ]
   },
-  "hash": "099c4dd330607a7cda5bdef6c8ecc06a49a111daf735364b1d8b102a7b6ae29b"
+  "hash": "d86f80213738d1d837a1881671f2486f4b6248c96a77bb2e61b6cefe488aafdf"
 }

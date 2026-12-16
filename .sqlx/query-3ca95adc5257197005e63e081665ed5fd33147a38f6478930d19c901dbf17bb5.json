@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "SELECT league_id, name, slug, owner_id, season_year, ownership_mode, state, budget_currency::text AS \"budget_currency!\", budget_minor, competitions, settings FROM fantatt.leagues WHERE league_id = $1",
+  "query": "SELECT league_id, name, slug, owner_id, season_year, ownership_mode, state, budget_currency::text AS \"budget_currency!\", budget_minor, competitions, settings, resell_day_of_month FROM fantatt.leagues WHERE league_id = $1",
   "describe": {
     "columns": [
       {
@@ -118,6 +118,17 @@
             "name": "settings"
           }
         }
+      },
+      {
+        "ordinal": 11,
+        "name": "resell_day_of_month",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "resell_day_of_month"
+          }
+        }
       }
     ],
     "parameters": {
@@ -136,8 +147,9 @@
       null,
       false,
       false,
-      false
+      false,
+      true
     ]
   },
-  "hash": "c8ef0d8f7e4ba36e4ecbb50cb6266131117b2ec2d9be27a96e3a99599ccc75fc"
+  "hash": "3ca95adc5257197005e63e081665ed5fd33147a38f6478930d19c901dbf17bb5"
 }

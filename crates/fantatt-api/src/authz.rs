@@ -91,6 +91,26 @@ where
     DeclaredRoute::new(Method::GET, axum::routing::get(handler), guard)
 }
 
+/// Declares a `PATCH` route under a guard.
+pub fn patch<H, T, S>(handler: H, guard: Guard) -> DeclaredRoute<S>
+where
+    H: Handler<T, S>,
+    T: 'static,
+    S: Clone + Send + Sync + 'static,
+{
+    DeclaredRoute::new(Method::PATCH, axum::routing::patch(handler), guard)
+}
+
+/// Declares a `DELETE` route under a guard.
+pub fn delete<H, T, S>(handler: H, guard: Guard) -> DeclaredRoute<S>
+where
+    H: Handler<T, S>,
+    T: 'static,
+    S: Clone + Send + Sync + 'static,
+{
+    DeclaredRoute::new(Method::DELETE, axum::routing::delete(handler), guard)
+}
+
 /// Declares a `POST` route under a guard.
 pub fn post<H, T, S>(handler: H, guard: Guard) -> DeclaredRoute<S>
 where
@@ -109,16 +129,6 @@ where
     S: Clone + Send + Sync + 'static,
 {
     DeclaredRoute::new(Method::PUT, axum::routing::put(handler), guard)
-}
-
-/// Declares a `DELETE` route under a guard.
-pub fn delete<H, T, S>(handler: H, guard: Guard) -> DeclaredRoute<S>
-where
-    H: Handler<T, S>,
-    T: 'static,
-    S: Clone + Send + Sync + 'static,
-{
-    DeclaredRoute::new(Method::DELETE, axum::routing::delete(handler), guard)
 }
 
 /// The declaration recorded for one route.
