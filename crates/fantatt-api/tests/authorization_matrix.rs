@@ -56,6 +56,88 @@ fn public_guard() -> authz::Guard {
     authz::guard(Capability::Public, authz::platform())
 }
 
+async fn rename_league() -> &'static str {
+    "renamed"
+}
+
+async fn list_league_members() -> &'static str {
+    "members"
+}
+
+async fn assign_member() -> &'static str {
+    "assigned"
+}
+
+async fn list_join_requests() -> &'static str {
+    "requests"
+}
+
+async fn ask_to_join() -> &'static str {
+    "asked"
+}
+
+async fn answer_join_request() -> &'static str {
+    "answered"
+}
+
+async fn list_my_leagues() -> &'static str {
+    "leagues"
+}
+
+/// The G2.4 league stubs: the writes only the league admin carries, the
+/// members every league role reads, and the routes a session reaches.
+fn league_lifecycle_routes(router: DeclaredRouter<AppState>) -> DeclaredRouter<AppState> {
+    let declared = league_read_routes(router);
+    league_write_routes(declared)
+}
+
+/// The routes every league role reads, and a session reaches.
+fn league_read_routes(router: DeclaredRouter<AppState>) -> DeclaredRouter<AppState> {
+    router
+        .route(
+            "/leagues/{league_id}/members",
+            authz::get(list_league_members, read_guard()),
+        )
+        .route(
+            "/leagues/{league_id}/join-requests",
+            authz::get(list_join_requests, read_guard()),
+        )
+        .route(
+            "/leagues/{league_id}/join-requests",
+            authz::post(ask_to_join, session_platform()),
+        )
+        .route(
+            "/api/v2/league-list",
+            authz::get(list_my_leagues, session_platform()),
+        )
+}
+
+/// The routes only the league admin writes.
+fn league_write_routes(router: DeclaredRouter<AppState>) -> DeclaredRouter<AppState> {
+    router
+        .route(LEAGUE_ROUTE, authz::patch(rename_league, admin_guard()))
+        .route(
+            "/leagues/{league_id}/members/{user_id}",
+            authz::put(assign_member, admin_guard()),
+        )
+        .route(
+            "/leagues/{league_id}/join-requests/{request_id}",
+            authz::post(answer_join_request, admin_guard()),
+        )
+}
+
+fn admin_guard() -> authz::Guard {
+    authz::guard(Capability::LeagueWrite, authz::league("league_id"))
+}
+
+fn read_guard() -> authz::Guard {
+    authz::guard(Capability::LeagueRead, authz::league("league_id"))
+}
+
+fn session_platform() -> authz::Guard {
+    authz::guard(Capability::Session, authz::platform())
+}
+
 fn shell_routes(router: DeclaredRouter<AppState>) -> DeclaredRouter<AppState> {
     router
         .route("/healthz", authz::get(health::healthz, public_guard()))
@@ -144,6 +226,7 @@ fn discovery_routes(router: DeclaredRouter<AppState>) -> DeclaredRouter<AppState
 fn matrix_routes() -> (axum::Router<AppState>, authz::RouteTable) {
     let declared = shell_routes(DeclaredRouter::<AppState>::new());
     let declared = league_mutation_routes(declared);
+    let declared = league_lifecycle_routes(declared);
     let declared = admin_routes(declared);
     let declared = identity_routes(declared);
     let declared = account_routes(declared);
@@ -266,6 +349,12 @@ async fn post(shell: &common::Shell, path: &str, cookie: Option<&str>) -> reqwes
 async fn put(shell: &common::Shell, path: &str, cookie: Option<&str>) -> reqwest::Response {
     let client = reqwest::Client::new();
     let request = client.put(format!("{}{}", shell.base_url, path));
+    send(with_cookie(request, cookie)).await
+}
+
+async fn patch(shell: &common::Shell, path: &str, cookie: Option<&str>) -> reqwest::Response {
+    let client = reqwest::Client::new();
+    let request = client.patch(format!("{}{}", shell.base_url, path));
     send(with_cookie(request, cookie)).await
 }
 
@@ -459,4 +548,141 @@ async fn a_denial_names_the_missing_capability() {
     );
     assert_eq!(body["code"], "CAPABILITY_MISSING");
     assert_eq!(body["details"]["capability"], "rosters:write");
+}
+
+/// A second league the matrix walks, to prove a role held in one league never
+/// opens another.
+const OTHER_LEAGUE_ID: &str = "lg_01ARZ3XK7M0C4V6B8N2QWE9RTB";
+
+async fn seed_other_league(pool: &PgPool) {
+    sqlx::query(
+        "INSERT INTO fantatt.users (user_id, email, display_name)
+         VALUES ($1, 'other-owner@example.org', 'other league owner')",
+    )
+    .bind(user_id('Y'))
+    .execute(pool)
+    .await
+    .expect("seed the other owner");
+    sqlx::query(
+        "INSERT INTO fantatt.leagues (league_id, name, slug, owner_id, season_year, budget_minor)
+         VALUES ($1, 'Other League', 'other-league', $2, 2026, 100000)",
+    )
+    .bind(OTHER_LEAGUE_ID)
+    .bind(user_id('Y'))
+    .execute(pool)
+    .await
+    .expect("seed the second league");
+}
+
+fn other_league_route(path: &str) -> String {
+    format!("/leagues/{OTHER_LEAGUE_ID}{path}")
+}
+
+#[tokio::test]
+async fn league_writes_require_the_league_admin() {
+    let shell = boot().await;
+    let path = league_route("");
+    let anonymous = read(&shell, &path, None).await;
+    assert_eq!(anonymous.status(), 403, "anonymous rewrites nothing");
+    for (last, role) in [('B', "MEMBER"), ('C', "MANAGER"), ('D', "COLLABORATOR")] {
+        let cookie = seed_caller(&shell, last, role).await;
+        let response = patch(&shell, &path, Some(&cookie)).await;
+        assert_eq!(response.status(), 403, "{role} rewrites no league");
+    }
+    let admin = seed_caller(&shell, 'E', "LEAGUE_ADMIN").await;
+    let response = patch(&shell, &path, Some(&admin)).await;
+    assert_eq!(response.status(), 200, "the league admin rewrites it");
+    let platform = seed_caller(&shell, 'A', "SUPERADMIN").await;
+    let response = patch(&shell, &path, Some(&platform)).await;
+    assert_eq!(
+        response.status(),
+        200,
+        "the superadmin bypasses league membership"
+    );
+}
+
+#[tokio::test]
+async fn member_management_requires_the_league_admin() {
+    let shell = boot().await;
+    let path = league_route(&format!("/members/{}", user_id('B')));
+    let collaborator = seed_caller(&shell, 'D', "COLLABORATOR").await;
+    let response = put(&shell, &path, Some(&collaborator)).await;
+    assert_eq!(
+        response.status(),
+        403,
+        "a collaborator assigns no membership roles"
+    );
+    let admin = seed_caller(&shell, 'E', "LEAGUE_ADMIN").await;
+    let response = put(&shell, &path, Some(&admin)).await;
+    assert_eq!(response.status(), 200, "the league admin assigns the role");
+}
+
+#[tokio::test]
+async fn join_requests_are_read_by_members_and_asked_by_sessions() {
+    let shell = boot().await;
+    let asks = league_route("/join-requests");
+    let anonymous = post(&shell, &asks, None).await;
+    assert_eq!(anonymous.status(), 403, "anonymous asks nothing");
+    let stranger = seed_user_and_session(&shell, 'F').await;
+    let response = post(&shell, &asks, Some(&stranger)).await;
+    assert_eq!(response.status(), 200, "any session may ask to join");
+    let member = seed_caller(&shell, 'B', "MEMBER").await;
+    let response = post(&shell, &asks, Some(&member)).await;
+    assert_eq!(response.status(), 200, "a member may ask again");
+    let reads = read(&shell, &asks, Some(&member)).await;
+    assert_eq!(reads.status(), 200, "a member reads the requests");
+    let listed = read(&shell, &asks, None).await;
+    assert_eq!(listed.status(), 403, "anonymous reads no requests");
+}
+
+/// Seeds one account holding no membership, and its session.
+async fn seed_user_and_session(shell: &common::Shell, last: char) -> String {
+    seed_user(&shell.pool, last).await;
+    seed_principal(shell, &user_id(last)).await
+}
+
+#[tokio::test]
+async fn join_request_decisions_require_the_league_admin() {
+    let shell = boot().await;
+    let path = league_route(&format!("/join-requests/{}", "01ARZ3XK7M0C4V6B8N2QWE9RTA"));
+    let member = seed_caller(&shell, 'B', "MEMBER").await;
+    let response = post(&shell, &path, Some(&member)).await;
+    assert_eq!(response.status(), 403, "a member answers no request");
+    let admin = seed_caller(&shell, 'E', "LEAGUE_ADMIN").await;
+    let response = post(&shell, &path, Some(&admin)).await;
+    assert_eq!(response.status(), 200, "the league admin answers it");
+}
+
+#[tokio::test]
+async fn a_role_held_in_one_league_never_opens_another() {
+    let shell = boot().await;
+    seed_other_league(&shell.pool).await;
+    let admin = seed_caller(&shell, 'E', "LEAGUE_ADMIN").await;
+    let own = league_route("");
+    let response = patch(&shell, &own, Some(&admin)).await;
+    assert_eq!(response.status(), 200, "the admin writes its own league");
+    let foreign = other_league_route("");
+    let response = patch(&shell, &foreign, Some(&admin)).await;
+    assert_eq!(
+        response.status(),
+        403,
+        "the same admin writes no other league"
+    );
+    let foreign_read = other_league_route("/members");
+    let response = read(&shell, &foreign_read, Some(&admin)).await;
+    assert_eq!(
+        response.status(),
+        403,
+        "the same admin reads no other league's members"
+    );
+}
+
+#[tokio::test]
+async fn the_league_list_serves_every_session() {
+    let shell = boot().await;
+    let anonymous = read(&shell, "/api/v2/league-list", None).await;
+    assert_eq!(anonymous.status(), 403, "anonymous lists no leagues");
+    let member = seed_caller(&shell, 'B', "MEMBER").await;
+    let response = read(&shell, "/api/v2/league-list", Some(&member)).await;
+    assert_eq!(response.status(), 200, "a member lists its leagues");
 }

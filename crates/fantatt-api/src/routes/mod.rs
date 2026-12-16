@@ -181,7 +181,7 @@ fn league_declarations(
             authz::DeclaredRoute::new(
                 Method::POST,
                 with_csrf(state.clone(), post(leagues::accept_invitation)),
-                guarded(Capability::Session),
+                authz::guard(Capability::Session, authz::platform()),
             ),
         )
         .route(
@@ -197,7 +197,7 @@ fn league_declarations(
             authz::DeclaredRoute::new(
                 Method::POST,
                 with_csrf(state.clone(), post(leagues::create_join_request)),
-                guarded(Capability::Session),
+                authz::guard(Capability::Session, authz::platform()),
             ),
         )
         .route(
