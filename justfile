@@ -267,15 +267,25 @@ league-demo: db-migrate
     set -euo pipefail
     export FANTATT__DATABASE__URL="{{db-url}}"
     export FANTATT__CRYPTO__SESSION_SECRET="demo-only-insecure-secret"
+    owner="usr_01ARZ3XK7M0C4V6B8N2QWE9RTA"
+    psql "$FANTATT__DATABASE__URL" -q -c "INSERT INTO fantatt.users (user_id, email, display_name) VALUES ('$owner', 'owner@example.org', 'Demo Owner') ON CONFLICT (user_id) DO NOTHING"
     cargo run --bin fantatt-api &
     server=$!
     trap 'kill "$server" 2>/dev/null || true' EXIT
     jar="$(pwd)/.dev/league-cookies.txt"
     rm -f "$jar"
-    sleep 3
+    for _ in $(seq 1 60); do
+        if curl -sS -o /dev/null --max-time 2 http://127.0.0.1:8080/healthz 2>/dev/null; then
+            break
+        fi
+        sleep 1
+    done
     base="http://127.0.0.1:8080/api/v1"
-    auth() { curl -sS -b "$jar" -c "$jar" -H "x-csrf-token: $token" "$@"; }
     token=$(curl -sS -c "$jar" http://127.0.0.1:8080/auth/csrf | sed -n 's/.*"token":"\([^"]*\)".*/\1/p')
+    session=$(grep "__Host-session" "$jar" | awk '{print $NF}')
+    data=$(printf '{"principal_id":"%s"}' "$owner" | base64 -w0)
+    psql "$FANTATT__DATABASE__URL" -q -c "UPDATE tower_sessions.session SET data = decode('$data', 'base64') WHERE id = '$session'"
+    auth() { curl -sS -b "$jar" -H "x-csrf-token: $token" "$@"; }
     echo "== POST $base/leagues =="
     auth -X POST "$base/leagues" -H 'content-type: application/json' \
         -d '{"name":"Trentino Masters","seasonYear":2027,"ownershipMode":"exclusive","startingBudget":{"amount":1000,"unit":"EUR"},"competitions":[],"settings":{"resellDayOfMonth":7,"rosterLockMode":"submit-or-deadline","lockDeadlineHour":20,"allowWeekOne":false,"benchSubstitution":"automatic"}}' \
@@ -286,9 +296,12 @@ league-demo: db-migrate
     auth -X POST "$base/leagues/$league/invitations" -H 'content-type: application/json' \
         -d '{"email":"bendoni.lorenzo@example.org","role":"MANAGER"}'
     echo
+    echo "== GET $base/leagues/$league/members =="
+    auth -X GET "$base/leagues/$league/members"
+    echo
     echo "== POST $base/leagues/$league/state (OPEN) =="
     auth -X POST "$base/leagues/$league/state" -H 'content-type: application/json' -d '{"to":"OPEN"}'
     echo
     echo "== GET $base/leagues/$league/audit-log =="
-    curl -sS -b "$jar" "$base/leagues/$league/audit-log?limit=5"
+    auth -X GET "$base/leagues/$league/audit-log?limit=5"
     echo
