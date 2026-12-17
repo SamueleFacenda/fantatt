@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO fantatt.audit_log (actor_id, league_id, action, entity_type, entity_id, payload) VALUES ($1, $2, $3, $4, $5, $6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "882ecab9d0686d8cb50abcdfa89fbc9cefb8e19c80a6cb5b63583328a52646ba"
+}

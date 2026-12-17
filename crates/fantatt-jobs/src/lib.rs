@@ -12,6 +12,7 @@ pub mod cost;
 pub mod discovery;
 pub mod identity;
 pub mod ids;
+pub mod leagues;
 pub mod scheduler;
 pub mod store;
 pub mod sweep;

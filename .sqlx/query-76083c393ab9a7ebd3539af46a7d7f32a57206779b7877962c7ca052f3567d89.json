@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO fantatt.memberships (membership_id, league_id, user_id, role, state, remaining_currency, remaining_minor) VALUES ($1, $2, $3, 'LEAGUE_ADMIN', 'ACTIVE', $4, $5)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Bpchar",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "76083c393ab9a7ebd3539af46a7d7f32a57206779b7877962c7ca052f3567d89"
+}

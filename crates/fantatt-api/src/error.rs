@@ -26,6 +26,7 @@ pub enum ProblemType {
     TooManyRequests,
     SessionExpired,
     CapabilityMissing,
+    Conflict,
     Internal,
 }
 
@@ -45,6 +46,7 @@ impl ProblemType {
             Self::TooManyRequests => "too-many-requests",
             Self::SessionExpired => "session-expired",
             Self::CapabilityMissing => "capability-missing",
+            Self::Conflict => "conflict",
             Self::Internal => "internal",
         }
     }
@@ -64,6 +66,7 @@ impl ProblemType {
             Self::TooManyRequests => "The rate limit for this route is exhausted",
             Self::SessionExpired => "The session reached its absolute lifetime",
             Self::CapabilityMissing => "The session lacks the required capability",
+            Self::Conflict => "The request conflicts with the state the resource carries",
             Self::Internal => "The server failed to handle the request",
         }
     }
@@ -81,6 +84,7 @@ impl ProblemType {
             Self::TooManyRequests => StatusCode::TOO_MANY_REQUESTS,
             Self::SessionExpired => StatusCode::UNAUTHORIZED,
             Self::CapabilityMissing => StatusCode::FORBIDDEN,
+            Self::Conflict => StatusCode::CONFLICT,
             Self::Internal => StatusCode::INTERNAL_SERVER_ERROR,
         }
     }
@@ -178,7 +182,7 @@ fn problem_type_for_status(status: StatusCode) -> ProblemType {
 mod tests {
     use super::*;
 
-    fn all_kinds() -> [ProblemType; 14] {
+    fn all_kinds() -> [ProblemType; 15] {
         [
             ProblemType::RouteNotFound,
             ProblemType::ResourceNotFound,
@@ -193,6 +197,7 @@ mod tests {
             ProblemType::TooManyRequests,
             ProblemType::SessionExpired,
             ProblemType::CapabilityMissing,
+            ProblemType::Conflict,
             ProblemType::Internal,
         ]
     }

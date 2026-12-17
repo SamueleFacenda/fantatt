@@ -7,7 +7,7 @@ use axum::Extension;
 use axum::Router;
 use axum::http::Method;
 use axum::middleware::{from_fn, from_fn_with_state};
-use axum::routing::{MethodRouter, delete, post};
+use axum::routing::{MethodRouter, delete, patch, post, put};
 
 use fantatt_core::authz::Capability;
 
@@ -21,6 +21,7 @@ pub mod auth;
 pub mod csp_report;
 pub mod discovery;
 pub mod health;
+pub mod leagues;
 pub mod reconciliation;
 
 pub fn build_router(state: AppState) -> Router {
@@ -67,7 +68,146 @@ fn with_authorization(
 fn shell_declarations(state: AppState) -> DeclaredRouter<AppState> {
     let revoke = with_csrf(state.clone(), delete(auth::revoke_session));
     let shell = shell_routes(revoke);
-    admin_declarations(discovery_declarations(shell), state)
+    let discovered = discovery_declarations(shell);
+    let admin = admin_declarations(discovered, state.clone());
+    league_declarations(admin, &state)
+}
+
+/// The league reads, each with the capability it serves under.
+#[allow(clippy::too_many_lines)]
+fn league_reads(
+    shell: DeclaredRouter<AppState>,
+    guarded: impl Fn(Capability) -> Guard,
+) -> DeclaredRouter<AppState> {
+    shell
+        .route(
+            leagues::LEAGUE_PATH,
+            authz::get(leagues::read_league, guarded(Capability::LeagueRead)),
+        )
+        .route(
+            leagues::MEMBERS_PATH,
+            authz::get(leagues::list_members, guarded(Capability::LeagueRead)),
+        )
+        .route(
+            leagues::INVITATIONS_PATH,
+            authz::get(leagues::list_invitations, guarded(Capability::LeagueRead)),
+        )
+        .route(
+            leagues::JOIN_REQUESTS_PATH,
+            authz::get(leagues::list_join_requests, guarded(Capability::LeagueRead)),
+        )
+        .route(
+            leagues::AUDIT_PATH,
+            authz::get(leagues::read_audit_log, guarded(Capability::LeagueRead)),
+        )
+}
+
+/// why: the league surface declares one capability per route, so the
+/// declaration table names what each of them serves under.
+#[allow(clippy::too_many_lines)]
+fn league_declarations(
+    shell: DeclaredRouter<AppState>,
+    state: &AppState,
+) -> DeclaredRouter<AppState> {
+    let league = authz::league("league_id");
+    let guarded = |capability| authz::guard(capability, league);
+    let reads = league_reads(shell, guarded);
+    let listing = reads.route(
+        leagues::LEAGUES_PATH,
+        authz::get(
+            leagues::list_leagues,
+            authz::guard(Capability::Session, authz::platform()),
+        ),
+    );
+    listing
+        .route(
+            leagues::LEAGUES_PATH,
+            authz::DeclaredRoute::new(
+                Method::POST,
+                with_csrf(state.clone(), post(leagues::create_league)),
+                authz::guard(Capability::Session, authz::platform()),
+            ),
+        )
+        .route(
+            leagues::LEAGUE_PATH,
+            authz::DeclaredRoute::new(
+                Method::PATCH,
+                with_csrf(state.clone(), patch(leagues::update_league)),
+                guarded(Capability::LeagueWrite),
+            ),
+        )
+        .route(
+            leagues::LEAGUE_PATH,
+            authz::DeclaredRoute::new(
+                Method::DELETE,
+                with_csrf(state.clone(), delete(leagues::delete_league)),
+                guarded(Capability::LeagueWrite),
+            ),
+        )
+        .route(
+            leagues::STATE_PATH,
+            authz::DeclaredRoute::new(
+                Method::POST,
+                with_csrf(state.clone(), post(leagues::change_league_state)),
+                guarded(Capability::LeagueWrite),
+            ),
+        )
+        .route(
+            leagues::MEMBER_ROLE_PATH,
+            authz::DeclaredRoute::new(
+                Method::PUT,
+                with_csrf(state.clone(), put(leagues::assign_member_role)),
+                guarded(Capability::LeagueWrite),
+            ),
+        )
+        .route(
+            leagues::MEMBER_ROLE_PATH,
+            authz::DeclaredRoute::new(
+                Method::DELETE,
+                with_csrf(state.clone(), delete(leagues::remove_member)),
+                guarded(Capability::LeagueWrite),
+            ),
+        )
+        .route(
+            leagues::INVITATIONS_PATH,
+            authz::DeclaredRoute::new(
+                Method::POST,
+                with_csrf(state.clone(), post(leagues::create_invitation)),
+                guarded(Capability::RostersWrite),
+            ),
+        )
+        .route(
+            leagues::INVITATION_ACCEPT_PATH,
+            authz::DeclaredRoute::new(
+                Method::POST,
+                with_csrf(state.clone(), post(leagues::accept_invitation)),
+                authz::guard(Capability::Session, authz::platform()),
+            ),
+        )
+        .route(
+            leagues::INVITATION_REVOKE_PATH,
+            authz::DeclaredRoute::new(
+                Method::POST,
+                with_csrf(state.clone(), post(leagues::revoke_invitation)),
+                guarded(Capability::RostersWrite),
+            ),
+        )
+        .route(
+            leagues::JOIN_REQUESTS_PATH,
+            authz::DeclaredRoute::new(
+                Method::POST,
+                with_csrf(state.clone(), post(leagues::create_join_request)),
+                authz::guard(Capability::Session, authz::platform()),
+            ),
+        )
+        .route(
+            leagues::JOIN_REQUEST_PATH,
+            authz::DeclaredRoute::new(
+                Method::POST,
+                with_csrf(state.clone(), post(leagues::answer_join_request)),
+                guarded(Capability::LeagueWrite),
+            ),
+        )
 }
 
 /// why: the discovery reads serve anonymous visitors, so every one of them

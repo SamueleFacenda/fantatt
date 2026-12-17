@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT budget_currency AS \"budget_currency!\", budget_minor FROM fantatt.leagues WHERE league_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "budget_currency!",
+        "type_info": "Bpchar",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "budget_currency"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "budget_minor",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "budget_minor"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "45b30e13f61939222e9709208590880f7b1f49fdc18ff1e049ccac305d41d03d"
+}

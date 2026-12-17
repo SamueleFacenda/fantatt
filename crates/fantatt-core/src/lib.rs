@@ -14,6 +14,8 @@ pub mod error;
 pub mod idempotency;
 pub mod identity;
 pub mod ids;
+pub mod invitation;
+pub mod join_request;
 pub mod league;
 pub mod matchday;
 pub mod membership;

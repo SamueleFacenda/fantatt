@@ -1,0 +1,78 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT l.league_id, l.name, l.slug, l.season_year, l.state FROM fantatt.leagues l JOIN fantatt.memberships m ON m.league_id = l.league_id WHERE m.user_id = $1 AND l.league_id < COALESCE($2, 'ZZZZZZZZZZZZZZZZZZZZZZZZZZ') ORDER BY l.league_id DESC LIMIT $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "league_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "league_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "slug",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "slug"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "season_year",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "season_year"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "state",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "state"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "17e7b23dc27fd1a8499b9314a89178e22c6a27dc899d446a32b3b4888f6930f1"
+}

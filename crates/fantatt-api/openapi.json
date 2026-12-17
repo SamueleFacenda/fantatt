@@ -419,6 +419,1293 @@
         }
       }
     },
+    "/api/v1/leagues": {
+      "get": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "The leagues the caller plays in, or every league for a superadmin.",
+        "operationId": "list_leagues",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            },
+            "example": 50
+          },
+          {
+            "name": "before",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            },
+            "example": 12
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The leagues the caller plays in, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaguePage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The leagues are unreadable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Creates one league and its owner membership.",
+        "operationId": "create_league",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewLeague"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "The league the organizer created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueRow"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not organize a league",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Another league already carries that slug",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A stated value is outside the grammar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The league could not be written",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leagues/{league_id}": {
+      "get": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Reads one league with its settings.",
+        "operationId": "read_league",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "path",
+            "description": "The league to read",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The league and its settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueRow"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No league carries that id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The league is unreadable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Deletes one league that never left draft.",
+        "operationId": "delete_league",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "path",
+            "description": "The league to delete",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The league is gone, its audit trail stays"
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not delete this league",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No league carries that id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The league already runs and is archived instead",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Rewrites one league's naming, calendar and settings.",
+        "operationId": "update_league",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "path",
+            "description": "The league to rewrite",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeagueUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The league as it now stands",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueRow"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not rewrite this league",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No league carries that id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Another league already carries that slug",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A stated value is outside the grammar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leagues/{league_id}/audit-log": {
+      "get": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Reads one league's audit entries, newest first.",
+        "operationId": "read_audit_log",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "path",
+            "description": "The league to read",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            },
+            "example": 50
+          },
+          {
+            "name": "before",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            },
+            "example": 12
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The audit entries, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditPageRow"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No league carries that id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The audit log is unreadable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leagues/{league_id}/invitations": {
+      "get": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Lists one league's invitations.",
+        "operationId": "list_invitations",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "path",
+            "description": "The league to read",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The invitations, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InvitationRow"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No league carries that id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The invitations are unreadable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Offers one address a role in the league, and returns the invitation link.",
+        "operationId": "create_invitation",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "path",
+            "description": "The league to invite into",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvitationSummary"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "The invitation and the link its token carries",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationGrantRow"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not invite",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No league carries that id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The address or the role is outside the grammar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leagues/{league_id}/invitations/{invitation_id}/revoke": {
+      "post": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Closes one invitation the league no longer offers.",
+        "operationId": "revoke_invitation",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "path",
+            "description": "The league to write",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "invitation_id",
+            "in": "path",
+            "description": "The invitation to close",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The invitation is closed"
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not invite",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The invitation already answered",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leagues/{league_id}/invitations/{token}/accept": {
+      "post": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Accepts one invitation link, joining the league it opens.",
+        "operationId": "accept_invitation",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "path",
+            "description": "The league the link opens",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "description": "The token the link carries",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The league the caller joined",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueRow"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No invitation carries that token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The link already answered, expired, or was revoked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The link carries another address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leagues/{league_id}/join-requests": {
+      "get": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Lists one league's join requests.",
+        "operationId": "list_join_requests",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "path",
+            "description": "The league to read",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The requests, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/JoinRequestRow"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No league carries that id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The requests are unreadable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Records one request to join a league.",
+        "operationId": "create_join_request",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "path",
+            "description": "The league to join",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MembershipRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "The request the manager recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JoinRequestRow"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No league carries that id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The league takes no requests, or one is already pending",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The requested role cannot be granted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leagues/{league_id}/join-requests/{request_id}": {
+      "post": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Answers one join request, granting the role it asked for on an approval.",
+        "operationId": "answer_join_request",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "path",
+            "description": "The league to write",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "path",
+            "description": "The request to answer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JoinRequestDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The request as it now stands",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JoinRequestRow"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not answer requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No request carries that id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request already answered",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leagues/{league_id}/members": {
+      "get": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Lists one league's members and their roles.",
+        "operationId": "list_members",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "path",
+            "description": "The league to read",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The members, oldest membership first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MemberRow"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No league carries that id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The members are unreadable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leagues/{league_id}/members/{user_id}": {
+      "put": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Assigns one member a new role.",
+        "operationId": "assign_member_role",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "path",
+            "description": "The league to write",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "description": "The member to move",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The member as it now stands",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberRow"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not assign roles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The league or the member does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The role cannot be granted in a league",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Takes one member out of the league.",
+        "operationId": "remove_member",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "path",
+            "description": "The league to write",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "description": "The member to remove",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The member leaves, the audit log says who"
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not remove members",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The member does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The league keeps its owner",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leagues/{league_id}/state": {
+      "post": {
+        "tags": [
+          "crate::routes::leagues"
+        ],
+        "summary": "Moves one league through its lifecycle.",
+        "operationId": "change_league_state",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "path",
+            "description": "The league to move",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeagueTransition"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The league as it now stands",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueRow"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not move this league",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No league carries that id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The league cannot make that move",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/matchdays/{matchday_id}": {
       "get": {
         "tags": [
@@ -923,6 +2210,78 @@
           }
         }
       },
+      "AuditEntryRow": {
+        "type": "object",
+        "description": "One audit entry as the reads return it.",
+        "required": [
+          "entryId",
+          "action",
+          "payload",
+          "prevHash",
+          "entryHash",
+          "createdAt"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "example": "league.state_changed"
+          },
+          "actorId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "entityId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "entityType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "entryHash": {
+            "type": "string"
+          },
+          "entryId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "payload": {},
+          "prevHash": {
+            "type": "string"
+          }
+        }
+      },
+      "AuditPageRow": {
+        "type": "object",
+        "description": "One page of audit entries, newest first.",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditEntryRow"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          }
+        }
+      },
       "CandidatePlayer": {
         "type": "object",
         "description": "One candidate of a queued ambiguity.",
@@ -1097,6 +2456,349 @@
           }
         }
       },
+      "InvitationGrantRow": {
+        "type": "object",
+        "description": "The invitation the caller reads back, beside the token its link carries.",
+        "required": [
+          "invitationId",
+          "email",
+          "role",
+          "inviteLink",
+          "expiresAt"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string"
+          },
+          "invitationId": {
+            "type": "string"
+          },
+          "inviteLink": {
+            "type": "string",
+            "example": "https://fantatt.org/join/0f1e..."
+          },
+          "role": {
+            "type": "string",
+            "example": "MANAGER"
+          }
+        }
+      },
+      "InvitationRow": {
+        "type": "object",
+        "description": "One invitation as the reads return it.",
+        "required": [
+          "invitationId",
+          "leagueId",
+          "email",
+          "role",
+          "state",
+          "invitedBy",
+          "expiresAt"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string"
+          },
+          "invitationId": {
+            "type": "string"
+          },
+          "invitedBy": {
+            "type": "string"
+          },
+          "leagueId": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "example": "MANAGER"
+          },
+          "state": {
+            "type": "string",
+            "example": "PENDING"
+          }
+        }
+      },
+      "InvitationSummary": {
+        "type": "object",
+        "description": "What an organizer states to invite one address.",
+        "required": [
+          "email",
+          "role"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "example": "MANAGER"
+          }
+        }
+      },
+      "JoinRequestDecision": {
+        "type": "object",
+        "description": "What an organizer states to answer one request with.",
+        "required": [
+          "approved"
+        ],
+        "properties": {
+          "approved": {
+            "type": "boolean"
+          }
+        }
+      },
+      "JoinRequestRow": {
+        "type": "object",
+        "description": "One join request as the reads return it.",
+        "required": [
+          "requestId",
+          "leagueId",
+          "userId",
+          "displayName",
+          "email",
+          "requestedRole",
+          "state",
+          "createdAt"
+        ],
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "decidedBy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "leagueId": {
+            "type": "string"
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "requestedRole": {
+            "type": "string",
+            "example": "MANAGER"
+          },
+          "respondedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "example": "PENDING"
+          },
+          "userId": {
+            "type": "string"
+          }
+        }
+      },
+      "LeaguePage": {
+        "type": "object",
+        "description": "One page of leagues.",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LeagueSummary"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "LeagueRow": {
+        "type": "object",
+        "description": "One league as the reads return it.",
+        "required": [
+          "leagueId",
+          "name",
+          "slug",
+          "ownerId",
+          "seasonYear",
+          "ownershipMode",
+          "state",
+          "startingBudget",
+          "competitions",
+          "settings"
+        ],
+        "properties": {
+          "competitions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "leagueId": {
+            "type": "string",
+            "example": "lg_01ARZ3XK7M0C4V6B8N2QWE9RTA"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "ownershipMode": {
+            "type": "string",
+            "example": "exclusive"
+          },
+          "seasonYear": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/LeagueSettingsRow"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "startingBudget": {
+            "$ref": "#/components/schemas/MoneyRow"
+          },
+          "state": {
+            "type": "string",
+            "example": "DRAFT"
+          }
+        }
+      },
+      "LeagueSettingsRow": {
+        "type": "object",
+        "description": "The runtime configuration a league carries (docs/07-api-spec.md §5).",
+        "required": [
+          "resellDayOfMonth",
+          "rosterLockMode",
+          "lockDeadlineHour",
+          "allowWeekOne",
+          "benchSubstitution"
+        ],
+        "properties": {
+          "allowWeekOne": {
+            "type": "boolean"
+          },
+          "benchSubstitution": {
+            "type": "string",
+            "example": "automatic"
+          },
+          "lockDeadlineHour": {
+            "type": "integer",
+            "format": "int32",
+            "example": 20,
+            "minimum": 0
+          },
+          "resellDayOfMonth": {
+            "type": "integer",
+            "format": "int32",
+            "example": 7,
+            "minimum": 0
+          },
+          "rosterLockMode": {
+            "type": "string",
+            "example": "submit-or-deadline"
+          }
+        }
+      },
+      "LeagueSummary": {
+        "type": "object",
+        "description": "One league in a list.",
+        "required": [
+          "leagueId",
+          "name",
+          "slug",
+          "seasonYear",
+          "state"
+        ],
+        "properties": {
+          "leagueId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "seasonYear": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "LeagueTransition": {
+        "type": "object",
+        "description": "The lifecycle move one organizer asks for.",
+        "required": [
+          "to"
+        ],
+        "properties": {
+          "to": {
+            "type": "string",
+            "example": "AUCTION"
+          }
+        }
+      },
+      "LeagueUpdate": {
+        "type": "object",
+        "description": "What an organizer states to rename a league, replace its calendar, or\nchange its settings.",
+        "required": [
+          "name",
+          "slug",
+          "seasonYear",
+          "competitions",
+          "settings"
+        ],
+        "properties": {
+          "competitions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "seasonYear": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/LeagueSettingsRow"
+          },
+          "slug": {
+            "type": "string"
+          }
+        }
+      },
       "MatchdayDetail": {
         "type": "object",
         "description": "One matchday with the ties its referto kept.",
@@ -1165,6 +2867,135 @@
           },
           "status": {
             "type": "string"
+          }
+        }
+      },
+      "MemberRow": {
+        "type": "object",
+        "description": "One member as the reads return it.",
+        "required": [
+          "userId",
+          "displayName",
+          "email",
+          "role",
+          "state",
+          "joinedAt",
+          "remainingBudget"
+        ],
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "joinedAt": {
+            "type": "string"
+          },
+          "remainingBudget": {
+            "$ref": "#/components/schemas/MoneyRow"
+          },
+          "role": {
+            "type": "string",
+            "example": "MANAGER"
+          },
+          "state": {
+            "type": "string",
+            "example": "ACTIVE"
+          },
+          "userId": {
+            "type": "string"
+          }
+        }
+      },
+      "MemberUpdate": {
+        "type": "object",
+        "description": "What an organizer states to move one member to another role.",
+        "required": [
+          "role"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "example": "COLLABORATOR"
+          }
+        }
+      },
+      "MembershipRequest": {
+        "type": "object",
+        "description": "What a manager states to ask to join a league.",
+        "required": [
+          "requestedRole"
+        ],
+        "properties": {
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestedRole": {
+            "type": "string",
+            "example": "MANAGER"
+          }
+        }
+      },
+      "MoneyRow": {
+        "type": "object",
+        "description": "One money amount on the wire: the units and the currency (docs/07 §1).",
+        "required": [
+          "amount",
+          "unit"
+        ],
+        "properties": {
+          "amount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 1000,
+            "minimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "example": "EUR"
+          }
+        }
+      },
+      "NewLeague": {
+        "type": "object",
+        "description": "What a caller states to create a league.",
+        "required": [
+          "name",
+          "seasonYear",
+          "ownershipMode",
+          "startingBudget",
+          "competitions",
+          "settings"
+        ],
+        "properties": {
+          "competitions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string",
+            "example": "Trentino Masters"
+          },
+          "ownershipMode": {
+            "type": "string",
+            "example": "exclusive"
+          },
+          "seasonYear": {
+            "type": "integer",
+            "format": "int32",
+            "example": 2027
+          },
+          "settings": {
+            "$ref": "#/components/schemas/LeagueSettingsRow"
+          },
+          "startingBudget": {
+            "$ref": "#/components/schemas/MoneyRow"
           }
         }
       },

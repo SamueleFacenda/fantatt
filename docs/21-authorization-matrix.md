@@ -123,6 +123,11 @@ submit, only the superadmin reaches the admin surface, a session route serves
 its own account and refuses another's, and the undeclared route denies
 everyone.
 
+The league lifecycle routes of [25-leagues.md](25-leagues.md) §9 join the
+walk: the writes only the league admin carries, the reads every league role
+reads, and the object-level check that a role held in one league never opens
+another.
+
 ## 6. Configuration
 
 `[authz]` holds one key, `superadmins`, a list of user ids set as a config
@@ -134,5 +139,3 @@ that does not name a user id.
 
 - Audit-log rows on denial, with the append-only hash chain of G2.4; the deny
   path logs a structured event until then.
-- Reconciling `MembershipRole` (owner/manager) with the five-role capability
-  model, when league lifecycle work needs one role type (G2.4).

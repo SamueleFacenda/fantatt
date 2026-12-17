@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT state, ownership_mode FROM fantatt.leagues WHERE league_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "state",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "ownership_mode",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "ownership_mode"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "3f6f80363db2a5059dccad7756dcf28b08ea933e979484463ffb895a062561bd"
+}

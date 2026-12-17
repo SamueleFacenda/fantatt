@@ -100,6 +100,20 @@ League (aggregate root)
   state             DRAFT | OPEN | AUCTION | ROSTERING | ACTIVE | ARCHIVED
   settings          LeagueSettings (money, caps, privacy)
 
+Invitation (aggregate root)
+  invitationId
+  leagueId, email, role, invitedBy
+  state             PENDING | ACCEPTED | REVOKED | EXPIRED
+  expiresAt         timestamp
+  tokenHash         digest of the one-time acceptance token
+
+JoinRequest (aggregate root)
+  requestId
+  leagueId, managerId, requestedRole, message
+  state             PENDING | APPROVED | REJECTED
+  decidedBy         organizer
+  respondedAt       timestamp
+
 Membership (aggregate root)
   leagueId, managerId, role, joinedAt, budget, state
 

@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO fantatt.invitations (invitation_id, league_id, email, role, token_hash, invited_by, state, expires_at) VALUES ($1, $2, $3, $4, $5, $6, 'PENDING', $7)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "92150f398b9a0deac770d58b9d1baee2d1e55d01bbee9de174ab20106c24984e"
+}

@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) FROM fantatt.memberships m JOIN fantatt.users u ON u.user_id = m.user_id WHERE m.league_id = $1 AND lower(u.email) = $2 AND m.state = 'ACTIVE'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "61619c6e2d9b060ece209131717b139ed4e31e5de36c70e7987f6e16fac96f9d"
+}

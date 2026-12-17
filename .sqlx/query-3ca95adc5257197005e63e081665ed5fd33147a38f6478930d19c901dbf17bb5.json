@@ -1,0 +1,155 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT league_id, name, slug, owner_id, season_year, ownership_mode, state, budget_currency::text AS \"budget_currency!\", budget_minor, competitions, settings, resell_day_of_month FROM fantatt.leagues WHERE league_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "league_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "league_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "slug",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "slug"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "owner_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "owner_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "season_year",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "season_year"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "ownership_mode",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "ownership_mode"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "state",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "budget_currency!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 8,
+        "name": "budget_minor",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "budget_minor"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "competitions",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "competitions"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "settings",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "settings"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "resell_day_of_month",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "fantatt.leagues",
+            "name": "resell_day_of_month"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      null,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "3ca95adc5257197005e63e081665ed5fd33147a38f6478930d19c901dbf17bb5"
+}
