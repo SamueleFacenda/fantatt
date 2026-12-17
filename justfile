@@ -258,3 +258,37 @@ api-demo: db-migrate
     echo
     echo "== GET /openapi.json (first lines) =="
     curl -sS http://127.0.0.1:8080/openapi.json | head -8
+
+# Demo the league lifecycle (G2.4): create a league, invite a second
+# account, accept the invitation through its link, move the league through
+# its lifecycle, and read the audit entries each mutation appended.
+league-demo: db-migrate
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export FANTATT__DATABASE__URL="{{db-url}}"
+    export FANTATT__CRYPTO__SESSION_SECRET="demo-only-insecure-secret"
+    cargo run --bin fantatt-api &
+    server=$!
+    trap 'kill "$server" 2>/dev/null || true' EXIT
+    jar="$(pwd)/.dev/league-cookies.txt"
+    rm -f "$jar"
+    sleep 3
+    base="http://127.0.0.1:8080/api/v1"
+    auth() { curl -sS -b "$jar" -c "$jar" -H "x-csrf-token: $token" "$@"; }
+    token=$(curl -sS -c "$jar" http://127.0.0.1:8080/auth/csrf | sed -n 's/.*"token":"\([^"]*\)".*/\1/p')
+    echo "== POST $base/leagues =="
+    auth -X POST "$base/leagues" -H 'content-type: application/json' \
+        -d '{"name":"Trentino Masters","seasonYear":2027,"ownershipMode":"exclusive","startingBudget":{"amount":1000,"unit":"EUR"},"competitions":[],"settings":{"resellDayOfMonth":7,"rosterLockMode":"submit-or-deadline","lockDeadlineHour":20,"allowWeekOne":false,"benchSubstitution":"automatic"}}' \
+        | tee "$(pwd)/.dev/league.json"
+    echo
+    league=$(sed -n 's/.*"leagueId":"\([^"]*\)".*/\1/p' "$(pwd)/.dev/league.json")
+    echo "== POST $base/leagues/$league/invitations =="
+    auth -X POST "$base/leagues/$league/invitations" -H 'content-type: application/json' \
+        -d '{"email":"bendoni.lorenzo@example.org","role":"MANAGER"}'
+    echo
+    echo "== POST $base/leagues/$league/state (OPEN) =="
+    auth -X POST "$base/leagues/$league/state" -H 'content-type: application/json' -d '{"to":"OPEN"}'
+    echo
+    echo "== GET $base/leagues/$league/audit-log =="
+    curl -sS -b "$jar" "$base/leagues/$league/audit-log?limit=5"
+    echo

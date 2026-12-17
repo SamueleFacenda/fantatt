@@ -50,7 +50,7 @@ tests need no service, container, or network port.
 | Sessions | `tower_sessions.session` | DDL mirrors the tower-sessions session table; the store is implemented in `fantatt-api` on the workspace sqlx (ADR-010) |
 | Identity | `players`, `player_ratings`, `identity_aliases`, `identity_ambiguity_queue` | Ratings are bitemporal; ambiguous identities are queued, never auto-merged. `players.gender` is nullable: a FITET surface states a gender only where a ranking section or an athlete sheet does, so the reconciliation path (which creates players from classification entries that always carry SESSO) keeps the value while the fixture seed carries the stated absence |
 | Competitions | `teams`, `competitions`, `matchdays`, `ties`, `appearances` | `appearances` is the input surface of the scoring engine (INV-13) |
-| Leagues | `leagues`, `memberships`, `squads`, `slots`, `submissions` | `submissions` stores the rule trace and proof reference of each commit |
+| Leagues | `leagues`, `memberships`, `invitations`, `join_requests`, `squads`, `slots`, `submissions` | `submissions` stores the rule trace and proof reference of each commit. `leagues.competitions` carries the championships a league counts; `join_requests` keeps one pending request per manager per league through a unique partial index (G2.4) |
 | Derived | `cost_index` | One published price per player per league; each row names the ruleset version and the derivation commit that produced it (G2.3) |
 | Auctions | `lots`, `offers`, `bids` | Placeholders until G5.2 refines the aggregates |
 | Tournaments | `tournaments`, `predictions` | Bracket shape lives in `tournaments.bracket` (G1.11 fills it) |
