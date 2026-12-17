@@ -2214,48 +2214,48 @@
         "type": "object",
         "description": "One audit entry as the reads return it.",
         "required": [
-          "entry_id",
+          "entryId",
           "action",
           "payload",
-          "prev_hash",
-          "entry_hash",
-          "created_at"
+          "prevHash",
+          "entryHash",
+          "createdAt"
         ],
         "properties": {
           "action": {
             "type": "string",
             "example": "league.state_changed"
           },
-          "actor_id": {
+          "actorId": {
             "type": [
               "string",
               "null"
             ]
           },
-          "created_at": {
+          "createdAt": {
             "type": "string"
           },
-          "entity_id": {
+          "entityId": {
             "type": [
               "string",
               "null"
             ]
           },
-          "entity_type": {
+          "entityType": {
             "type": [
               "string",
               "null"
             ]
           },
-          "entry_hash": {
+          "entryHash": {
             "type": "string"
           },
-          "entry_id": {
+          "entryId": {
             "type": "integer",
             "format": "int64"
           },
           "payload": {},
-          "prev_hash": {
+          "prevHash": {
             "type": "string"
           }
         }
@@ -2273,7 +2273,7 @@
               "$ref": "#/components/schemas/AuditEntryRow"
             }
           },
-          "next_cursor": {
+          "nextCursor": {
             "type": [
               "integer",
               "null"
@@ -2460,23 +2460,23 @@
         "type": "object",
         "description": "The invitation the caller reads back, beside the token its link carries.",
         "required": [
-          "invitation_id",
+          "invitationId",
           "email",
           "role",
-          "invite_link",
-          "expires_at"
+          "inviteLink",
+          "expiresAt"
         ],
         "properties": {
           "email": {
             "type": "string"
           },
-          "expires_at": {
+          "expiresAt": {
             "type": "string"
           },
-          "invitation_id": {
+          "invitationId": {
             "type": "string"
           },
-          "invite_link": {
+          "inviteLink": {
             "type": "string",
             "example": "https://fantatt.org/join/0f1e..."
           },
@@ -2490,28 +2490,28 @@
         "type": "object",
         "description": "One invitation as the reads return it.",
         "required": [
-          "invitation_id",
-          "league_id",
+          "invitationId",
+          "leagueId",
           "email",
           "role",
           "state",
-          "invited_by",
-          "expires_at"
+          "invitedBy",
+          "expiresAt"
         ],
         "properties": {
           "email": {
             "type": "string"
           },
-          "expires_at": {
+          "expiresAt": {
             "type": "string"
           },
-          "invitation_id": {
+          "invitationId": {
             "type": "string"
           },
-          "invited_by": {
+          "invitedBy": {
             "type": "string"
           },
-          "league_id": {
+          "leagueId": {
             "type": "string"
           },
           "role": {
@@ -2557,32 +2557,32 @@
         "type": "object",
         "description": "One join request as the reads return it.",
         "required": [
-          "request_id",
-          "league_id",
-          "user_id",
-          "display_name",
+          "requestId",
+          "leagueId",
+          "userId",
+          "displayName",
           "email",
-          "requested_role",
+          "requestedRole",
           "state",
-          "created_at"
+          "createdAt"
         ],
         "properties": {
-          "created_at": {
+          "createdAt": {
             "type": "string"
           },
-          "decided_by": {
+          "decidedBy": {
             "type": [
               "string",
               "null"
             ]
           },
-          "display_name": {
+          "displayName": {
             "type": "string"
           },
           "email": {
             "type": "string"
           },
-          "league_id": {
+          "leagueId": {
             "type": "string"
           },
           "message": {
@@ -2591,14 +2591,14 @@
               "null"
             ]
           },
-          "request_id": {
+          "requestId": {
             "type": "string"
           },
-          "requested_role": {
+          "requestedRole": {
             "type": "string",
             "example": "MANAGER"
           },
-          "responded_at": {
+          "respondedAt": {
             "type": [
               "string",
               "null"
@@ -2608,7 +2608,7 @@
             "type": "string",
             "example": "PENDING"
           },
-          "user_id": {
+          "userId": {
             "type": "string"
           }
         }
@@ -2626,7 +2626,7 @@
               "$ref": "#/components/schemas/LeagueSummary"
             }
           },
-          "next_cursor": {
+          "nextCursor": {
             "type": [
               "string",
               "null"
@@ -2638,14 +2638,14 @@
         "type": "object",
         "description": "One league as the reads return it.",
         "required": [
-          "league_id",
+          "leagueId",
           "name",
           "slug",
-          "owner_id",
-          "season_year",
-          "ownership_mode",
+          "ownerId",
+          "seasonYear",
+          "ownershipMode",
           "state",
-          "starting_budget",
+          "startingBudget",
           "competitions",
           "settings"
         ],
@@ -2656,21 +2656,21 @@
               "type": "string"
             }
           },
-          "league_id": {
+          "leagueId": {
             "type": "string",
             "example": "lg_01ARZ3XK7M0C4V6B8N2QWE9RTA"
           },
           "name": {
             "type": "string"
           },
-          "owner_id": {
+          "ownerId": {
             "type": "string"
           },
-          "ownership_mode": {
+          "ownershipMode": {
             "type": "string",
             "example": "exclusive"
           },
-          "season_year": {
+          "seasonYear": {
             "type": "integer",
             "format": "int32"
           },
@@ -2680,7 +2680,7 @@
           "slug": {
             "type": "string"
           },
-          "starting_budget": {
+          "startingBudget": {
             "$ref": "#/components/schemas/MoneyRow"
           },
           "state": {
@@ -2693,33 +2693,33 @@
         "type": "object",
         "description": "The runtime configuration a league carries (docs/07-api-spec.md §5).",
         "required": [
-          "resell_day_of_month",
-          "roster_lock_mode",
-          "lock_deadline_hour",
-          "allow_week_one",
-          "bench_substitution"
+          "resellDayOfMonth",
+          "rosterLockMode",
+          "lockDeadlineHour",
+          "allowWeekOne",
+          "benchSubstitution"
         ],
         "properties": {
-          "allow_week_one": {
+          "allowWeekOne": {
             "type": "boolean"
           },
-          "bench_substitution": {
+          "benchSubstitution": {
             "type": "string",
             "example": "automatic"
           },
-          "lock_deadline_hour": {
+          "lockDeadlineHour": {
             "type": "integer",
             "format": "int32",
             "example": 20,
             "minimum": 0
           },
-          "resell_day_of_month": {
+          "resellDayOfMonth": {
             "type": "integer",
             "format": "int32",
             "example": 7,
             "minimum": 0
           },
-          "roster_lock_mode": {
+          "rosterLockMode": {
             "type": "string",
             "example": "submit-or-deadline"
           }
@@ -2729,20 +2729,20 @@
         "type": "object",
         "description": "One league in a list.",
         "required": [
-          "league_id",
+          "leagueId",
           "name",
           "slug",
-          "season_year",
+          "seasonYear",
           "state"
         ],
         "properties": {
-          "league_id": {
+          "leagueId": {
             "type": "string"
           },
           "name": {
             "type": "string"
           },
-          "season_year": {
+          "seasonYear": {
             "type": "integer",
             "format": "int32"
           },
@@ -2773,7 +2773,7 @@
         "required": [
           "name",
           "slug",
-          "season_year",
+          "seasonYear",
           "competitions",
           "settings"
         ],
@@ -2787,7 +2787,7 @@
           "name": {
             "type": "string"
           },
-          "season_year": {
+          "seasonYear": {
             "type": "integer",
             "format": "int32"
           },
@@ -2874,25 +2874,25 @@
         "type": "object",
         "description": "One member as the reads return it.",
         "required": [
-          "user_id",
-          "display_name",
+          "userId",
+          "displayName",
           "email",
           "role",
           "state",
-          "joined_at",
-          "remaining_budget"
+          "joinedAt",
+          "remainingBudget"
         ],
         "properties": {
-          "display_name": {
+          "displayName": {
             "type": "string"
           },
           "email": {
             "type": "string"
           },
-          "joined_at": {
+          "joinedAt": {
             "type": "string"
           },
-          "remaining_budget": {
+          "remainingBudget": {
             "$ref": "#/components/schemas/MoneyRow"
           },
           "role": {
@@ -2903,7 +2903,7 @@
             "type": "string",
             "example": "ACTIVE"
           },
-          "user_id": {
+          "userId": {
             "type": "string"
           }
         }
@@ -2925,7 +2925,7 @@
         "type": "object",
         "description": "What a manager states to ask to join a league.",
         "required": [
-          "requested_role"
+          "requestedRole"
         ],
         "properties": {
           "message": {
@@ -2934,7 +2934,7 @@
               "null"
             ]
           },
-          "requested_role": {
+          "requestedRole": {
             "type": "string",
             "example": "MANAGER"
           }
@@ -2965,9 +2965,9 @@
         "description": "What a caller states to create a league.",
         "required": [
           "name",
-          "season_year",
-          "ownership_mode",
-          "starting_budget",
+          "seasonYear",
+          "ownershipMode",
+          "startingBudget",
           "competitions",
           "settings"
         ],
@@ -2982,11 +2982,11 @@
             "type": "string",
             "example": "Trentino Masters"
           },
-          "ownership_mode": {
+          "ownershipMode": {
             "type": "string",
             "example": "exclusive"
           },
-          "season_year": {
+          "seasonYear": {
             "type": "integer",
             "format": "int32",
             "example": 2027
@@ -2994,7 +2994,7 @@
           "settings": {
             "$ref": "#/components/schemas/LeagueSettingsRow"
           },
-          "starting_budget": {
+          "startingBudget": {
             "$ref": "#/components/schemas/MoneyRow"
           }
         }

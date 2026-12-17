@@ -13,6 +13,7 @@ use fantatt_jobs::leagues::{
 
 /// One money amount on the wire: the units and the currency (docs/07 §1).
 #[derive(Debug, Deserialize, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct MoneyRow {
     #[schema(example = 1000)]
     pub amount: u64,
@@ -38,6 +39,7 @@ impl MoneyRow {
 
 /// What a caller states to create a league.
 #[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct NewLeague {
     #[schema(example = "Trentino Masters")]
     pub name: String,
@@ -52,6 +54,7 @@ pub struct NewLeague {
 
 /// The runtime configuration a league carries (docs/07-api-spec.md §5).
 #[derive(Debug, Deserialize, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct LeagueSettingsRow {
     #[schema(example = 7)]
     pub resell_day_of_month: u8,
@@ -134,6 +137,7 @@ impl From<&StoredLeague> for LeagueSettingsRow {
 
 /// One league as the reads return it.
 #[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct LeagueRow {
     #[schema(example = "lg_01ARZ3XK7M0C4V6B8N2QWE9RTA")]
     pub league_id: String,
@@ -175,6 +179,7 @@ impl From<StoredLeague> for LeagueRow {
 
 /// One league in a list.
 #[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct LeagueSummary {
     pub league_id: String,
     pub name: String,
@@ -199,6 +204,7 @@ impl From<StoredSummary> for LeagueSummary {
 
 /// One page of leagues.
 #[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct LeaguePage {
     pub items: Vec<LeagueSummary>,
     pub next_cursor: Option<String>,
@@ -207,6 +213,7 @@ pub struct LeaguePage {
 /// What an organizer states to rename a league, replace its calendar, or
 /// change its settings.
 #[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct LeagueUpdate {
     pub name: String,
     pub slug: String,
@@ -217,6 +224,7 @@ pub struct LeagueUpdate {
 
 /// The lifecycle move one organizer asks for.
 #[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct LeagueTransition {
     #[schema(example = "AUCTION")]
     pub to: String,
@@ -224,6 +232,7 @@ pub struct LeagueTransition {
 
 /// One member as the reads return it.
 #[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct MemberRow {
     pub user_id: String,
     pub display_name: String,
@@ -258,6 +267,7 @@ impl From<StoredMember> for MemberRow {
 
 /// What an organizer states to move one member to another role.
 #[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct MemberUpdate {
     #[schema(example = "COLLABORATOR")]
     pub role: String,
@@ -265,6 +275,7 @@ pub struct MemberUpdate {
 
 /// One invitation as the reads return it.
 #[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct InvitationRow {
     pub invitation_id: String,
     pub league_id: String,
@@ -293,6 +304,7 @@ impl From<StoredInvitation> for InvitationRow {
 
 /// What an organizer states to invite one address.
 #[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct InvitationSummary {
     pub email: String,
     #[schema(example = "MANAGER")]
@@ -301,6 +313,7 @@ pub struct InvitationSummary {
 
 /// The invitation the caller reads back, beside the token its link carries.
 #[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct InvitationGrantRow {
     pub invitation_id: String,
     pub email: String,
@@ -313,6 +326,7 @@ pub struct InvitationGrantRow {
 
 /// One join request as the reads return it.
 #[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct JoinRequestRow {
     pub request_id: String,
     pub league_id: String,
@@ -349,6 +363,7 @@ impl From<StoredRequest> for JoinRequestRow {
 
 /// What a manager states to ask to join a league.
 #[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct MembershipRequest {
     #[schema(example = "MANAGER")]
     pub requested_role: String,
@@ -357,12 +372,14 @@ pub struct MembershipRequest {
 
 /// What an organizer states to answer one request with.
 #[derive(Debug, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct JoinRequestDecision {
     pub approved: bool,
 }
 
 /// One audit entry as the reads return it.
 #[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct AuditEntryRow {
     pub entry_id: i64,
     pub actor_id: Option<String>,
@@ -378,6 +395,7 @@ pub struct AuditEntryRow {
 
 /// One page of audit entries, newest first.
 #[derive(Debug, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct AuditPageRow {
     pub items: Vec<AuditEntryRow>,
     pub next_cursor: Option<i64>,
