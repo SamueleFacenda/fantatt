@@ -161,6 +161,7 @@ fn request_refused(error: LeagueError) -> Problem {
 fn domain_refused(error: fantatt_core::error::DomainError) -> Problem {
     Problem::from_type(ProblemType::InvalidRequest)
         .with_code(error.code())
+        .with_status(axum::http::StatusCode::UNPROCESSABLE_ENTITY)
         .with_details(serde_json::json!({ "reason": error.to_string() }))
 }
 
